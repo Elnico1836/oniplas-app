@@ -1,11 +1,11 @@
 {
   "name": "ONIPLAS — Pedidos y Entregas",
   "short_name": "ONIPLAS",
-  "description": "Registro rapido de pedidos, control visual de entregas en casa y sincronizacion con Excel ONIPLAS",
+  "description": "App sencilla para registrar pedidos, alistar productos y controlar entregas de ONIPLAS",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0B1120",
-  "theme_color": "#1E3A8A",
+  "theme_color": "#0F172A",
   "orientation": "portrait",
   "icons": [
     {

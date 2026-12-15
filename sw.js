@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oniplas-pwa-v2';
+const CACHE_NAME = 'oniplas-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -23,7 +23,6 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
-// Network-first so GitHub Pages updates appear immediately on mobile, with offline cache fallback
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
