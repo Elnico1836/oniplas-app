@@ -48,7 +48,6 @@
       min-height: 100vh;
     }
 
-    /* ===== HEADER OPTIMIZADO PARA OPPO RENO 5G (360-412px) ===== */
     header {
       position: sticky;
       top: 0;
@@ -120,7 +119,6 @@
     .tab-pane.active { display: block; animation: fadeIn .16s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
-    /* ===== TARJETAS Y FORMULARIO GRANDE PARA FACIL LECTURA ===== */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -155,7 +153,7 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 16px; /* Evita zoom automatico en Android/Chrome */
+      font-size: 16px;
       outline: none;
       transition: border-color .15s, box-shadow .15s;
     }
@@ -247,6 +245,11 @@
       border: 1.5px solid rgba(59,130,246,0.5);
       color: #BFDBFE;
     }
+    .alert-repeat {
+      background: rgba(16,185,129,0.12);
+      border: 1.5px solid rgba(16,185,129,0.45);
+      color: #A7F3D0;
+    }
     .alert-actions {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
     }
@@ -268,7 +271,6 @@
     .switch.on { background: var(--warn); }
     .switch.on::after { left: 25px; }
 
-    /* ===== BOTONES GRANDES ERGONÓMICOS (PULGAR) ===== */
     .btn {
       border: none;
       border-radius: 13px;
@@ -291,7 +293,7 @@
     .btn-danger { background: rgba(239,68,68,0.16); color: #FCA5A5; border: 1.5px solid rgba(239,68,68,0.45); }
     .btn-ghost { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); }
     .btn-sm {
-      min-height: 40px;
+      min-height: 42px;
       padding: 8px 12px;
       font-size: 13px;
       width: auto;
@@ -322,6 +324,15 @@
       align-items: center;
       gap: 10px;
     }
+    .cart-qty-input {
+      width: 78px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      border-radius: 9px;
+    }
 
     .pill {
       display: inline-block;
@@ -343,8 +354,9 @@
     .pill-soon { background: rgba(245,158,11,0.2); color: #FDE68A; border: 1px solid rgba(245,158,11,0.45); }
     .pill-ready { background: rgba(245,158,11,0.22); color: #FDE68A; border: 1px solid rgba(245,158,11,0.6); }
     .pill-done { background: rgba(16,185,129,0.22); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.5); }
+    .pill-debt { background: rgba(239,68,68,0.24); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.6); }
 
-    /* ===== SECCIÓN ENTREGAS (2 NIVELES: HECHO vs ENTREGADO) ===== */
+    /* ===== SECCIÓN PEDIDOS, ENTREGAS Y COBROS ===== */
     .delivery-summary-card {
       background: linear-gradient(135deg, #111827, #172554);
       border: 1.5px solid #1E40AF;
@@ -367,6 +379,21 @@
     .prog-note {
       margin-top: 9px; font-size: 12px; color: #BFDBFE; line-height: 1.35;
     }
+
+    .debt-banner {
+      display: none;
+      background: rgba(239,68,68,0.14);
+      border: 1.5px solid rgba(239,68,68,0.5);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .debt-banner.show { display: flex; }
+    .debt-banner b { color: #FCA5A5; font-size: 16px; }
 
     .prod-drawer {
       display: none;
@@ -397,6 +424,7 @@
     .filter-bar button.active {
       background: var(--primary); color: #fff; border-color: var(--primary);
     }
+    .filter-bar button.span-2 { grid-column: span 2; }
 
     .sort-row {
       display: flex; gap: 8px; margin-bottom: 12px;
@@ -419,7 +447,6 @@
     .date-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .date-meta { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
 
-    /* TARJETA DE CLIENTE: NUNCA SE TACHA AL COMPLETAR ITEMS */
     .client-order-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -432,9 +459,12 @@
       border-color: var(--warn);
       box-shadow: 0 0 0 1px rgba(245,158,11,0.25);
     }
-    .client-order-card.is-delivered {
+    .client-order-card.is-delivered-debt {
+      border-color: rgba(239,68,68,0.65);
+    }
+    .client-order-card.is-delivered-paid {
       border-color: rgba(16,185,129,0.55);
-      opacity: 0.72;
+      opacity: 0.74;
     }
     .client-order-head {
       background: rgba(30,41,59,0.92);
@@ -449,12 +479,11 @@
       color: #F8FAFC;
       line-height: 1.2;
       word-break: break-word;
-      /* IMPORTANTE: El nombre del cliente NO se tacha al completar los pedidos */
     }
     .client-head-sub {
       font-size: 13px;
       color: #CBD5E1;
-      margin-top: 4px;
+      margin-top: 5px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -463,13 +492,16 @@
 
     .order-item-row {
       padding: 13px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       border-bottom: 1px solid rgba(51,65,85,0.5);
       transition: background .15s;
     }
     .order-item-row:last-child { border-bottom: none; }
     .order-item-main {
-      display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; cursor: pointer;
+      display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; cursor: pointer;
+    }
+    .item-actions {
+      display: flex; gap: 6px; flex-shrink: 0;
     }
     .check-box {
       width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
@@ -496,16 +528,38 @@
     .item-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 
     .client-order-foot {
-      background: rgba(15,23,42,0.65);
-      padding: 10px 13px;
+      background: rgba(15,23,42,0.68);
+      padding: 10px 12px;
       border-top: 1px solid rgba(51,65,85,0.6);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
+    .client-order-foot .btn { width: 100%; min-height: 44px; font-size: 13px; padding: 8px 10px; }
 
-    /* ===== NAVEGACIÓN INFERIOR GRANDE PARA OPPO RENO 5G ===== */
+    /* ===== MODAL DE EDICIÓN ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 150;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: 18px;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.7);
+      animation: fadeIn .15s ease;
+    }
+
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -544,7 +598,7 @@
       padding: 12px 18px;
       border-radius: 999px;
       box-shadow: 0 10px 28px rgba(0,0,0,0.55);
-      z-index: 120;
+      z-index: 160;
       display: none;
       max-width: 92vw;
       text-align: center;
@@ -583,7 +637,7 @@
     <button class="btn btn-success btn-sm" id="btnInstallApp">Instalar</button>
   </div>
 
-  <!-- ================= TAB 1: REGISTRAR ================= -->
+  <!-- ================= TAB 1: NUEVO ================= -->
   <section id="tab-registrar" class="tab-pane active">
     <div class="card">
       <div class="card-title">
@@ -609,6 +663,7 @@
                oninput="onClienteInput()" onfocus="onClienteInput()" />
         <div id="ddClientes" class="dropdown-list"></div>
         <div id="alertCliente" class="alert alert-warn"></div>
+        <div id="alertRepeat" class="alert alert-repeat"></div>
       </div>
     </div>
 
@@ -685,6 +740,14 @@
 
   <!-- ================= TAB 2: PEDIDOS Y ENTREGAS ================= -->
   <section id="tab-movs" class="tab-pane">
+    <div id="debtBanner" class="debt-banner" onclick="setMovFilter('POR_COBRAR')">
+      <div>
+        <div style="font-size:12px;color:#FCA5A5;font-weight:700;">💰 POR COBRAR (FIADO / DEBE)</div>
+        <b id="debtTotalTxt">$0</b>
+      </div>
+      <span class="pill pill-debt" id="debtCountTxt">0 pedidos</span>
+    </div>
+
     <div class="delivery-summary-card">
       <div class="prog-top">
         <b>📦 Control en casa</b>
@@ -694,7 +757,7 @@
         <div id="progFill" class="prog-fill" style="width:0%;"></div>
       </div>
       <div class="prog-note">
-        Toca cada producto para <b>tacharlo cuando ya esté hecho</b>. El cliente sigue activo hasta que presiones <b>Entregar</b>. Nada de esto altera Excel.
+        Toca cada producto para <b>tacharlo cuando ya esté hecho</b>. Solo lo que esté <b>hecho y entregado</b> se pasará a Excel.
       </div>
       <div style="margin-top:10px;">
         <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="toggleProdDrawer()">
@@ -707,8 +770,9 @@
     <div class="filter-bar">
       <button class="active" id="flt-PENDIENTES" onclick="setMovFilter('PENDIENTES')">⏳ Por entregar</button>
       <button id="flt-LISTOS" onclick="setMovFilter('LISTOS')">📦 Hechos sin entregar</button>
-      <button id="flt-ENTREGADOS" onclick="setMovFilter('ENTREGADOS')">✅ Ya entregados</button>
-      <button id="flt-TODOS" onclick="setMovFilter('TODOS')">📋 Ver todos</button>
+      <button id="flt-POR_COBRAR" onclick="setMovFilter('POR_COBRAR')">💰 Por cobrar</button>
+      <button id="flt-ENTREGADOS" onclick="setMovFilter('ENTREGADOS')">✅ Entregados</button>
+      <button class="span-2" id="flt-TODOS" onclick="setMovFilter('TODOS')">📋 Ver todos</button>
     </div>
 
     <div class="sort-row">
@@ -751,13 +815,13 @@
     <div class="card">
       <div class="card-title">
         <span>📊 Pasar pedidos al Excel</span>
-        <span id="syncPillCount" class="pill pill-pend">0 pendientes</span>
+        <span id="syncPillCount" class="pill pill-pend">0 listos</span>
       </div>
       <p style="font-size:14px;color:#CBD5E1;margin-top:0;line-height:1.4;">
-        Toca el botón verde para generar el archivo <b>Oniplas_App_Puente.xlsx</b> y enviarlo al computador (se exportan todos los pedidos nuevos, estén tachados o no).
+        Exporta <b>únicamente los pedidos que ya están hechos y entregados</b> (además de entradas o bajas nuevas). Los pedidos que aún no se han entregado se quedan aquí esperando.
       </p>
       <div class="field">
-        <button class="btn btn-success" onclick="exportarExcelPuente()">📤 Enviar pedidos a Excel (.xlsx)</button>
+        <button class="btn btn-success" onclick="exportarExcelPuente()">📤 Enviar entregados a Excel (.xlsx)</button>
       </div>
       <div class="row">
         <button class="btn btn-primary" onclick="document.getElementById('fileImportXlsx').click()">📥 Traer precios del PC</button>
@@ -772,6 +836,14 @@
     </div>
 
     <div class="card">
+      <div class="card-title"><span>🧹 Mantenimiento del celular</span></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;line-height:1.4;">
+        Quita de la pantalla los pedidos de hace más de 30 días que ya fueron <b>entregados, pagados y pasados a Excel</b>. Nunca borra pedidos fiados ni pendientes.
+      </p>
+      <button class="btn btn-ghost" onclick="limpiarHistorialViejo()">🧹 Limpiar pedidos viejos (+30 días)</button>
+    </div>
+
+    <div class="card">
       <div class="card-title"><span>📦 Lista de Precios (<span id="catCount">25</span>)</span></div>
       <div class="field">
         <input type="text" id="searchCat" placeholder="Buscar producto..." oninput="renderCatalogo()" />
@@ -780,6 +852,50 @@
     </div>
   </section>
 </main>
+
+<!-- ================= MODAL EDITAR PEDIDO ================= -->
+<div id="editModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalEditar()">
+  <div class="modal-sheet">
+    <div class="card-title" style="margin-bottom:10px;">
+      <span>✏️ Editar producto</span>
+      <button class="btn btn-ghost btn-sm" onclick="cerrarModalEditar()">✕</button>
+    </div>
+    <div id="editProdTitle" style="font-size:15px;font-weight:800;margin-bottom:4px;"></div>
+    <div id="editCliSub" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></div>
+    <div id="editExpWarn" class="alert alert-warn" style="margin-top:0;margin-bottom:12px;">
+      Este registro ya fue pasado a Excel. Si lo modificas aquí, revisa también el archivo del PC si hace falta.
+    </div>
+
+    <div class="field">
+      <label>Fecha</label>
+      <input type="date" id="editFecha" />
+    </div>
+    <div class="field">
+      <label>Cantidad (unidades)</label>
+      <input type="number" id="editCant" inputmode="numeric" oninput="calcEditLive()" />
+    </div>
+    <div class="row" id="editPreciosRow">
+      <div>
+        <label>Precio Venta ($)</label>
+        <input type="number" id="editPrecio" inputmode="numeric" oninput="calcEditLive()" />
+      </div>
+      <div>
+        <label>Costo Unit. ($)</label>
+        <input type="number" id="editCosto" inputmode="numeric" oninput="calcEditLive()" />
+      </div>
+    </div>
+
+    <div class="kpi" style="margin-bottom:14px;">
+      <span>Nuevo Total</span>
+      <strong id="editLiveTotal">$0</strong>
+    </div>
+
+    <div class="row" style="margin-bottom:0;">
+      <button class="btn btn-ghost" onclick="cerrarModalEditar()">Cancelar</button>
+      <button class="btn btn-success" onclick="guardarEdicionMov()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
 
 <nav class="bottom-nav">
   <button class="active" id="nav-registrar" onclick="switchTab('registrar')">
@@ -810,6 +926,7 @@ let selectedProdObj = null;
 let cart = [];
 let movFilter = 'PENDIENTES';
 let sortAsc = true;
+let editingId = null;
 let deferredPrompt = null;
 
 function loadDB() {
@@ -818,14 +935,10 @@ function loadDB() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed.catalogo && parsed.clientes && parsed.movimientos) {
-        // Migracion limpia sin perder pedidos previos
         parsed.movimientos.forEach(m => {
-          if (typeof m.hecho !== 'boolean') {
-            m.hecho = Boolean(m.entregado);
-          }
-          if (typeof m.entregadoCliente !== 'boolean') {
-            m.entregadoCliente = false;
-          }
+          if (typeof m.hecho !== 'boolean') m.hecho = Boolean(m.entregado);
+          if (typeof m.entregadoCliente !== 'boolean') m.entregadoCliente = (m.tipo !== 'VENTA');
+          if (typeof m.pagado !== 'boolean') m.pagado = (m.tipo !== 'VENTA');
         });
         return parsed;
       }
@@ -903,19 +1016,25 @@ function showToast(msg, isErr = false) {
   t.className = isErr ? 'err' : '';
   t.style.display = 'block';
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2700);
+}
+
+/* REGLA CLAVE: Solo pasa a Excel lo que esta HECHO Y ENTREGADO (o ENTRADA/BAJA) */
+function esListoParaExcel(m) {
+  if (m.estado !== 'PENDIENTE') return false;
+  if (m.tipo !== 'VENTA') return true;
+  return Boolean(m.hecho && m.entregadoCliente);
 }
 
 function updateBadges() {
-  const pendExcel = DB.movimientos.filter(m => m.estado === 'PENDIENTE').length;
+  const listosExcel = DB.movimientos.filter(esListoParaExcel).length;
   const sp = document.getElementById('syncPillCount');
   if (sp) {
-    sp.textContent = pendExcel === 1 ? '1 pendiente' : pendExcel + ' pendientes';
-    sp.className = pendExcel > 0 ? 'pill pill-pend' : 'pill pill-done';
+    sp.textContent = listosExcel === 1 ? '1 listo para Excel' : listosExcel + ' listos para Excel';
+    sp.className = listosExcel > 0 ? 'pill pill-pend' : 'pill pill-done';
   }
 
   const ventasPend = DB.movimientos.filter(m => m.tipo === 'VENTA' && !m.entregadoCliente);
-  // Contar pedidos (grupos fecha + cliente) sin entregar
   const grupos = new Set(ventasPend.map(m => (m.fecha || '') + '|' + (m.cliente || '')));
   const nPedidos = grupos.size;
   const db = document.getElementById('deliverBadge');
@@ -966,6 +1085,7 @@ function setTipo(t) {
     }
   }
   document.getElementById('alertCliente').classList.remove('show');
+  document.getElementById('alertRepeat').classList.remove('show');
   calcLive();
 }
 
@@ -982,6 +1102,92 @@ function toggleReventa() {
   calcLive();
 }
 
+/* ---------- REPETIR ÚLTIMO PEDIDO DEL CLIENTE (#5) ---------- */
+function obtenerUltimoPedidoCliente(nombreCliente) {
+  const target = normalizeStr(nombreCliente);
+  if (!target) return null;
+  const ventasCli = DB.movimientos.filter(m => m.tipo === 'VENTA' && normalizeStr(m.cliente) === target);
+  if (!ventasCli.length) return null;
+
+  // Buscar la fecha más reciente de ese cliente
+  let maxFecha = '';
+  ventasCli.forEach(m => {
+    const f = m.fecha || '';
+    if (f > maxFecha) maxFecha = f;
+  });
+  const items = ventasCli.filter(m => (m.fecha || '') === maxFecha);
+  return { fecha: maxFecha, items };
+}
+
+function checkRepeatBanner(nombreCliente) {
+  const box = document.getElementById('alertRepeat');
+  if (currentTipo !== 'VENTA') { box.classList.remove('show'); return; }
+  const ult = obtenerUltimoPedidoCliente(nombreCliente);
+  if (!ult || !ult.items.length) {
+    box.classList.remove('show');
+    return;
+  }
+  const resumen = ult.items.slice(0, 2).map(x => `${x.cantidad}× ${x.productoDisplay}`).join(', ') +
+                  (ult.items.length > 2 ? ` (+${ult.items.length - 2} más)` : '');
+  box.innerHTML = `
+    <div><b>🔁 Último pedido de ${escapeHtml(nombreCliente)}</b> (${formatDateNice(ult.fecha)})</div>
+    <div style="font-size:12px;margin-top:3px;opacity:0.9;">${escapeHtml(resumen)}</div>
+    <div class="alert-actions">
+      <button class="btn btn-success btn-sm" onclick="repetirUltimoPedido('${escapeJs(nombreCliente)}')">🔁 Repetir este pedido</button>
+    </div>
+  `;
+  box.classList.add('show');
+}
+
+function repetirUltimoPedido(nombreCliente) {
+  const ult = obtenerUltimoPedidoCliente(nombreCliente);
+  if (!ult || !ult.items.length) { showToast('Este cliente aún no tiene pedidos aquí', true); return; }
+
+  setTipo('VENTA');
+  document.getElementById('inpCliente').value = nombreCliente;
+  document.getElementById('ddClientes').classList.remove('open');
+  document.getElementById('alertCliente').classList.remove('show');
+  document.getElementById('alertRepeat').classList.remove('show');
+
+  const fechaHoy = document.getElementById('inpFecha').value || todayISO();
+  cart = ult.items.map((orig, idx) => {
+    // Tomar precio/costo vigente del catalogo si existe
+    const catObj = !orig.esReventa ? DB.catalogo.find(p => normalizeStr(p.producto) === normalizeStr(orig.productoDisplay)) : null;
+    const precio = catObj ? Number(catObj.precio) : Number(orig.precioVenta);
+    const costo = catObj ? Number(catObj.costo) : Number(orig.costoUnitario);
+    const cant = Number(orig.cantidad) || 1;
+    return {
+      id: 'M-' + (Date.now() + idx) + '-' + Math.floor(Math.random()*90+10),
+      fecha: fechaHoy,
+      tipo: 'VENTA',
+      cliente: nombreCliente,
+      esReventa: Boolean(orig.esReventa),
+      producto: orig.esReventa ? '' : orig.productoDisplay,
+      productoReventa: orig.esReventa ? orig.productoDisplay : '',
+      productoDisplay: orig.productoDisplay,
+      cantidad: cant,
+      precioVenta: precio,
+      costoUnitario: costo,
+      totalVenta: cant * precio,
+      utilidadEst: (precio - costo) * cant,
+      notas: '',
+      estado: 'PENDIENTE',
+      fechaSync: '',
+      hecho: false,
+      entregadoCliente: false,
+      pagado: false
+    };
+  });
+
+  renderCart();
+  switchTab('registrar');
+  setTimeout(() => {
+    const el = document.getElementById('cardCarrito');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 120);
+  showToast(`🔁 ${cart.length} producto(s) cargados. Ajusta cantidades si hace falta.`);
+}
+
 /* ---------- AUTOCOMPLETAR CLIENTES ---------- */
 function onClienteInput() {
   const val = document.getElementById('inpCliente').value;
@@ -992,6 +1198,7 @@ function onClienteInput() {
   if (!q) {
     dd.classList.remove('open');
     alertBox.classList.remove('show');
+    document.getElementById('alertRepeat').classList.remove('show');
     return;
   }
 
@@ -1011,6 +1218,12 @@ function onClienteInput() {
     dd.classList.add('open');
   } else {
     dd.classList.remove('open');
+  }
+
+  if (exact) {
+    checkRepeatBanner(exact.nombre);
+  } else {
+    document.getElementById('alertRepeat').classList.remove('show');
   }
 
   const internos = ['INVENTARIO', 'PRODUCCION', 'MOSTRADOR', 'COMPRA REVENTA', 'INVENTARIO INICIAL', 'BAJA INVENTARIO'];
@@ -1047,6 +1260,7 @@ function selectCliente(nom) {
   document.getElementById('inpCliente').value = nom;
   document.getElementById('ddClientes').classList.remove('open');
   document.getElementById('alertCliente').classList.remove('show');
+  checkRepeatBanner(nom);
 }
 
 function quickAddCliente() {
@@ -1164,8 +1378,7 @@ function buildItemFromForm() {
     estado: 'PENDIENTE', fechaSync: '',
     hecho: currentTipo !== 'VENTA',
     entregadoCliente: currentTipo !== 'VENTA',
-    horaHecho: '',
-    horaEntrega: ''
+    pagado: currentTipo !== 'VENTA'
   };
 }
 
@@ -1184,6 +1397,20 @@ function agregarAlCarrito() {
   showToast('Agregado (' + cart.length + ' en el pedido)');
 }
 
+function updateCartQty(idx, val) {
+  const qty = Number(val) || 0;
+  if (idx < 0 || idx >= cart.length) return;
+  cart[idx].cantidad = qty;
+  cart[idx].totalVenta = cart[idx].tipo === 'VENTA' ? qty * cart[idx].precioVenta : 0;
+  cart[idx].utilidadEst = cart[idx].tipo === 'VENTA' ? (cart[idx].precioVenta - cart[idx].costoUnitario) * qty : 0;
+  let tot = 0, ut = 0;
+  cart.forEach(it => { tot += it.totalVenta; ut += it.utilidadEst; });
+  document.getElementById('cartTotal').textContent = fmtCOP(tot);
+  document.getElementById('cartUtil').textContent = fmtCOP(ut);
+  const sub = document.getElementById('cartSub-' + idx);
+  if (sub) sub.textContent = `× ${fmtCOP(cart[idx].precioVenta)} = ${fmtCOP(cart[idx].totalVenta)}`;
+}
+
 function renderCart() {
   const box = document.getElementById('cardCarrito');
   if (cart.length === 0) { box.style.display = 'none'; return; }
@@ -1193,10 +1420,11 @@ function renderCart() {
   document.getElementById('cartList').innerHTML = cart.map((it, idx) => {
     tot += it.totalVenta; ut += it.utilidadEst;
     return `<div class="cart-item">
-      <div>
+      <div style="min-width:0;flex:1;">
         <b style="font-size:15px;">${escapeHtml(it.productoDisplay)}</b>
-        <div style="font-size:13px;color:var(--muted);">${it.cantidad} uds × ${fmtCOP(it.precioVenta)} = <b>${fmtCOP(it.totalVenta)}</b></div>
+        <div id="cartSub-${idx}" style="font-size:13px;color:var(--muted);margin-top:2px;">× ${fmtCOP(it.precioVenta)} = ${fmtCOP(it.totalVenta)}</div>
       </div>
+      <input type="number" class="cart-qty-input" inputmode="numeric" value="${it.cantidad}" oninput="updateCartQty(${idx}, this.value)" />
       <button class="btn btn-danger btn-icon" onclick="cart.splice(${idx},1);renderCart();">✕</button>
     </div>`;
   }).join('');
@@ -1208,7 +1436,9 @@ function limpiarCarrito() { cart = []; renderCart(); }
 
 function persistItems(items) {
   const internos = ['INVENTARIO', 'PRODUCCION', 'MOSTRADOR', 'COMPRA REVENTA', 'INVENTARIO INICIAL', 'BAJA INVENTARIO'];
+  const fechaForm = document.getElementById('inpFecha').value || todayISO();
   items.forEach(it => {
+    if (!it.fecha) it.fecha = fechaForm;
     if (it.tipo === 'VENTA' && !internos.includes(normalizeStr(it.cliente)) && !DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(it.cliente))) {
       DB.clientes.unshift({ nombre: it.cliente, telefono: '', ciudad: '', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO' });
     }
@@ -1232,7 +1462,8 @@ function guardarDirectoOCarrito() {
   }
   const item = buildItemFromForm();
   if (!item) return;
-  const all = [...cart, item];
+  const all = [...cart, item].filter(x => x.cantidad > 0);
+  if (!all.length) { showToast('Agrega cantidades mayores a 0', true); return; }
   persistItems(all);
   cart = [];
   renderCart();
@@ -1247,12 +1478,14 @@ function guardarDirectoOCarrito() {
 }
 
 function confirmarCarrito() {
-  if (cart.length === 0) return;
-  const n = cart.length;
-  persistItems(cart);
+  const valid = cart.filter(x => x.cantidad > 0);
+  if (valid.length === 0) { showToast('Revisa que las cantidades sean mayores a 0', true); return; }
+  const fechaForm = document.getElementById('inpFecha').value || todayISO();
+  valid.forEach(x => { x.fecha = fechaForm; });
+  persistItems(valid);
   cart = [];
   renderCart();
-  showToast(`✅ Pedido de ${n} productos guardado`);
+  showToast(`✅ Pedido de ${valid.length} productos guardado`);
 }
 
 function deshacerUltimo() {
@@ -1266,10 +1499,63 @@ function deshacerUltimo() {
   }
 }
 
-/* ---------- TAB PEDIDOS Y ENTREGAS (2 NIVELES: HECHO vs ENTREGADO) ---------- */
+/* ---------- MODAL EDITAR PEDIDO (#2) ---------- */
+function abrirModalEditar(id) {
+  const m = DB.movimientos.find(x => x.id === id);
+  if (!m) return;
+  editingId = id;
+  document.getElementById('editProdTitle').textContent = m.productoDisplay;
+  document.getElementById('editCliSub').textContent = `${m.cliente} • ${m.tipo}`;
+  document.getElementById('editFecha').value = m.fecha || todayISO();
+  document.getElementById('editCant').value = m.cantidad;
+  document.getElementById('editPrecio').value = m.precioVenta;
+  document.getElementById('editCosto').value = m.costoUnitario;
+  document.getElementById('editPreciosRow').style.display = m.tipo === 'VENTA' ? 'grid' : 'none';
+  document.getElementById('editExpWarn').classList.toggle('show', m.estado === 'EXPORTADO');
+  calcEditLive();
+  document.getElementById('editModal').classList.add('open');
+}
+
+function cerrarModalEditar() {
+  editingId = null;
+  document.getElementById('editModal').classList.remove('open');
+}
+
+function calcEditLive() {
+  const m = DB.movimientos.find(x => x.id === editingId);
+  const cant = Number(document.getElementById('editCant').value) || 0;
+  const precio = Number(document.getElementById('editPrecio').value) || 0;
+  const tot = (m && m.tipo === 'VENTA') ? cant * precio : 0;
+  document.getElementById('editLiveTotal').textContent = fmtCOP(tot);
+}
+
+function guardarEdicionMov() {
+  const m = DB.movimientos.find(x => x.id === editingId);
+  if (!m) return;
+  const fecha = document.getElementById('editFecha').value || m.fecha;
+  const cant = Number(document.getElementById('editCant').value) || 0;
+  const precio = m.tipo === 'VENTA' ? (Number(document.getElementById('editPrecio').value) || 0) : 0;
+  const costo = Number(document.getElementById('editCosto').value) || 0;
+
+  if (cant <= 0) { showToast('La cantidad debe ser mayor a 0', true); return; }
+
+  m.fecha = fecha;
+  m.cantidad = cant;
+  m.precioVenta = precio;
+  m.costoUnitario = costo;
+  m.totalVenta = m.tipo === 'VENTA' ? cant * precio : 0;
+  m.utilidadEst = m.tipo === 'VENTA' ? (precio - costo) * cant : 0;
+
+  saveDB();
+  cerrarModalEditar();
+  renderMovs();
+  showToast('💾 Pedido actualizado');
+}
+
+/* ---------- TAB PEDIDOS, ENTREGAS Y COBROS (#1) ---------- */
 function setMovFilter(f) {
   movFilter = f;
-  ['PENDIENTES', 'LISTOS', 'ENTREGADOS', 'TODOS'].forEach(k => {
+  ['PENDIENTES', 'LISTOS', 'POR_COBRAR', 'ENTREGADOS', 'TODOS'].forEach(k => {
     document.getElementById('flt-' + k).classList.toggle('active', k === f);
   });
   renderMovs();
@@ -1312,7 +1598,6 @@ function toggleHechoItem(id) {
   const m = DB.movimientos.find(x => x.id === id);
   if (!m) return;
   m.hecho = !m.hecho;
-  m.horaHecho = m.hecho ? new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }) : '';
   saveDB();
   renderMovs();
   showToast(m.hecho ? '✓ Producto tachado (hecho)' : 'Producto destachado');
@@ -1322,7 +1607,6 @@ function toggleEntregadoCliente(fecha, cliente) {
   const items = DB.movimientos.filter(m => (m.fecha || '') === fecha && (m.cliente || '') === cliente && m.tipo === 'VENTA');
   if (!items.length) return;
   const yaEntregado = items.every(m => m.entregadoCliente);
-  const nowTime = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
 
   if (!yaEntregado) {
     const faltan = items.filter(m => !m.hecho).length;
@@ -1332,41 +1616,49 @@ function toggleEntregadoCliente(fecha, cliente) {
     items.forEach(m => {
       m.hecho = true;
       m.entregadoCliente = true;
-      m.horaEntrega = nowTime;
-      if (!m.horaHecho) m.horaHecho = nowTime;
     });
-    showToast(`🚚 Pedido de ${cliente} marcado como ENTREGADO`);
+    showToast(`🚚 ${cliente} marcado ENTREGADO (ya puede ir a Excel)`);
   } else {
     items.forEach(m => {
       m.entregadoCliente = false;
-      m.horaEntrega = '';
     });
-    showToast(`↩️ Pedido de ${cliente} vuelto a Pendientes`);
+    showToast(`↩️ ${cliente} devuelto a Por entregar`);
   }
   saveDB();
   renderMovs();
 }
 
-function copiarResumenWhatsApp(fecha, cliente) {
+function togglePagadoCliente(fecha, cliente) {
   const items = DB.movimientos.filter(m => (m.fecha || '') === fecha && (m.cliente || '') === cliente && m.tipo === 'VENTA');
-  if (!items.length) { showToast('No hay ventas en este grupo', true); return; }
-  let tot = 0;
-  let lines = [`*ONIPLAS — Pedido ${cliente}*`, `📅 Fecha: ${formatDateNice(fecha)}`, ''];
-  items.forEach(m => {
-    tot += m.totalVenta;
-    lines.push(`• ${m.cantidad} × ${m.productoDisplay} — ${fmtCOP(m.totalVenta)}`);
-  });
-  lines.push('', `*Total: ${fmtCOP(tot)}*`);
-  const txt = lines.join('\n');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado para WhatsApp'));
-  } else {
-    prompt('Copia el resumen:', txt);
-  }
+  if (!items.length) return;
+  const yaPagado = items.every(m => m.pagado);
+  items.forEach(m => { m.pagado = !yaPagado; });
+  saveDB();
+  renderMovs();
+  showToast(!yaPagado ? `💵 ${cliente} marcado como PAGADO` : `🔴 ${cliente} marcado como FIADO / DEBE`);
 }
 
 function renderMovs() {
-  // Progreso global (solo ventas)
+  // Banner de cobros pendientes (solo pedidos entregados que aún no han pagado)
+  const debtMap = {};
+  let debtTotal = 0;
+  DB.movimientos.forEach(m => {
+    if (m.tipo === 'VENTA' && m.entregadoCliente && !m.pagado) {
+      debtTotal += (Number(m.totalVenta) || 0);
+      debtMap[(m.fecha || '') + '|' + (m.cliente || '')] = true;
+    }
+  });
+  const debtCount = Object.keys(debtMap).length;
+  const debtBanner = document.getElementById('debtBanner');
+  if (debtCount > 0) {
+    document.getElementById('debtTotalTxt').textContent = fmtCOP(debtTotal);
+    document.getElementById('debtCountTxt').textContent = debtCount === 1 ? '1 pedido' : debtCount + ' pedidos';
+    debtBanner.classList.add('show');
+  } else {
+    debtBanner.classList.remove('show');
+  }
+
+  // Progreso global
   const allVentas = DB.movimientos.filter(m => m.tipo === 'VENTA');
   const hechosV = allVentas.filter(m => m.hecho).length;
   const entregadosV = allVentas.filter(m => m.entregadoCliente).length;
@@ -1377,7 +1669,6 @@ function renderMovs() {
 
   const q = normalizeStr(document.getElementById('searchMovs').value);
 
-  // Agrupar primero por FECHA -> CLIENTE para poder filtrar correctamente a nivel de pedido de cliente
   const groupMap = {};
   DB.movimientos.forEach(m => {
     if (q && !normalizeStr(m.cliente + ' ' + m.productoDisplay + ' ' + m.fecha).includes(q)) return;
@@ -1388,17 +1679,18 @@ function renderMovs() {
     groupMap[key].items.push(m);
   });
 
-  // Aplicar filtro seleccionado
   const visibleGroups = Object.values(groupMap).filter(g => {
     const ventas = g.items.filter(x => x.tipo === 'VENTA');
     const isOnlyInternal = ventas.length === 0;
     const allHecho = g.items.every(x => x.hecho);
     const allEntregado = g.items.every(x => x.entregadoCliente);
+    const allPagado = g.items.every(x => x.pagado);
 
     if (movFilter === 'PENDIENTES') return !isOnlyInternal && !allEntregado;
     if (movFilter === 'LISTOS') return !isOnlyInternal && allHecho && !allEntregado;
+    if (movFilter === 'POR_COBRAR') return !isOnlyInternal && allEntregado && !allPagado;
     if (movFilter === 'ENTREGADOS') return !isOnlyInternal && allEntregado;
-    return true; // TODOS
+    return true;
   });
 
   const el = document.getElementById('movsList');
@@ -1406,6 +1698,7 @@ function renderMovs() {
     const msgs = {
       'PENDIENTES': '🎉 ¡Todo entregado! No hay pedidos pendientes.',
       'LISTOS': 'No hay pedidos completamente hechos esperando entrega.',
+      'POR_COBRAR': '💵 ¡Al día! Nadie te debe pedidos entregados.',
       'ENTREGADOS': 'Todavía no has marcado pedidos como entregados.',
       'TODOS': 'Todavía no hay movimientos registrados.'
     };
@@ -1413,7 +1706,6 @@ function renderMovs() {
     return;
   }
 
-  // Re-agrupar por FECHA
   const byDate = {};
   visibleGroups.forEach(g => {
     if (!byDate[g.fecha]) byDate[g.fecha] = [];
@@ -1447,7 +1739,6 @@ function renderMovs() {
       badgeHtml = '<span class="pill pill-exp">📅 PROGRAMADO</span>';
     }
 
-    // Ordenar clientes dentro del día: primero los que faltan por entregar
     dayGroups.sort((a, b) => {
       const aEnt = a.items.every(x => x.entregadoCliente) ? 1 : 0;
       const bEnt = b.items.every(x => x.entregadoCliente) ? 1 : 0;
@@ -1459,25 +1750,41 @@ function renderMovs() {
       const cHechos = cItems.filter(x => x.hecho).length;
       const cAllHecho = cHechos === cItems.length;
       const cDelivered = cItems.every(x => x.entregadoCliente);
+      const cPaid = cItems.every(x => x.pagado);
       const cSum = cItems.reduce((acc, x) => acc + (x.totalVenta || 0), 0);
       const hasVenta = cItems.some(x => x.tipo === 'VENTA');
 
       let cardStateCls = '';
       let statusBadge = '';
+      let payBadge = '';
+
       if (!hasVenta) {
         statusBadge = '<span class="pill pill-entrada">INVENTARIO / BAJA</span>';
       } else if (cDelivered) {
-        cardStateCls = 'is-delivered';
+        cardStateCls = cPaid ? 'is-delivered-paid' : 'is-delivered-debt';
         statusBadge = '<span class="pill pill-done">✅ ENTREGADO</span>';
+        payBadge = cPaid
+          ? '<span class="pill pill-venta">💵 PAGADO</span>'
+          : '<span class="pill pill-debt">🔴 DEBE / FIADO</span>';
       } else if (cAllHecho) {
         cardStateCls = 'ready-to-deliver';
         statusBadge = '<span class="pill pill-ready">📦 LISTO — FALTA ENTREGAR</span>';
+        if (cPaid) payBadge = '<span class="pill pill-venta">💵 PAGADO</span>';
       } else {
         statusBadge = `<span class="pill pill-pend">${cHechos}/${cItems.length} hechos</span>`;
+        if (cPaid) payBadge = '<span class="pill pill-venta">💵 PAGADO</span>';
       }
 
       const rowsHtml = cItems.map(m => {
         const tipoCls = m.tipo === 'VENTA' ? 'pill-venta' : (m.tipo === 'BAJA' ? 'pill-baja' : 'pill-entrada');
+        let excelBadge = '';
+        if (m.estado === 'EXPORTADO') {
+          excelBadge = '<span class="pill pill-exp">En Excel</span>';
+        } else if (esListoParaExcel(m)) {
+          excelBadge = '<span class="pill pill-pend">Listo Excel</span>';
+        } else {
+          excelBadge = '<span class="pill pill-exp">Espera entrega</span>';
+        }
         return `
           <div class="order-item-row ${m.hecho ? 'is-done' : ''}">
             <div class="order-item-main" onclick="toggleHechoItem('${m.id}')">
@@ -1489,21 +1796,27 @@ function renderMovs() {
                 </div>
                 <div class="item-tags">
                   <span class="pill ${tipoCls}">${m.tipo}</span>
-                  <span class="pill ${m.estado === 'PENDIENTE' ? 'pill-pend' : 'pill-exp'}">${m.estado === 'PENDIENTE' ? 'Falta Excel' : 'En Excel'}</span>
+                  ${excelBadge}
                 </div>
               </div>
             </div>
-            <button class="btn btn-danger btn-icon" onclick="eliminarMov('${m.id}')" title="Borrar">🗑️</button>
+            <div class="item-actions">
+              <button class="btn btn-ghost btn-icon" onclick="abrirModalEditar('${m.id}')" title="Editar">✏️</button>
+              <button class="btn btn-danger btn-icon" onclick="eliminarMov('${m.id}')" title="Borrar">🗑️</button>
+            </div>
           </div>
         `;
       }).join('');
 
       const footHtml = hasVenta ? `
         <div class="client-order-foot">
-          <button class="btn btn-ghost btn-sm" onclick="copiarResumenWhatsApp('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">💬 WhatsApp</button>
-          <button class="btn ${cDelivered ? 'btn-ghost' : (cAllHecho ? 'btn-success' : 'btn-primary')} btn-sm"
+          <button class="btn ${cPaid ? 'btn-ghost' : 'btn-danger'}"
+                  onclick="togglePagadoCliente('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
+            ${cPaid ? '💵 Pagado ✓' : '🔴 Fiado / Debe'}
+          </button>
+          <button class="btn ${cDelivered ? 'btn-ghost' : (cAllHecho ? 'btn-success' : 'btn-primary')}"
                   onclick="toggleEntregadoCliente('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
-            ${cDelivered ? '↩️ Deshacer entrega' : '🚚 Marcar Entregado'}
+            ${cDelivered ? '↩️ Sin entregar' : '🚚 Entregado'}
           </button>
         </div>
       ` : '';
@@ -1515,6 +1828,7 @@ function renderMovs() {
               <div class="client-head-name">${escapeHtml(g.cliente)}</div>
               <div class="client-head-sub">
                 ${statusBadge}
+                ${payBadge}
                 ${hasVenta ? '<span>• <b>' + fmtCOP(cSum) + '</b></span>' : ''}
               </div>
             </div>
@@ -1543,7 +1857,7 @@ function renderMovs() {
 }
 
 function eliminarMov(id) {
-  if (!confirm('¿Borrar este registro definitivamente? (También se quita de Excel)')) return;
+  if (!confirm('¿Borrar este registro definitivamente?')) return;
   DB.movimientos = DB.movimientos.filter(m => m.id !== id);
   saveDB();
   renderMovs();
@@ -1573,17 +1887,23 @@ function renderClientes() {
   const list = DB.clientes.filter(c => !q || normalizeStr(c.nombre + ' ' + c.ciudad).includes(q)).slice(0, 60);
   const el = document.getElementById('clientesList');
   if (!list.length) { el.innerHTML = '<div class="empty">Sin resultados.</div>'; return; }
-  el.innerHTML = list.map(c => `
-    <div class="list-card">
-      <div style="min-width:0;">
-        <b style="font-size:15px;">${escapeHtml(c.nombre)}</b> ${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}
-        <div style="font-size:13px;color:var(--muted);margin-top:2px;">
-          ${c.pedidos || 0} pedidos${c.telefono ? ' • 📞 ' + escapeHtml(c.telefono) : ''}${c.ciudad ? ' • ' + escapeHtml(c.ciudad) : ''}
+  el.innerHTML = list.map(c => {
+    const tieneHist = Boolean(obtenerUltimoPedidoCliente(c.nombre));
+    return `
+      <div class="list-card">
+        <div style="min-width:0;flex:1;">
+          <b style="font-size:15px;">${escapeHtml(c.nombre)}</b> ${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}
+          <div style="font-size:13px;color:var(--muted);margin-top:2px;">
+            ${c.pedidos || 0} pedidos${c.telefono ? ' • 📞 ' + escapeHtml(c.telefono) : ''}${c.ciudad ? ' • ' + escapeHtml(c.ciudad) : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          ${tieneHist ? `<button class="btn btn-ghost btn-sm" onclick="repetirUltimoPedido('${escapeJs(c.nombre)}')" title="Repetir último pedido">🔁</button>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="usarCliente('${escapeJs(c.nombre)}')">Vender</button>
         </div>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="usarCliente('${escapeJs(c.nombre)}')">Vender</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function usarCliente(nom) {
@@ -1592,7 +1912,7 @@ function usarCliente(nom) {
   switchTab('registrar');
 }
 
-/* ---------- TAB EXCEL Y CATÁLOGO ---------- */
+/* ---------- TAB EXCEL, LIMPIEZA (#8) Y CATÁLOGO ---------- */
 function renderCatalogo() {
   const q = normalizeStr(document.getElementById('searchCat').value);
   const list = DB.catalogo.filter(p => !q || normalizeStr(p.producto + ' ' + p.alias + ' ' + p.categoria).includes(q));
@@ -1608,33 +1928,63 @@ function renderCatalogo() {
   `).join('');
 }
 
+function limpiarHistorialViejo() {
+  const corte = addDaysISO(todayISO(), -30);
+  const borrables = DB.movimientos.filter(m => {
+    if ((m.fecha || '9999-99-99') >= corte) return false;
+    if (m.estado !== 'EXPORTADO') return false;
+    if (m.tipo === 'VENTA') {
+      return Boolean(m.hecho && m.entregadoCliente && m.pagado);
+    }
+    return true;
+  });
+
+  if (borrables.length === 0) {
+    showToast('No hay pedidos viejos (+30 días) listos para limpiar');
+    return;
+  }
+
+  if (!confirm(`Se eliminarán ${borrables.length} registro(s) de hace más de 30 días que ya están entregados, pagados y pasados a Excel.\n\n(Los pedidos fiados o pendientes NO se tocan).\n\n¿Continuar?`)) return;
+
+  const ids = new Set(borrables.map(x => x.id));
+  DB.movimientos = DB.movimientos.filter(m => !ids.has(m.id));
+  saveDB();
+  renderMovs();
+  showToast(`🧹 ${borrables.length} registros viejos limpiados`);
+}
+
 async function exportarExcelPuente() {
   if (typeof XLSX === 'undefined') {
     showToast('Necesitas internet la primera vez para cargar Excel', true);
     return;
   }
+
+  // FILTRO ESTRICTO: Solo movimientos HECHOS Y ENTREGADOS (o ENTRADA/BAJA) con estado PENDIENTE
+  const toExport = DB.movimientos.filter(esListoParaExcel);
+  if (toExport.length === 0) {
+    showToast('No hay pedidos hechos y entregados listos para pasar a Excel', true);
+    return;
+  }
+
   const wb = XLSX.utils.book_new();
 
-  // 1. MOVIMIENTOS (A:O exactas para SincronizarAppOniplas; NO se ve afectado por tachado/entrega)
+  // 1. MOVIMIENTOS (A:O exactas para SincronizarAppOniplas)
   const movRows = [[
     'ID_MOV', 'FECHA', 'TIPO', 'CLIENTE', 'ES_REVENTA',
     'PRODUCTO', 'PRODUCTO_REVENTA', 'CANTIDAD', 'PRECIO_VENTA',
     'COSTO_UNITARIO', 'TOTAL_VENTA', 'UTILIDAD_EST', 'NOTAS',
     'ESTADO_SYNC', 'FECHA_SYNC'
   ]];
-  const toExport = DB.movimientos.filter(m => m.estado === 'PENDIENTE');
-  const exportList = toExport.length > 0 ? toExport : DB.movimientos.slice(0, 50);
-  exportList.slice().reverse().forEach(m => {
+  toExport.slice().reverse().forEach(m => {
     const parts = (m.fecha || todayISO()).split('-');
     const fechaFmt = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : m.fecha;
     movRows.push([
       m.id, fechaFmt, m.tipo, m.cliente, m.esReventa ? 'TRUE' : 'FALSE',
       m.producto, m.productoReventa, m.cantidad, m.precioVenta,
       m.costoUnitario, m.totalVenta, m.utilidadEst, '',
-      m.estado === 'PENDIENTE' ? 'PENDIENTE' : 'IMPORTADO', m.fechaSync || ''
+      'PENDIENTE', ''
     ]);
   });
-  if (movRows.length === 1) movRows.push(['','','','','','','','','','','','','','','']);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(movRows), 'MOVIMIENTOS');
 
   // 2. CLIENTES (A:F)
@@ -1665,7 +2015,7 @@ async function exportarExcelPuente() {
   let shared = false;
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
-      await navigator.share({ title: 'Oniplas Puente Excel', text: `Pedidos ONIPLAS (${toExport.length} nuevos)`, files: [file] });
+      await navigator.share({ title: 'Oniplas Puente Excel', text: `Pedidos entregados ONIPLAS (${toExport.length})`, files: [file] });
       shared = true;
     } catch (e) {}
   }
@@ -1677,9 +2027,10 @@ async function exportarExcelPuente() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  if (toExport.length > 0 && confirm(`Se exportaron ${toExport.length} movimientos.\n\n¿Marcarlos como ya pasados a Excel para no repetirlos?`)) {
+  if (confirm(`Se exportaron ${toExport.length} registro(s) hechos y entregados.\n\n¿Marcarlos como ya pasados a Excel para no repetirlos?`)) {
+    const exportedIds = new Set(toExport.map(x => x.id));
     DB.movimientos.forEach(m => {
-      if (m.estado === 'PENDIENTE') { m.estado = 'EXPORTADO'; m.fechaSync = nowStr; }
+      if (exportedIds.has(m.id)) { m.estado = 'EXPORTADO'; m.fechaSync = nowStr; }
     });
     DB.config.lastSync = nowStr;
     saveDB();
@@ -1773,7 +2124,8 @@ function importarBackupJSON(ev) {
       if (parsed.catalogo && parsed.clientes && parsed.movimientos) {
         parsed.movimientos.forEach(m => {
           if (typeof m.hecho !== 'boolean') m.hecho = Boolean(m.entregado);
-          if (typeof m.entregadoCliente !== 'boolean') m.entregadoCliente = false;
+          if (typeof m.entregadoCliente !== 'boolean') m.entregadoCliente = (m.tipo !== 'VENTA');
+          if (typeof m.pagado !== 'boolean') m.pagado = (m.tipo !== 'VENTA');
         });
         DB = parsed;
         saveDB();
