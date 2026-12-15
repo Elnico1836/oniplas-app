@@ -3,32 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" content="#FAF6F0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ONIPLAS" />
-  <title>ONIPLAS — Pedidos y Entregas</title>
+  <title>ONIPLAS — Pedidos y Cobros</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #090E1A;
-      --surface: #111827;
-      --surface-2: #1E293B;
-      --surface-3: #0F172A;
-      --border: #334155;
-      --primary: #3B82F6;
-      --accent: #10B981;
-      --warn: #F59E0B;
-      --danger: #EF4444;
-      --sky: #38BDF8;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --radius: 16px;
+      /* Paleta cálida Beige & Pasteles suaves — alta legibilidad */
+      --bg: #FAF6F0;
+      --bg-soft: #F3ECE2;
+      --surface: #FFFFFF;
+      --surface-warm: #FFFDF9;
+      --surface-tint: #F7F1E8;
+      --border: #E5DACB;
+      --border-strong: #D3C3AE;
+
+      --text: #2B211A;
+      --text-soft: #594C42;
+      --muted: #847568;
+
+      /* Pasteles funcionales + acentos profundos para contraste perfecto */
+      --sage-bg: #E2F3E8;
+      --sage-border: #B4DEC3;
+      --sage-text: #1B5E3C;
+      --sage-solid: #2E7D57;
+
+      --sky-bg: #E4F0FA;
+      --sky-border: #B5D4EE;
+      --sky-text: #204E78;
+      --sky-solid: #3A6F9E;
+
+      --peach-bg: #FDEFD8;
+      --peach-border: #F2CE96;
+      --peach-text: #8F4F10;
+      --peach-solid: #D07D26;
+
+      --rose-bg: #FCE6E3;
+      --rose-border: #F1BCB5;
+      --rose-text: #9B2E26;
+      --rose-solid: #C64B41;
+
+      --lav-bg: #EFE9FA;
+      --lav-border: #D2C0F0;
+      --lav-text: #593B8A;
+
+      --radius: 18px;
+      --shadow-sm: 0 2px 10px rgba(74, 54, 34, 0.06);
+      --shadow-md: 0 8px 24px rgba(74, 54, 34, 0.10);
     }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -44,22 +73,25 @@
       -webkit-font-smoothing: antialiased;
     }
     body {
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
       min-height: 100vh;
     }
 
+    /* ===== HEADER CÁLIDO Y LIMPIO (OPPO RENO 5G) ===== */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 3px 14px rgba(74, 54, 34, 0.06);
     }
     .brand {
       display: flex;
@@ -68,46 +100,49 @@
       min-width: 0;
     }
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       flex-shrink: 0;
-      background: rgba(56,189,248,0.16);
-      border: 2px solid var(--sky);
+      background: linear-gradient(135deg, var(--sage-bg), var(--sky-bg));
+      border: 2px solid var(--sage-border);
       display: grid;
       place-items: center;
       font-weight: 900;
-      color: var(--sky);
-      font-size: 19px;
+      color: var(--sage-text);
+      font-size: 20px;
+      box-shadow: var(--shadow-sm);
     }
     .brand h1 {
       margin: 0;
       font-size: 18px;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       line-height: 1.1;
+      color: var(--text);
     }
     .brand small {
       display: block;
       font-size: 12px;
-      color: #CBD5E1;
+      color: var(--muted);
       margin-top: 2px;
+      font-weight: 600;
     }
     .hdr-pill {
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      border: 1px solid rgba(56,189,248,0.5);
-      background: rgba(56,189,248,0.18);
-      color: #E0F2FE;
+      border: 1.5px solid var(--peach-border);
+      background: var(--peach-bg);
+      color: var(--peach-text);
     }
     .hdr-pill.done {
-      background: rgba(16,185,129,0.2);
-      border-color: rgba(16,185,129,0.5);
-      color: #A7F3D0;
+      background: var(--sage-bg);
+      border-color: var(--sage-border);
+      color: var(--sage-text);
     }
 
     main {
@@ -116,23 +151,25 @@
       padding: 14px 12px;
     }
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: fadeIn .16s ease; }
+    .tab-pane.active { display: block; animation: fadeIn .18s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
+    /* ===== TARJETAS Y CAMPOS ERGONÓMICOS ===== */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 16px 14px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
     }
     .card-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #93C5FD;
-      margin: 0 0 14px 0;
+      color: var(--text-soft);
+      margin: 0 0 13px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -142,113 +179,184 @@
       display: block;
       font-size: 14px;
       font-weight: 700;
-      color: #CBD5E1;
+      color: var(--text-soft);
       margin-bottom: 6px;
     }
     input, select {
       width: 100%;
       min-height: 50px;
-      background: var(--surface-2);
+      background: var(--surface-warm);
       color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 13px;
       padding: 12px 14px;
       font-size: 16px;
+      font-weight: 600;
       outline: none;
-      transition: border-color .15s, box-shadow .15s;
+      transition: border-color .15s, box-shadow .15s, background .15s;
     }
     input:focus, select:focus {
-      border-color: var(--sky);
-      box-shadow: 0 0 0 3px rgba(56,189,248,0.22);
+      background: #FFFFFF;
+      border-color: var(--sage-solid);
+      box-shadow: 0 0 0 3px rgba(46, 125, 87, 0.16);
     }
-    input::placeholder { color: #64748B; }
+    input::placeholder { color: #A6988A; font-weight: 500; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
     .field { margin-bottom: 13px; position: relative; }
 
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 5px;
-      background: var(--surface-2);
+      gap: 6px;
+      background: var(--bg-soft);
       padding: 5px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1.5px solid var(--border);
-      margin-bottom: 13px;
+      margin-bottom: 14px;
     }
     .segmented button {
-      border: none;
+      border: 1.5px solid transparent;
       background: transparent;
-      color: var(--muted);
+      color: var(--text-soft);
       min-height: 44px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
+      transition: all .15s;
     }
-    .segmented button.active-venta { background: var(--accent); color: #052E16; }
-    .segmented button.active-entrada { background: var(--primary); color: #fff; }
-    .segmented button.active-baja { background: var(--warn); color: #1E1B08; }
+    .segmented button.active-venta {
+      background: var(--sage-solid); color: #fff; box-shadow: var(--shadow-sm);
+    }
+    .segmented button.active-entrada {
+      background: var(--sky-solid); color: #fff; box-shadow: var(--shadow-sm);
+    }
+    .segmented button.active-baja {
+      background: var(--peach-solid); color: #fff; box-shadow: var(--shadow-sm);
+    }
 
+    /* CHIPS RÁPIDOS (FECHA, CANTIDAD, PRODUCTOS FRECUENTES) */
+    .chip-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .chip-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 8px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--bg-soft);
+      color: var(--text-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform .08s, background .15s;
+    }
+    .chip:active { transform: scale(0.95); }
+    .chip.sage { background: var(--sage-bg); color: var(--sage-text); border-color: var(--sage-border); }
+    .chip.sky { background: var(--sky-bg); color: var(--sky-text); border-color: var(--sky-border); }
+    .chip.peach { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
+
+    .date-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .date-head-row label { margin-bottom: 0; }
+    .mini-date-btns { display: flex; gap: 6px; }
+    .mini-date-btns button {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-soft);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-date-btns button.active {
+      background: var(--sky-bg);
+      border-color: var(--sky-border);
+      color: var(--sky-text);
+    }
+
+    /* DROPDOWNS */
     .dropdown-list {
       position: absolute;
       left: 0; right: 0; top: 100%;
-      background: #0F172A;
-      border: 2px solid var(--sky);
-      border-radius: 12px;
+      background: #FFFFFF;
+      border: 2px solid var(--sage-solid);
+      border-radius: 14px;
       max-height: 260px;
       overflow-y: auto;
       z-index: 80;
       margin-top: 5px;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.7);
+      box-shadow: 0 14px 34px rgba(52, 38, 24, 0.18);
       display: none;
     }
     .dropdown-list.open { display: block; }
     .dropdown-item {
       padding: 13px 14px;
-      border-bottom: 1px solid rgba(51,65,85,0.6);
+      border-bottom: 1px solid var(--bg-soft);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      min-height: 52px;
+      min-height: 54px;
     }
     .dropdown-item:last-child { border-bottom: none; }
-    .dropdown-item:active, .dropdown-item:hover { background: rgba(59,130,246,0.24); }
-    .dropdown-item b { font-size: 15px; }
+    .dropdown-item:active, .dropdown-item:hover { background: var(--sage-bg); }
+    .dropdown-item b { font-size: 15px; color: var(--text); }
     .dropdown-item .sub { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
     .dropdown-item .price-pill {
-      background: rgba(16,185,129,0.18);
-      color: #6EE7B7;
-      padding: 5px 9px;
-      border-radius: 8px;
+      background: var(--sage-bg);
+      color: var(--sage-text);
+      border: 1px solid var(--sage-border);
+      padding: 5px 10px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
     }
 
+    /* ALERTAS PASTELES */
     .alert {
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 12px 14px;
       font-size: 14px;
       margin-top: 8px;
       display: none;
+      line-height: 1.35;
     }
     .alert.show { display: block; }
     .alert-warn {
-      background: rgba(245,158,11,0.15);
-      border: 1.5px solid rgba(245,158,11,0.5);
-      color: #FDE68A;
+      background: var(--peach-bg);
+      border: 1.5px solid var(--peach-border);
+      color: var(--peach-text);
     }
     .alert-info {
-      background: rgba(59,130,246,0.15);
-      border: 1.5px solid rgba(59,130,246,0.5);
-      color: #BFDBFE;
+      background: var(--sky-bg);
+      border: 1.5px solid var(--sky-border);
+      color: var(--sky-text);
     }
     .alert-repeat {
-      background: rgba(16,185,129,0.12);
-      border: 1.5px solid rgba(16,185,129,0.45);
-      color: #A7F3D0;
+      background: var(--sage-bg);
+      border: 1.5px solid var(--sage-border);
+      color: var(--sage-text);
     }
     .alert-actions {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
@@ -256,21 +364,23 @@
 
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--surface-2); border: 1.5px solid var(--border);
-      border-radius: 12px; padding: 12px 14px; margin-bottom: 13px; cursor: pointer;
+      background: var(--surface-tint); border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 12px 14px; margin-bottom: 13px; cursor: pointer;
       min-height: 56px;
     }
     .switch {
-      width: 50px; height: 28px; background: #475569; border-radius: 999px;
+      width: 50px; height: 28px; background: #CFC3B4; border-radius: 999px;
       position: relative; transition: .2s; flex-shrink: 0;
     }
     .switch::after {
       content: ""; position: absolute; width: 22px; height: 22px;
       background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: .2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
     }
-    .switch.on { background: var(--warn); }
+    .switch.on { background: var(--peach-solid); }
     .switch.on::after { left: 25px; }
 
+    /* BOTONES */
     .btn {
       border: none;
       border-radius: 13px;
@@ -287,37 +397,49 @@
       transition: opacity .15s, transform .08s;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: var(--accent); color: #052E16; }
-    .btn-warn { background: var(--warn); color: #1E1B08; }
-    .btn-danger { background: rgba(239,68,68,0.16); color: #FCA5A5; border: 1.5px solid rgba(239,68,68,0.45); }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-primary { background: var(--sky-solid); color: #fff; }
+    .btn-success { background: var(--sage-solid); color: #fff; }
+    .btn-warn { background: var(--peach-solid); color: #fff; }
+    .btn-peach-soft { background: var(--peach-bg); color: var(--peach-text); border: 1.5px solid var(--peach-border); }
+    .btn-sage-soft { background: var(--sage-bg); color: var(--sage-text); border: 1.5px solid var(--sage-border); }
+    .btn-danger { background: var(--rose-bg); color: var(--rose-text); border: 1.5px solid var(--rose-border); }
+    .btn-ghost { background: var(--bg-soft); color: var(--text); border: 1.5px solid var(--border-strong); }
     .btn-sm {
       min-height: 42px;
       padding: 8px 12px;
       font-size: 13px;
       width: auto;
-      border-radius: 10px;
+      border-radius: 11px;
     }
     .btn-icon {
-      width: 42px; height: 42px; min-height: 42px; padding: 0; border-radius: 10px;
+      width: 42px; height: 42px; min-height: 42px; padding: 0; border-radius: 11px;
       flex-shrink: 0; display: inline-grid; place-items: center; font-size: 17px;
     }
 
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
+    .kpi-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .kpi {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px;
+      background: var(--surface-tint);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
     }
-    .kpi span { font-size: 12px; color: var(--muted); display: block; margin-bottom: 2px; }
-    .kpi strong { font-size: 20px; color: #fff; }
-    .kpi strong.green { color: #34D399; }
+    .kpi.sage { background: var(--sage-bg); border-color: var(--sage-border); }
+    .kpi.peach { background: var(--peach-bg); border-color: var(--peach-border); }
+    .kpi.rose { background: var(--rose-bg); border-color: var(--rose-border); }
+    .kpi.sky { background: var(--sky-bg); border-color: var(--sky-border); }
+    .kpi span { font-size: 12px; color: var(--text-soft); display: block; margin-bottom: 2px; font-weight: 700; }
+    .kpi strong { font-size: 18px; color: var(--text); }
+    .kpi.sage strong { color: var(--sage-text); }
+    .kpi.peach strong { color: var(--peach-text); }
+    .kpi.rose strong { color: var(--rose-text); }
+    .kpi.sky strong { color: var(--sky-text); }
 
     .cart-item, .list-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
       margin-bottom: 9px;
       display: flex;
       justify-content: space-between;
@@ -326,87 +448,123 @@
     }
     .cart-qty-input {
       width: 78px;
-      min-height: 40px;
+      min-height: 42px;
       padding: 6px 8px;
       font-size: 15px;
       font-weight: 800;
       text-align: center;
-      border-radius: 9px;
+      border-radius: 10px;
     }
 
+    /* ETIQUETAS PASTELES */
     .pill {
       display: inline-block;
-      padding: 3px 8px;
-      border-radius: 7px;
+      padding: 4px 9px;
+      border-radius: 8px;
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.3px;
+      border: 1px solid transparent;
     }
-    .pill-venta { background: rgba(16,185,129,0.2); color: #6EE7B7; }
-    .pill-entrada { background: rgba(59,130,246,0.2); color: #93C5FD; }
-    .pill-baja { background: rgba(245,158,11,0.2); color: #FCD34D; }
-    .pill-pend { background: rgba(245,158,11,0.16); color: #FCD34D; }
-    .pill-exp { background: rgba(148,163,184,0.18); color: #CBD5E1; }
-    .pill-new { background: rgba(168,85,247,0.24); color: #D8B4FE; }
-    .pill-urgent { background: rgba(239,68,68,0.24); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.5); }
-    .pill-today { background: rgba(56,189,248,0.22); color: #7DD3FC; border: 1px solid rgba(56,189,248,0.5); }
-    .pill-soon { background: rgba(245,158,11,0.2); color: #FDE68A; border: 1px solid rgba(245,158,11,0.45); }
-    .pill-ready { background: rgba(245,158,11,0.22); color: #FDE68A; border: 1px solid rgba(245,158,11,0.6); }
-    .pill-done { background: rgba(16,185,129,0.22); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.5); }
-    .pill-debt { background: rgba(239,68,68,0.24); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.6); }
+    .pill-venta { background: var(--sage-bg); color: var(--sage-text); border-color: var(--sage-border); }
+    .pill-entrada { background: var(--sky-bg); color: var(--sky-text); border-color: var(--sky-border); }
+    .pill-baja { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
+    .pill-pend { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
+    .pill-exp { background: var(--bg-soft); color: var(--text-soft); border-color: var(--border); }
+    .pill-new { background: var(--lav-bg); color: var(--lav-text); border-color: var(--lav-border); }
+    .pill-urgent { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
+    .pill-today { background: var(--sky-bg); color: var(--sky-text); border-color: var(--sky-border); }
+    .pill-soon { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
+    .pill-ready { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-solid); }
+    .pill-done { background: var(--sage-bg); color: var(--sage-text); border-color: var(--sage-border); }
+    .pill-debt { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-solid); }
 
-    /* ===== SECCIÓN PEDIDOS, ENTREGAS Y COBROS ===== */
+    /* ===== SECCIÓN PEDIDOS, CAJA DEL DÍA Y COBROS ===== */
+    .today-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .today-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+    .today-box span {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+    }
+    .today-box strong {
+      font-size: 18px;
+      color: var(--text);
+      display: block;
+      margin-top: 2px;
+    }
+    .today-box.cash strong { color: var(--sage-text); }
+
+    .debt-banner {
+      display: none;
+      background: var(--rose-bg);
+      border: 1.5px solid var(--rose-border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .debt-banner.show { display: flex; }
+    .debt-banner .lbl { font-size: 12px; color: var(--rose-text); font-weight: 800; }
+    .debt-banner b { color: var(--rose-text); font-size: 20px; display: block; margin-top: 1px; }
+
     .delivery-summary-card {
-      background: linear-gradient(135deg, #111827, #172554);
-      border: 1.5px solid #1E40AF;
+      background: linear-gradient(135deg, #FFFDF9 0%, #F4ECE0 100%);
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
     }
     .prog-top {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 14px; margin-bottom: 8px;
     }
     .prog-track {
-      height: 10px; background: rgba(15,23,42,0.85); border-radius: 999px; overflow: hidden;
-      border: 1px solid rgba(148,163,184,0.22);
+      height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden;
+      border: 1px solid var(--border);
     }
     .prog-fill {
-      height: 100%; background: linear-gradient(90deg, #38BDF8, #10B981);
+      height: 100%; background: linear-gradient(90deg, var(--sky-solid), var(--sage-solid));
       border-radius: 999px; transition: width .25s ease;
     }
+    .prog-fill.pay {
+      background: linear-gradient(90deg, var(--peach-solid), var(--sage-solid));
+    }
     .prog-note {
-      margin-top: 9px; font-size: 12px; color: #BFDBFE; line-height: 1.35;
+      margin-top: 9px; font-size: 12px; color: var(--text-soft); line-height: 1.4;
     }
-
-    .debt-banner {
-      display: none;
-      background: rgba(239,68,68,0.14);
-      border: 1.5px solid rgba(239,68,68,0.5);
-      border-radius: 13px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .debt-banner.show { display: flex; }
-    .debt-banner b { color: #FCA5A5; font-size: 16px; }
 
     .prod-drawer {
       display: none;
       margin-top: 10px;
-      background: rgba(15,23,42,0.75);
-      border: 1px solid rgba(56,189,248,0.35);
-      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
       padding: 10px 12px;
     }
     .prod-drawer.open { display: block; }
     .prod-sum-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 7px 0; border-bottom: 1px solid rgba(51,65,85,0.5); font-size: 14px;
+      padding: 8px 0; border-bottom: 1px solid var(--bg-soft); font-size: 14px;
     }
     .prod-sum-row:last-child { border-bottom: none; }
 
@@ -417,12 +575,12 @@
       margin-bottom: 10px;
     }
     .filter-bar button {
-      background: var(--surface-2); color: #CBD5E1; border: 1.5px solid var(--border);
-      min-height: 44px; padding: 8px 10px; border-radius: 11px;
+      background: var(--surface); color: var(--text-soft); border: 1.5px solid var(--border);
+      min-height: 44px; padding: 8px 10px; border-radius: 12px;
       font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .filter-bar button.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
+      background: var(--text); color: #FAF6F0; border-color: var(--text);
     }
     .filter-bar button.span-2 { grid-column: span 2; }
 
@@ -435,65 +593,78 @@
     .date-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 10px 13px;
-      background: #0F172A;
+      background: var(--bg-soft);
       border: 1.5px solid var(--border);
-      border-left: 5px solid var(--primary);
-      border-radius: 12px;
+      border-left: 5px solid var(--sky-solid);
+      border-radius: 13px;
       margin-bottom: 10px;
     }
-    .date-header.urgent { border-left-color: var(--danger); }
-    .date-header.today { border-left-color: var(--sky); }
-    .date-header.done { border-left-color: var(--accent); opacity: 0.8; }
+    .date-header.urgent { border-left-color: var(--rose-solid); background: #FDF2F0; }
+    .date-header.today { border-left-color: var(--sky-solid); background: #F1F6FB; }
+    .date-header.done { border-left-color: var(--sage-solid); background: #F1F8F4; }
     .date-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .date-meta { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
+    .date-meta { font-size: 12px; color: var(--text-soft); text-align: right; white-space: nowrap; }
 
     .client-order-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       margin-bottom: 12px;
       overflow: hidden;
-      transition: border-color .2s, opacity .2s;
+      box-shadow: var(--shadow-sm);
+      transition: border-color .2s;
     }
     .client-order-card.ready-to-deliver {
-      border-color: var(--warn);
-      box-shadow: 0 0 0 1px rgba(245,158,11,0.25);
+      border-color: var(--peach-solid);
+      box-shadow: 0 3px 14px rgba(208, 125, 38, 0.14);
     }
     .client-order-card.is-delivered-debt {
-      border-color: rgba(239,68,68,0.65);
+      border-color: var(--rose-solid);
+    }
+    .client-order-card.is-delivered-abono {
+      border-color: var(--peach-solid);
     }
     .client-order-card.is-delivered-paid {
-      border-color: rgba(16,185,129,0.55);
-      opacity: 0.74;
+      border-color: var(--sage-border);
+      background: #FCFDFC;
     }
     .client-order-head {
-      background: rgba(30,41,59,0.92);
+      background: var(--surface-tint);
       padding: 12px 13px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      border-bottom: 1px solid rgba(51,65,85,0.8);
+      border-bottom: 1.5px solid var(--border);
     }
-    .client-head-info { min-width: 0; flex: 1; }
     .client-head-name {
       font-weight: 900;
       font-size: 16px;
-      color: #F8FAFC;
+      color: var(--text);
       line-height: 1.2;
       word-break: break-word;
     }
     .client-head-sub {
       font-size: 13px;
-      color: #CBD5E1;
-      margin-top: 5px;
+      color: var(--text-soft);
+      margin-top: 6px;
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
+    .pay-mini-bar {
+      margin-top: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+    .pay-mini-top {
+      display: flex; justify-content: space-between; font-size: 12px; font-weight: 800;
+      margin-bottom: 5px;
+    }
 
     .order-item-row {
       padding: 13px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      border-bottom: 1px solid rgba(51,65,85,0.5);
+      border-bottom: 1px solid var(--bg-soft);
       transition: background .15s;
     }
     .order-item-row:last-child { border-bottom: none; }
@@ -504,16 +675,16 @@
       display: flex; gap: 6px; flex-shrink: 0;
     }
     .check-box {
-      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
-      border: 2px solid #64748B; background: rgba(15,23,42,0.8);
+      width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+      border: 2px solid var(--border-strong); background: #FFFFFF;
       display: grid; place-items: center; font-size: 17px; font-weight: 900;
       color: transparent; transition: all .15s;
     }
     .check-box.checked {
-      background: var(--accent); border-color: var(--accent); color: #052E16;
+      background: var(--sage-solid); border-color: var(--sage-solid); color: #FFFFFF;
     }
     .order-item-row.is-done {
-      background: rgba(16,185,129,0.08);
+      background: #F4FAF6;
     }
     .order-item-row.is-done .item-prod {
       text-decoration: line-through;
@@ -523,52 +694,70 @@
       text-decoration: line-through;
       opacity: 0.72;
     }
-    .item-prod { font-weight: 800; font-size: 15px; line-height: 1.25; word-break: break-word; }
-    .item-sub { font-size: 13px; color: #CBD5E1; margin-top: 3px; }
+    .item-prod { font-weight: 800; font-size: 15px; line-height: 1.25; word-break: break-word; color: var(--text); }
+    .item-sub { font-size: 13px; color: var(--text-soft); margin-top: 3px; }
     .item-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 
     .client-order-foot {
-      background: rgba(15,23,42,0.68);
+      background: var(--surface-tint);
       padding: 10px 12px;
-      border-top: 1px solid rgba(51,65,85,0.6);
+      border-top: 1.5px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    .client-order-foot .btn { width: 100%; min-height: 44px; font-size: 13px; padding: 8px 10px; }
+    .client-order-foot .btn { width: 100%; min-height: 45px; font-size: 13px; padding: 8px 10px; }
 
-    /* ===== MODAL DE EDICIÓN ===== */
+    /* ===== MODALES (PAGOS/ABONOS, EDITAR PEDIDO, EDITAR CLIENTE) ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(43, 33, 26, 0.55);
+      backdrop-filter: blur(3px);
       z-index: 150;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
       width: 100%;
       max-width: 540px;
-      background: var(--surface);
-      border: 1.5px solid var(--primary);
-      border-radius: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-warm);
+      border: 2px solid var(--border-strong);
+      border-radius: 22px;
       padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
-      box-shadow: 0 -10px 40px rgba(0,0,0,0.7);
-      animation: fadeIn .15s ease;
+      box-shadow: 0 -10px 40px rgba(43, 33, 26, 0.25);
+      animation: fadeIn .16s ease;
+    }
+    .abono-hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      font-size: 14px;
     }
 
+    /* ===== NAVEGACIÓN INFERIOR BEIGE PASTEL ===== */
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: #0F172A;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
       border-top: 1.5px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      gap: 4px;
       z-index: 90;
+      box-shadow: 0 -4px 16px rgba(74, 54, 34, 0.06);
     }
     nav.bottom-nav button {
       background: transparent;
@@ -579,43 +768,51 @@
       align-items: center;
       gap: 3px;
       padding: 7px 2px;
+      border-radius: 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      transition: background .15s, color .15s;
     }
-    nav.bottom-nav button .ico { font-size: 22px; line-height: 1; }
-    nav.bottom-nav button.active { color: var(--sky); }
+    nav.bottom-nav button .ico { font-size: 21px; line-height: 1; }
+    nav.bottom-nav button.active {
+      background: var(--sage-bg);
+      color: var(--sage-text);
+    }
 
     #toast {
       position: fixed;
-      bottom: calc(92px + env(safe-area-inset-bottom));
+      bottom: calc(94px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background: #10B981;
-      color: #052E16;
+      background: var(--text);
+      color: #FAF6F0;
       font-weight: 800;
       font-size: 14px;
       padding: 12px 18px;
       border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
-      z-index: 160;
+      box-shadow: var(--shadow-md);
+      z-index: 170;
       display: none;
       max-width: 92vw;
       text-align: center;
     }
-    #toast.err { background: #EF4444; color: #fff; }
+    #toast.err { background: var(--rose-solid); color: #fff; }
     #installBanner {
       display: none;
-      background: linear-gradient(90deg, #1E3A8A, #0F766E);
+      background: var(--sage-bg);
+      border: 1.5px solid var(--sage-border);
+      color: var(--sage-text);
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: 15px;
       margin-bottom: 12px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-size: 14px;
+      font-weight: 700;
     }
-    .empty { text-align: center; color: var(--muted); padding: 30px 14px; font-size: 15px; }
+    .empty { text-align: center; color: var(--muted); padding: 30px 14px; font-size: 15px; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -653,8 +850,14 @@
       </div>
 
       <div class="field">
-        <label>Fecha del pedido</label>
-        <input type="date" id="inpFecha" />
+        <div class="date-head-row">
+          <label>Fecha del pedido</label>
+          <div class="mini-date-btns">
+            <button id="btnDateHoy" class="active" onclick="setQuickDate(0)">Hoy</button>
+            <button id="btnDateManana" onclick="setQuickDate(1)">Mañana</button>
+          </div>
+        </div>
+        <input type="date" id="inpFecha" onchange="syncQuickDateButtons()" />
       </div>
 
       <div class="field" id="boxClienteField">
@@ -672,7 +875,7 @@
 
       <div class="toggle-row" onclick="toggleReventa()">
         <div>
-          <b style="font-size:15px;">¿Es producto de REVENTA?</b>
+          <b style="font-size:15px;color:var(--text);">¿Es producto de REVENTA?</b>
           <div style="font-size:12px;color:var(--muted);">Activa solo si no está en el catálogo</div>
         </div>
         <div id="swReventa" class="switch"></div>
@@ -683,6 +886,7 @@
         <input type="text" id="inpProducto" placeholder="Ej: rejilla union, valvula oring..." autocomplete="off"
                oninput="onProdInput()" onfocus="onProdInput()" />
         <div id="ddProductos" class="dropdown-list"></div>
+        <div id="quickProdChips" class="chip-scroll"></div>
         <div id="alertProd" class="alert alert-info"></div>
       </div>
 
@@ -694,6 +898,13 @@
       <div class="field">
         <label>Cantidad (unidades)</label>
         <input type="number" id="inpCant" inputmode="numeric" placeholder="Ej: 100" oninput="calcLive()" />
+        <div class="chip-row">
+          <button class="chip" onclick="addCantChip(50)">+50</button>
+          <button class="chip sage" onclick="addCantChip(100)">+100</button>
+          <button class="chip sage" onclick="addCantChip(200)">+200</button>
+          <button class="chip sky" onclick="addCantChip(500)">+500</button>
+          <button class="chip peach" onclick="document.getElementById('inpCant').value='';calcLive();">Borrar</button>
+        </div>
       </div>
 
       <div class="row">
@@ -707,18 +918,20 @@
         </div>
       </div>
 
+      <div id="alertComboRejilla" class="alert alert-info" style="margin-top:0;margin-bottom:13px;"></div>
+
       <div class="kpi-grid">
         <div class="kpi">
           <span>Total ítem</span>
           <strong id="liveTotal">$0</strong>
         </div>
-        <div class="kpi">
+        <div class="kpi sage">
           <span>Ganancia aprox.</span>
-          <strong id="liveUtil" class="green">$0</strong>
+          <strong id="liveUtil">$0</strong>
         </div>
       </div>
 
-      <div class="row">
+      <div class="row" style="margin-bottom:0;">
         <button class="btn btn-ghost" onclick="agregarAlCarrito()">➕ Otro producto</button>
         <button class="btn btn-success" onclick="guardarDirectoOCarrito()">✅ Guardar</button>
       </div>
@@ -732,17 +945,28 @@
       <div id="cartList"></div>
       <div class="kpi-grid" style="margin-top:10px;">
         <div class="kpi"><span>Total Pedido</span><strong id="cartTotal">$0</strong></div>
-        <div class="kpi"><span>Ganancia Pedido</span><strong id="cartUtil" class="green">$0</strong></div>
+        <div class="kpi sage"><span>Ganancia Pedido</span><strong id="cartUtil">$0</strong></div>
       </div>
       <button class="btn btn-success" onclick="confirmarCarrito()">✅ Guardar pedido completo</button>
     </div>
   </section>
 
-  <!-- ================= TAB 2: PEDIDOS Y ENTREGAS ================= -->
+  <!-- ================= TAB 2: PEDIDOS, ENTREGAS Y COBROS ================= -->
   <section id="tab-movs" class="tab-pane">
+    <div class="today-strip">
+      <div class="today-box">
+        <span>🚚 Entregado hoy</span>
+        <strong id="todayEntregado">$0</strong>
+      </div>
+      <div class="today-box cash">
+        <span>💵 Cobrado hoy</span>
+        <strong id="todayCobrado">$0</strong>
+      </div>
+    </div>
+
     <div id="debtBanner" class="debt-banner" onclick="setMovFilter('POR_COBRAR')">
       <div>
-        <div style="font-size:12px;color:#FCA5A5;font-weight:700;">💰 POR COBRAR (FIADO / DEBE)</div>
+        <div class="lbl">💰 SALDO POR COBRAR (FIADO / ABONOS)</div>
         <b id="debtTotalTxt">$0</b>
       </div>
       <span class="pill pill-debt" id="debtCountTxt">0 pedidos</span>
@@ -750,14 +974,14 @@
 
     <div class="delivery-summary-card">
       <div class="prog-top">
-        <b>📦 Control en casa</b>
-        <span id="progCount" style="font-weight:800;color:#6EE7B7;">0 hechos • 0 entregados</span>
+        <b>📦 Control de taller</b>
+        <span id="progCount" style="font-weight:800;color:var(--sage-text);">0 hechos • 0 entregados</span>
       </div>
       <div class="prog-track">
         <div id="progFill" class="prog-fill" style="width:0%;"></div>
       </div>
       <div class="prog-note">
-        Toca cada producto para <b>tacharlo cuando ya esté hecho</b>. Solo lo que esté <b>hecho y entregado</b> se pasará a Excel.
+        Toca cada producto para <b>tacharlo cuando esté hecho</b>. Solo lo <b>hecho y entregado</b> se exporta a Excel.
       </div>
       <div style="margin-top:10px;">
         <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="toggleProdDrawer()">
@@ -804,6 +1028,11 @@
       <button class="btn btn-primary" onclick="crearClienteManual()">Guardar Cliente</button>
     </div>
 
+    <div class="filter-bar" style="margin-bottom:10px;">
+      <button class="active" id="cflt-TODOS" onclick="setCliFilter('TODOS')">👥 Todos</button>
+      <button id="cflt-DEUDA" onclick="setCliFilter('DEUDA')">💰 Con deuda</button>
+    </div>
+
     <div class="field">
       <input type="text" id="searchCli" placeholder="Buscar cliente..." oninput="renderClientes()" />
     </div>
@@ -817,28 +1046,38 @@
         <span>📊 Pasar pedidos al Excel</span>
         <span id="syncPillCount" class="pill pill-pend">0 listos</span>
       </div>
-      <p style="font-size:14px;color:#CBD5E1;margin-top:0;line-height:1.4;">
-        Exporta <b>únicamente los pedidos que ya están hechos y entregados</b> (además de entradas o bajas nuevas). Los pedidos que aún no se han entregado se quedan aquí esperando.
+      <p style="font-size:14px;color:var(--text-soft);margin-top:0;line-height:1.45;">
+        Exporta <b>únicamente los pedidos hechos y entregados</b> (más entradas o bajas nuevas). Los que faltan por entregar se quedan aquí esperando.
       </p>
+      <div class="kpi-grid">
+        <div class="kpi sage">
+          <span>Listos para Excel</span>
+          <strong id="syncReadyNum">0</strong>
+        </div>
+        <div class="kpi peach">
+          <span>Esperando entrega</span>
+          <strong id="syncWaitNum">0</strong>
+        </div>
+      </div>
       <div class="field">
         <button class="btn btn-success" onclick="exportarExcelPuente()">📤 Enviar entregados a Excel (.xlsx)</button>
       </div>
       <div class="row">
-        <button class="btn btn-primary" onclick="document.getElementById('fileImportXlsx').click()">📥 Traer precios del PC</button>
+        <button class="btn btn-primary" onclick="document.getElementById('fileImportXlsx').click()">📥 Traer precios PC</button>
         <button class="btn btn-ghost" onclick="exportarBackupJSON()">💾 Guardar copia</button>
       </div>
       <input type="file" id="fileImportXlsx" accept=".xlsx,.xls" style="display:none" onchange="importarExcelDesdePC(event)" />
       <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);">
         <span id="lblLastSync">Última vez: —</span>
-        <a href="#" onclick="document.getElementById('fileImportJson').click();return false;" style="color:#60A5FA;font-weight:700;">Restaurar copia</a>
+        <a href="#" onclick="document.getElementById('fileImportJson').click();return false;" style="color:var(--sky-text);font-weight:800;">Restaurar copia</a>
         <input type="file" id="fileImportJson" accept=".json" style="display:none" onchange="importarBackupJSON(event)" />
       </div>
     </div>
 
     <div class="card">
       <div class="card-title"><span>🧹 Mantenimiento del celular</span></div>
-      <p style="font-size:13px;color:var(--muted);margin-top:0;line-height:1.4;">
-        Quita de la pantalla los pedidos de hace más de 30 días que ya fueron <b>entregados, pagados y pasados a Excel</b>. Nunca borra pedidos fiados ni pendientes.
+      <p style="font-size:13px;color:var(--text-soft);margin-top:0;line-height:1.45;">
+        Limpia de la pantalla los pedidos de hace más de 30 días que ya están <b>entregados, pagados 100% y pasados a Excel</b>. Nunca borra deudas ni pendientes.
       </p>
       <button class="btn btn-ghost" onclick="limpiarHistorialViejo()">🧹 Limpiar pedidos viejos (+30 días)</button>
     </div>
@@ -853,6 +1092,73 @@
   </section>
 </main>
 
+<!-- ================= MODAL COBRO Y ABONOS PARCIALES ================= -->
+<div id="payModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalPago()">
+  <div class="modal-sheet">
+    <div class="card-title" style="margin-bottom:8px;">
+      <span>💵 Registrar Pago o Abono</span>
+      <button class="btn btn-ghost btn-sm" onclick="cerrarModalPago()">✕</button>
+    </div>
+    <div id="payCliName" style="font-size:17px;font-weight:900;color:var(--text);"></div>
+    <div id="payFechaSub" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></div>
+
+    <div class="kpi-grid-3">
+      <div class="kpi">
+        <span>Total</span>
+        <strong id="payTotalVal" style="font-size:15px;">$0</strong>
+      </div>
+      <div class="kpi sage">
+        <span>Abonado</span>
+        <strong id="payAbonadoVal" style="font-size:15px;">$0</strong>
+      </div>
+      <div class="kpi rose">
+        <span>Falta</span>
+        <strong id="paySaldoVal" style="font-size:15px;">$0</strong>
+      </div>
+    </div>
+
+    <div class="prog-track" style="margin-bottom:14px;">
+      <div id="payProgFill" class="prog-fill pay" style="width:0%;"></div>
+    </div>
+
+    <div id="payFormArea">
+      <div class="field">
+        <button class="btn btn-success" id="btnPagarTodoModal" onclick="pagarSaldoCompletoModal()">💵 Pagó todo el saldo</button>
+      </div>
+
+      <div style="text-align:center;font-size:12px;font-weight:800;color:var(--muted);margin:10px 0;">
+        — O ESCRIBE CUÁNTO ABONÓ —
+      </div>
+
+      <div class="field">
+        <label>¿Cuánto pagó hoy? ($)</label>
+        <input type="number" id="inpAbonoMonto" inputmode="numeric" placeholder="Ej: 50000" />
+        <div class="chip-row">
+          <button class="chip" onclick="sumarAbonoChip(20000)">+$20 mil</button>
+          <button class="chip peach" onclick="sumarAbonoChip(50000)">+$50 mil</button>
+          <button class="chip peach" onclick="sumarAbonoChip(100000)">+$100 mil</button>
+          <button class="chip sky" onclick="ponerMitadSaldo()">Mitad</button>
+        </div>
+      </div>
+
+      <button class="btn btn-warn" onclick="registrarAbonoParcial()">✅ Guardar abono</button>
+    </div>
+
+    <div id="payFullBanner" class="alert alert-repeat" style="margin-top:0;margin-bottom:12px;text-align:center;">
+      <b>✅ ¡Este pedido ya está 100% pagado!</b>
+    </div>
+
+    <div id="payHistoryWrap" style="margin-top:14px;display:none;">
+      <div class="card-title" style="margin-bottom:8px;"><span>📜 Pagos registrados</span></div>
+      <div id="payHistoryList"></div>
+    </div>
+
+    <div id="payResetWrap" style="margin-top:12px;display:none;">
+      <button class="btn btn-danger btn-sm" style="width:100%;" onclick="resetearPagosPedido()">↩️ Dejar todo como fiado ($0 pagado)</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= MODAL EDITAR PEDIDO ================= -->
 <div id="editModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalEditar()">
   <div class="modal-sheet">
@@ -860,10 +1166,10 @@
       <span>✏️ Editar producto</span>
       <button class="btn btn-ghost btn-sm" onclick="cerrarModalEditar()">✕</button>
     </div>
-    <div id="editProdTitle" style="font-size:15px;font-weight:800;margin-bottom:4px;"></div>
+    <div id="editProdTitle" style="font-size:16px;font-weight:900;margin-bottom:3px;"></div>
     <div id="editCliSub" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></div>
     <div id="editExpWarn" class="alert alert-warn" style="margin-top:0;margin-bottom:12px;">
-      Este registro ya fue pasado a Excel. Si lo modificas aquí, revisa también el archivo del PC si hace falta.
+      Este registro ya fue pasado a Excel. Si lo modificas aquí, revisa también el Excel del PC.
     </div>
 
     <div class="field">
@@ -885,7 +1191,7 @@
       </div>
     </div>
 
-    <div class="kpi" style="margin-bottom:14px;">
+    <div class="kpi sage" style="margin-bottom:14px;">
       <span>Nuevo Total</span>
       <strong id="editLiveTotal">$0</strong>
     </div>
@@ -893,6 +1199,29 @@
     <div class="row" style="margin-bottom:0;">
       <button class="btn btn-ghost" onclick="cerrarModalEditar()">Cancelar</button>
       <button class="btn btn-success" onclick="guardarEdicionMov()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL EDITAR CLIENTE ================= -->
+<div id="editCliModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalCli()">
+  <div class="modal-sheet">
+    <div class="card-title" style="margin-bottom:10px;">
+      <span>✏️ Datos del cliente</span>
+      <button class="btn btn-ghost btn-sm" onclick="cerrarModalCli()">✕</button>
+    </div>
+    <div id="editCliTitle" style="font-size:16px;font-weight:900;margin-bottom:12px;"></div>
+    <div class="field">
+      <label>Teléfono</label>
+      <input type="tel" id="editCliTel" placeholder="300..." />
+    </div>
+    <div class="field">
+      <label>Ciudad / Sector</label>
+      <input type="text" id="editCliCiudad" placeholder="Bogotá / Kennedy" />
+    </div>
+    <div class="row" style="margin-bottom:0;">
+      <button class="btn btn-ghost" onclick="cerrarModalCli()">Cancelar</button>
+      <button class="btn btn-success" onclick="guardarEdicionCli()">💾 Guardar</button>
     </div>
   </div>
 </div>
@@ -925,8 +1254,11 @@ let isReventa = false;
 let selectedProdObj = null;
 let cart = [];
 let movFilter = 'PENDIENTES';
+let cliFilter = 'TODOS';
 let sortAsc = true;
 let editingId = null;
+let editingCliName = null;
+let activePayGroup = null;
 let deferredPrompt = null;
 
 function loadDB() {
@@ -935,6 +1267,7 @@ function loadDB() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed.catalogo && parsed.clientes && parsed.movimientos) {
+        if (!parsed.pagos || typeof parsed.pagos !== 'object') parsed.pagos = {};
         parsed.movimientos.forEach(m => {
           if (typeof m.hecho !== 'boolean') m.hecho = Boolean(m.entregado);
           if (typeof m.entregadoCliente !== 'boolean') m.entregadoCliente = (m.tipo !== 'VENTA');
@@ -948,6 +1281,7 @@ function loadDB() {
     catalogo: INITIAL_CATALOGO,
     clientes: INITIAL_CLIENTES,
     movimientos: [],
+    pagos: {},
     config: { ppKg: 4300, lastSync: 'Aún no' }
   };
   localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
@@ -1019,7 +1353,77 @@ function showToast(msg, isErr = false) {
   window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2700);
 }
 
-/* REGLA CLAVE: Solo pasa a Excel lo que esta HECHO Y ENTREGADO (o ENTRADA/BAJA) */
+/* ================= MOTOR DE PAGOS Y ABONOS PARCIALES ================= */
+function getPayKey(fecha, cliente) {
+  return (fecha || '9999-99-99') + '||' + normalizeStr(cliente || 'MOSTRADOR');
+}
+
+function getOrderVentas(fecha, cliente) {
+  const cNorm = normalizeStr(cliente || 'MOSTRADOR');
+  return DB.movimientos.filter(m =>
+    m.tipo === 'VENTA' &&
+    (m.fecha || '9999-99-99') === (fecha || '9999-99-99') &&
+    normalizeStr(m.cliente || 'MOSTRADOR') === cNorm
+  );
+}
+
+function getPagoInfo(fecha, cliente, ventasOpt) {
+  const ventas = ventasOpt || getOrderVentas(fecha, cliente);
+  const total = ventas.reduce((s, m) => s + (Number(m.totalVenta) || 0), 0);
+  const key = getPayKey(fecha, cliente);
+  const rec = DB.pagos && DB.pagos[key];
+
+  let abonos = [];
+  let abonado = 0;
+
+  if (rec && Array.isArray(rec.abonos)) {
+    abonos = rec.abonos;
+    abonado = abonos.reduce((s, a) => s + (Number(a.monto) || 0), 0);
+  } else if (ventas.length > 0 && ventas.every(m => m.pagado)) {
+    // Compatibilidad con pedidos marcados como pagados en V4
+    abonado = total;
+  }
+
+  const saldo = Math.max(0, total - abonado);
+  let estadoPago = 'FIADO';
+  if (total <= 0 || saldo <= 0) estadoPago = 'PAGADO';
+  else if (abonado > 0) estadoPago = 'ABONO';
+
+  const pct = total > 0 ? Math.min(100, Math.round((abonado / total) * 100)) : 100;
+  return { key, total, abonado, saldo, estadoPago, abonos, pct };
+}
+
+function syncPagadoFlags(fecha, cliente) {
+  const ventas = getOrderVentas(fecha, cliente);
+  const info = getPagoInfo(fecha, cliente, ventas);
+  const isPaid = info.saldo <= 0;
+  ventas.forEach(m => { m.pagado = isPaid; });
+}
+
+function calcularDeudaCliente(nombreCliente) {
+  const cNorm = normalizeStr(nombreCliente);
+  const fechasSet = new Set();
+  DB.movimientos.forEach(m => {
+    if (m.tipo === 'VENTA' && m.entregadoCliente && normalizeStr(m.cliente) === cNorm) {
+      fechasSet.add(m.fecha || '9999-99-99');
+    }
+  });
+  let deuda = 0;
+  let pedidosConDeuda = 0;
+  fechasSet.forEach(f => {
+    const ventas = getOrderVentas(f, nombreCliente);
+    if (ventas.length && ventas.every(x => x.entregadoCliente)) {
+      const info = getPagoInfo(f, nombreCliente, ventas);
+      if (info.saldo > 0) {
+        deuda += info.saldo;
+        pedidosConDeuda++;
+      }
+    }
+  });
+  return { deuda, pedidosConDeuda };
+}
+
+/* REGLA ESTRICTA EXCEL: Solo pasa a Excel lo HECHO Y ENTREGADO (o ENTRADA/BAJA) */
 function esListoParaExcel(m) {
   if (m.estado !== 'PENDIENTE') return false;
   if (m.tipo !== 'VENTA') return true;
@@ -1028,14 +1432,20 @@ function esListoParaExcel(m) {
 
 function updateBadges() {
   const listosExcel = DB.movimientos.filter(esListoParaExcel).length;
+  const esperandoEntrega = DB.movimientos.filter(m => m.estado === 'PENDIENTE' && m.tipo === 'VENTA' && !esListoParaExcel(m)).length;
+
   const sp = document.getElementById('syncPillCount');
   if (sp) {
-    sp.textContent = listosExcel === 1 ? '1 listo para Excel' : listosExcel + ' listos para Excel';
+    sp.textContent = listosExcel === 1 ? '1 listo' : listosExcel + ' listos';
     sp.className = listosExcel > 0 ? 'pill pill-pend' : 'pill pill-done';
   }
+  const sr = document.getElementById('syncReadyNum');
+  const sw = document.getElementById('syncWaitNum');
+  if (sr) sr.textContent = listosExcel;
+  if (sw) sw.textContent = esperandoEntrega;
 
   const ventasPend = DB.movimientos.filter(m => m.tipo === 'VENTA' && !m.entregadoCliente);
-  const grupos = new Set(ventasPend.map(m => (m.fecha || '') + '|' + (m.cliente || '')));
+  const grupos = new Set(ventasPend.map(m => (m.fecha || '') + '|' + normalizeStr(m.cliente || '')));
   const nPedidos = grupos.size;
   const db = document.getElementById('deliverBadge');
   db.textContent = nPedidos === 0 ? '✓ Al día' : (nPedidos === 1 ? '1 por entregar' : nPedidos + ' por entregar');
@@ -1052,9 +1462,24 @@ function switchTab(tab) {
   document.getElementById('tab-' + tab).classList.add('active');
   document.getElementById('nav-' + tab).classList.add('active');
   window.scrollTo({ top: 0, behavior: 'instant' });
+  if (tab === 'registrar') renderQuickProdChips();
   if (tab === 'movs') renderMovs();
   if (tab === 'clientes') renderClientes();
   if (tab === 'sync') renderCatalogo();
+}
+
+function setQuickDate(offsetDays) {
+  const target = addDaysISO(todayISO(), offsetDays);
+  document.getElementById('inpFecha').value = target;
+  syncQuickDateButtons();
+}
+
+function syncQuickDateButtons() {
+  const val = document.getElementById('inpFecha').value;
+  const hoy = todayISO();
+  const man = addDaysISO(hoy, 1);
+  document.getElementById('btnDateHoy').classList.toggle('active', val === hoy);
+  document.getElementById('btnDateManana').classList.toggle('active', val === man);
 }
 
 function setTipo(t) {
@@ -1086,6 +1511,7 @@ function setTipo(t) {
   }
   document.getElementById('alertCliente').classList.remove('show');
   document.getElementById('alertRepeat').classList.remove('show');
+  document.getElementById('alertComboRejilla').classList.remove('show');
   calcLive();
 }
 
@@ -1098,18 +1524,123 @@ function toggleReventa() {
     selectedProdObj = null;
     document.getElementById('inpPrecio').value = '';
     document.getElementById('inpCosto').value = '';
+    document.getElementById('alertComboRejilla').classList.remove('show');
   }
   calcLive();
 }
 
-/* ---------- REPETIR ÚLTIMO PEDIDO DEL CLIENTE (#5) ---------- */
+/* ---------- PRODUCTOS RÁPIDOS (FRECUENTES) ---------- */
+function renderQuickProdChips() {
+  const wrap = document.getElementById('quickProdChips');
+  if (!wrap) return;
+  const counts = {};
+  DB.movimientos.forEach(m => {
+    if (!m.esReventa && m.productoDisplay) {
+      counts[m.productoDisplay] = (counts[m.productoDisplay] || 0) + 1;
+    }
+  });
+  const defaults = ['VALVULA UNION PVC', 'REJILLA 3X 1 1/2" PVC', 'VALVULA ORING 1 1/2"', 'ACORDEON DOBLE', 'MALLA HOJALATA'];
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const topList = [];
+  [...sorted, ...defaults].forEach(name => {
+    if (topList.length < 5 && !topList.includes(name) && DB.catalogo.some(p => p.producto === name)) {
+      topList.push(name);
+    }
+  });
+  wrap.innerHTML = topList.map(p => `
+    <button class="chip" onclick="selectProducto('${escapeJs(p)}')">⚡ ${escapeHtml(p)}</button>
+  `).join('');
+}
+
+function addCantChip(delta) {
+  const inp = document.getElementById('inpCant');
+  const cur = Number(inp.value) || 0;
+  inp.value = cur + delta;
+  calcLive();
+}
+
+/* ---------- COMBO INTELIGENTE VALVULA UNION -> REJILLA 3X 1 1/2" PVC ---------- */
+function esValvulaUnionPVC(nombre) {
+  const n = normalizeStr(nombre).replace(/"/g, '');
+  return n.includes('VALVULA') && n.includes('UNION') && n.includes('PVC');
+}
+
+function buscarRejilla3x1Media() {
+  return DB.catalogo.find(p => {
+    const n = normalizeStr(p.producto).replace(/\s+/g, '');
+    return n.includes('REJILLA') && n.includes('3X11/2');
+  });
+}
+
+function checkComboRejilla() {
+  const box = document.getElementById('alertComboRejilla');
+  const cant = Number(document.getElementById('inpCant').value) || 0;
+  const prod = selectedProdObj ? selectedProdObj.producto : document.getElementById('inpProducto').value;
+  if (currentTipo === 'VENTA' && !isReventa && cant > 0 && esValvulaUnionPVC(prod)) {
+    const rej = buscarRejilla3x1Media();
+    if (rej) {
+      box.innerHTML = `
+        <b>💡 ¿También lleva ${cant} uds de ${escapeHtml(rej.producto)}?</b>
+        <div class="alert-actions">
+          <button class="btn btn-primary btn-sm" onclick="agregarComboUnionYRejilla()">➕ Agregar ambas al pedido</button>
+        </div>
+      `;
+      box.classList.add('show');
+      return;
+    }
+  }
+  box.classList.remove('show');
+}
+
+function agregarComboUnionYRejilla() {
+  const itemUnion = buildItemFromForm();
+  if (!itemUnion) return;
+  const rej = buscarRejilla3x1Media();
+  if (!rej) return;
+  const cant = itemUnion.cantidad;
+  const itemRej = {
+    id: 'M-' + (Date.now() + 1) + '-' + Math.floor(Math.random()*90+10),
+    fecha: itemUnion.fecha,
+    tipo: 'VENTA',
+    cliente: itemUnion.cliente,
+    esReventa: false,
+    producto: rej.producto,
+    productoReventa: '',
+    productoDisplay: rej.producto,
+    cantidad: cant,
+    precioVenta: Number(rej.precio) || 0,
+    costoUnitario: Number(rej.costo) || 0,
+    totalVenta: cant * (Number(rej.precio) || 0),
+    utilidadEst: ((Number(rej.precio) || 0) - (Number(rej.costo) || 0)) * cant,
+    notas: '',
+    estado: 'PENDIENTE',
+    fechaSync: '',
+    hecho: false,
+    entregadoCliente: false,
+    pagado: false
+  };
+  cart.push(itemUnion, itemRej);
+  renderCart();
+  document.getElementById('inpProducto').value = '';
+  document.getElementById('inpCant').value = '';
+  document.getElementById('inpPrecio').value = '';
+  document.getElementById('inpCosto').value = '';
+  selectedProdObj = null;
+  document.getElementById('alertComboRejilla').classList.remove('show');
+  calcLive();
+  showToast(`✅ Válvula Unión + Rejilla 3x1½ (${cant} uds) agregadas`);
+  setTimeout(() => {
+    const el = document.getElementById('cardCarrito');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+/* ---------- REPETIR ÚLTIMO PEDIDO DEL CLIENTE ---------- */
 function obtenerUltimoPedidoCliente(nombreCliente) {
   const target = normalizeStr(nombreCliente);
   if (!target) return null;
   const ventasCli = DB.movimientos.filter(m => m.tipo === 'VENTA' && normalizeStr(m.cliente) === target);
   if (!ventasCli.length) return null;
-
-  // Buscar la fecha más reciente de ese cliente
   let maxFecha = '';
   ventasCli.forEach(m => {
     const f = m.fecha || '';
@@ -1131,7 +1662,7 @@ function checkRepeatBanner(nombreCliente) {
                   (ult.items.length > 2 ? ` (+${ult.items.length - 2} más)` : '');
   box.innerHTML = `
     <div><b>🔁 Último pedido de ${escapeHtml(nombreCliente)}</b> (${formatDateNice(ult.fecha)})</div>
-    <div style="font-size:12px;margin-top:3px;opacity:0.9;">${escapeHtml(resumen)}</div>
+    <div style="font-size:12px;margin-top:3px;">${escapeHtml(resumen)}</div>
     <div class="alert-actions">
       <button class="btn btn-success btn-sm" onclick="repetirUltimoPedido('${escapeJs(nombreCliente)}')">🔁 Repetir este pedido</button>
     </div>
@@ -1151,7 +1682,6 @@ function repetirUltimoPedido(nombreCliente) {
 
   const fechaHoy = document.getElementById('inpFecha').value || todayISO();
   cart = ult.items.map((orig, idx) => {
-    // Tomar precio/costo vigente del catalogo si existe
     const catObj = !orig.esReventa ? DB.catalogo.find(p => normalizeStr(p.producto) === normalizeStr(orig.productoDisplay)) : null;
     const precio = catObj ? Number(catObj.precio) : Number(orig.precioVenta);
     const costo = catObj ? Number(catObj.costo) : Number(orig.costoUnitario);
@@ -1310,6 +1840,7 @@ function onProdInput() {
       alertBox.classList.add('show');
     }
   }
+  checkComboRejilla();
 }
 
 function selectProducto(prodName) {
@@ -1339,6 +1870,7 @@ function calcLive() {
   const util = currentTipo === 'VENTA' ? (precio - costo) * cant : 0;
   document.getElementById('liveTotal').textContent = fmtCOP(total);
   document.getElementById('liveUtil').textContent = fmtCOP(util);
+  checkComboRejilla();
 }
 
 function buildItemFromForm() {
@@ -1393,6 +1925,7 @@ function agregarAlCarrito() {
   document.getElementById('inpPrecio').value = '';
   document.getElementById('inpCosto').value = '';
   selectedProdObj = null;
+  document.getElementById('alertComboRejilla').classList.remove('show');
   calcLive();
   showToast('Agregado (' + cart.length + ' en el pedido)');
 }
@@ -1451,8 +1984,10 @@ function persistItems(items) {
       });
     }
     DB.movimientos.unshift(it);
+    if (it.tipo === 'VENTA') syncPagadoFlags(it.fecha, it.cliente);
   });
   saveDB();
+  renderQuickProdChips();
 }
 
 function guardarDirectoOCarrito() {
@@ -1473,6 +2008,7 @@ function guardarDirectoOCarrito() {
   document.getElementById('inpPrecio').value = '';
   document.getElementById('inpCosto').value = '';
   selectedProdObj = null;
+  document.getElementById('alertComboRejilla').classList.remove('show');
   calcLive();
   showToast(`✅ ${all.length} registro(s) guardado(s)`);
 }
@@ -1493,13 +2029,161 @@ function deshacerUltimo() {
   const ult = DB.movimientos[0];
   if (confirm(`¿Borrar el último registro?\n\n${ult.productoDisplay} (${ult.cantidad} uds)\nCliente: ${ult.cliente}\nTotal: ${fmtCOP(ult.totalVenta)}`)) {
     DB.movimientos.shift();
+    if (ult.tipo === 'VENTA') syncPagadoFlags(ult.fecha, ult.cliente);
     saveDB();
     renderMovs();
     showToast('↩️ Último registro borrado');
   }
 }
 
-/* ---------- MODAL EDITAR PEDIDO (#2) ---------- */
+/* ================= MODAL DE PAGOS Y ABONOS PARCIALES ================= */
+function abrirModalPago(fecha, cliente) {
+  activePayGroup = { fecha, cliente };
+  document.getElementById('inpAbonoMonto').value = '';
+  renderModalPago();
+  document.getElementById('payModal').classList.add('open');
+}
+
+function cerrarModalPago() {
+  activePayGroup = null;
+  document.getElementById('payModal').classList.remove('open');
+}
+
+function renderModalPago() {
+  if (!activePayGroup) return;
+  const { fecha, cliente } = activePayGroup;
+  const info = getPagoInfo(fecha, cliente);
+
+  document.getElementById('payCliName').textContent = cliente;
+  document.getElementById('payFechaSub').textContent = '📅 Pedido del ' + formatDateNice(fecha);
+  document.getElementById('payTotalVal').textContent = fmtCOP(info.total);
+  document.getElementById('payAbonadoVal').textContent = fmtCOP(info.abonado);
+  document.getElementById('paySaldoVal').textContent = fmtCOP(info.saldo);
+  document.getElementById('payProgFill').style.width = info.pct + '%';
+
+  const hasSaldo = info.saldo > 0;
+  document.getElementById('payFormArea').style.display = hasSaldo ? 'block' : 'none';
+  document.getElementById('payFullBanner').classList.toggle('show', !hasSaldo);
+  document.getElementById('btnPagarTodoModal').textContent = `💵 Pagó todo el saldo (${fmtCOP(info.saldo)})`;
+
+  const histWrap = document.getElementById('payHistoryWrap');
+  const histList = document.getElementById('payHistoryList');
+  if (info.abonos.length > 0) {
+    histWrap.style.display = 'block';
+    histList.innerHTML = info.abonos.map(a => `
+      <div class="abono-hist-item">
+        <div>
+          <b style="color:var(--sage-text);">+${fmtCOP(a.monto)}</b>
+          <div style="font-size:12px;color:var(--muted);">${formatDateNice(a.fechaISO)}${a.hora ? ' • ' + a.hora : ''}</div>
+        </div>
+        <button class="btn btn-danger btn-icon" onclick="eliminarAbono('${a.id}')" title="Quitar abono">✕</button>
+      </div>
+    `).join('');
+  } else {
+    histWrap.style.display = 'none';
+  }
+
+  document.getElementById('payResetWrap').style.display = info.abonado > 0 ? 'block' : 'none';
+}
+
+function sumarAbonoChip(delta) {
+  const inp = document.getElementById('inpAbonoMonto');
+  const cur = Number(inp.value) || 0;
+  inp.value = cur + delta;
+}
+
+function ponerMitadSaldo() {
+  if (!activePayGroup) return;
+  const info = getPagoInfo(activePayGroup.fecha, activePayGroup.cliente);
+  document.getElementById('inpAbonoMonto').value = Math.round(info.saldo / 2);
+}
+
+function pushAbono(fecha, cliente, monto) {
+  const key = getPayKey(fecha, cliente);
+  if (!DB.pagos) DB.pagos = {};
+  if (!DB.pagos[key]) {
+    // Si venía marcado pagado en V4 sin historial, inicializar limpio
+    DB.pagos[key] = { abonos: [] };
+  }
+  const nowHora = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+  DB.pagos[key].abonos.push({
+    id: 'AB-' + Date.now() + '-' + Math.floor(Math.random()*90+10),
+    monto: Math.round(monto),
+    fechaISO: todayISO(),
+    hora: nowHora
+  });
+  syncPagadoFlags(fecha, cliente);
+  saveDB();
+}
+
+function pagarSaldoCompletoModal() {
+  if (!activePayGroup) return;
+  const { fecha, cliente } = activePayGroup;
+  const info = getPagoInfo(fecha, cliente);
+  if (info.saldo <= 0) { cerrarModalPago(); return; }
+  pushAbono(fecha, cliente, info.saldo);
+  cerrarModalPago();
+  renderMovs();
+  showToast(`💵 ¡${cliente} quedó 100% PAGADO!`);
+}
+
+function registrarAbonoParcial() {
+  if (!activePayGroup) return;
+  const { fecha, cliente } = activePayGroup;
+  const info = getPagoInfo(fecha, cliente);
+  const monto = Number(document.getElementById('inpAbonoMonto').value) || 0;
+
+  if (monto <= 0) {
+    showToast('Escribe cuánto pagó el cliente', true);
+    return;
+  }
+  if (monto > info.saldo) {
+    if (!confirm(`El saldo pendiente es ${fmtCOP(info.saldo)} y escribiste ${fmtCOP(monto)}.\n\n¿Registrar el pago exacto de ${fmtCOP(info.saldo)} para dejarlo pagado?`)) return;
+    pushAbono(fecha, cliente, info.saldo);
+  } else {
+    pushAbono(fecha, cliente, monto);
+  }
+
+  const after = getPagoInfo(fecha, cliente);
+  document.getElementById('inpAbonoMonto').value = '';
+  renderMovs();
+  if (after.saldo <= 0) {
+    cerrarModalPago();
+    showToast(`💵 ¡Pago completo! ${cliente} al día`);
+  } else {
+    renderModalPago();
+    showToast(`🟠 Abono guardado. Queda debiendo ${fmtCOP(after.saldo)}`);
+  }
+}
+
+function eliminarAbono(abonoId) {
+  if (!activePayGroup) return;
+  const { fecha, cliente } = activePayGroup;
+  const key = getPayKey(fecha, cliente);
+  if (!DB.pagos || !DB.pagos[key]) return;
+  DB.pagos[key].abonos = DB.pagos[key].abonos.filter(a => a.id !== abonoId);
+  syncPagadoFlags(fecha, cliente);
+  saveDB();
+  renderModalPago();
+  renderMovs();
+  showToast('↩️ Abono quitado');
+}
+
+function resetearPagosPedido() {
+  if (!activePayGroup) return;
+  const { fecha, cliente } = activePayGroup;
+  if (!confirm(`¿Dejar el pedido de ${cliente} como FIADO total ($0 pagado)?`)) return;
+  const key = getPayKey(fecha, cliente);
+  if (!DB.pagos) DB.pagos = {};
+  DB.pagos[key] = { abonos: [] };
+  syncPagadoFlags(fecha, cliente);
+  saveDB();
+  renderModalPago();
+  renderMovs();
+  showToast(`🔴 ${cliente} quedó como fiado`);
+}
+
+/* ================= MODAL EDITAR PEDIDO ================= */
 function abrirModalEditar(id) {
   const m = DB.movimientos.find(x => x.id === id);
   if (!m) return;
@@ -1532,6 +2216,7 @@ function calcEditLive() {
 function guardarEdicionMov() {
   const m = DB.movimientos.find(x => x.id === editingId);
   if (!m) return;
+  const oldFecha = m.fecha;
   const fecha = document.getElementById('editFecha').value || m.fecha;
   const cant = Number(document.getElementById('editCant').value) || 0;
   const precio = m.tipo === 'VENTA' ? (Number(document.getElementById('editPrecio').value) || 0) : 0;
@@ -1546,13 +2231,26 @@ function guardarEdicionMov() {
   m.totalVenta = m.tipo === 'VENTA' ? cant * precio : 0;
   m.utilidadEst = m.tipo === 'VENTA' ? (precio - costo) * cant : 0;
 
+  // Si se movió el único/último producto de una fecha a otra, migrar sus abonos
+  if (m.tipo === 'VENTA' && oldFecha !== fecha) {
+    const oldKey = getPayKey(oldFecha, m.cliente);
+    const newKey = getPayKey(fecha, m.cliente);
+    const quedanEnVieja = getOrderVentas(oldFecha, m.cliente).length;
+    if (quedanEnVieja === 0 && DB.pagos && DB.pagos[oldKey]) {
+      if (!DB.pagos[newKey]) DB.pagos[newKey] = { abonos: [] };
+      DB.pagos[newKey].abonos = [...DB.pagos[newKey].abonos, ...DB.pagos[oldKey].abonos];
+      delete DB.pagos[oldKey];
+    }
+  }
+  if (m.tipo === 'VENTA') syncPagadoFlags(m.fecha, m.cliente);
+
   saveDB();
   cerrarModalEditar();
   renderMovs();
   showToast('💾 Pedido actualizado');
 }
 
-/* ---------- TAB PEDIDOS, ENTREGAS Y COBROS (#1) ---------- */
+/* ================= TAB PEDIDOS, ENTREGAS Y COBROS ================= */
 function setMovFilter(f) {
   movFilter = f;
   ['PENDIENTES', 'LISTOS', 'POR_COBRAR', 'ENTREGADOS', 'TODOS'].forEach(k => {
@@ -1577,7 +2275,7 @@ function renderProdSummary() {
   const d = document.getElementById('prodDrawer');
   const pend = DB.movimientos.filter(m => m.tipo === 'VENTA' && !m.hecho && !m.entregadoCliente);
   if (!pend.length) {
-    d.innerHTML = '<div style="font-size:13px;color:#6EE7B7;text-align:center;padding:6px;">✅ ¡No falta ningún producto por hacer!</div>';
+    d.innerHTML = '<div style="font-size:13px;color:var(--sage-text);text-align:center;padding:6px;font-weight:700;">✅ ¡No falta ningún producto por hacer!</div>';
     return;
   }
   const map = {};
@@ -1588,8 +2286,8 @@ function renderProdSummary() {
   const rows = Object.entries(map).sort((a, b) => b[1] - a[1]);
   d.innerHTML = rows.map(([prod, qty]) => `
     <div class="prod-sum-row">
-      <span>${escapeHtml(prod)}</span>
-      <b style="color:#FCD34D;">${qty.toLocaleString('es-CO')} uds</b>
+      <span style="font-weight:700;">${escapeHtml(prod)}</span>
+      <b style="color:var(--peach-text);">${qty.toLocaleString('es-CO')} uds</b>
     </div>
   `).join('');
 }
@@ -1604,7 +2302,7 @@ function toggleHechoItem(id) {
 }
 
 function toggleEntregadoCliente(fecha, cliente) {
-  const items = DB.movimientos.filter(m => (m.fecha || '') === fecha && (m.cliente || '') === cliente && m.tipo === 'VENTA');
+  const items = getOrderVentas(fecha, cliente);
   if (!items.length) return;
   const yaEntregado = items.every(m => m.entregadoCliente);
 
@@ -1613,52 +2311,82 @@ function toggleEntregadoCliente(fecha, cliente) {
     if (faltan > 0) {
       if (!confirm(`Todavía hay ${faltan} producto(s) sin tachar para ${cliente}.\n\n¿Marcar todo como ENTREGADO de una vez?`)) return;
     }
+    const hoy = todayISO();
     items.forEach(m => {
       m.hecho = true;
       m.entregadoCliente = true;
+      m.fechaEntregaISO = hoy;
     });
-    showToast(`🚚 ${cliente} marcado ENTREGADO (ya puede ir a Excel)`);
+    saveDB();
+    renderMovs();
+    showToast(`🚚 ${cliente} marcado ENTREGADO`);
   } else {
     items.forEach(m => {
       m.entregadoCliente = false;
+      m.fechaEntregaISO = '';
     });
+    saveDB();
+    renderMovs();
     showToast(`↩️ ${cliente} devuelto a Por entregar`);
   }
-  saveDB();
-  renderMovs();
-}
-
-function togglePagadoCliente(fecha, cliente) {
-  const items = DB.movimientos.filter(m => (m.fecha || '') === fecha && (m.cliente || '') === cliente && m.tipo === 'VENTA');
-  if (!items.length) return;
-  const yaPagado = items.every(m => m.pagado);
-  items.forEach(m => { m.pagado = !yaPagado; });
-  saveDB();
-  renderMovs();
-  showToast(!yaPagado ? `💵 ${cliente} marcado como PAGADO` : `🔴 ${cliente} marcado como FIADO / DEBE`);
 }
 
 function renderMovs() {
-  // Banner de cobros pendientes (solo pedidos entregados que aún no han pagado)
-  const debtMap = {};
-  let debtTotal = 0;
+  const today = todayISO();
+
+  // 1. Resumen de HOY (entregado hoy y cobrado hoy en abonos)
+  let entregadoHoy = 0;
   DB.movimientos.forEach(m => {
-    if (m.tipo === 'VENTA' && m.entregadoCliente && !m.pagado) {
-      debtTotal += (Number(m.totalVenta) || 0);
-      debtMap[(m.fecha || '') + '|' + (m.cliente || '')] = true;
+    if (m.tipo === 'VENTA' && m.entregadoCliente && (m.fechaEntregaISO === today || (!m.fechaEntregaISO && m.fecha === today))) {
+      entregadoHoy += (Number(m.totalVenta) || 0);
     }
   });
-  const debtCount = Object.keys(debtMap).length;
+  let cobradoHoy = 0;
+  if (DB.pagos) {
+    Object.values(DB.pagos).forEach(rec => {
+      if (rec && Array.isArray(rec.abonos)) {
+        rec.abonos.forEach(a => {
+          if (a.fechaISO === today) cobradoHoy += (Number(a.monto) || 0);
+        });
+      }
+    });
+  }
+  document.getElementById('todayEntregado').textContent = fmtCOP(entregadoHoy);
+  document.getElementById('todayCobrado').textContent = fmtCOP(cobradoHoy);
+
+  // 2. Agrupar todos los movimientos por FECHA + CLIENTE
+  const allGroupsMap = {};
+  DB.movimientos.forEach(m => {
+    const f = m.fecha || '9999-99-99';
+    const c = m.cliente || 'MOSTRADOR';
+    const key = f + '||' + normalizeStr(c);
+    if (!allGroupsMap[key]) allGroupsMap[key] = { fecha: f, cliente: c, items: [] };
+    allGroupsMap[key].items.push(m);
+  });
+
+  // Calcular saldo total por cobrar en la calle (restando abonos parciales)
+  let debtTotal = 0;
+  let debtOrders = 0;
+  Object.values(allGroupsMap).forEach(g => {
+    const ventas = g.items.filter(x => x.tipo === 'VENTA');
+    if (ventas.length > 0 && ventas.every(x => x.entregadoCliente)) {
+      const pInfo = getPagoInfo(g.fecha, g.cliente, ventas);
+      if (pInfo.saldo > 0) {
+        debtTotal += pInfo.saldo;
+        debtOrders++;
+      }
+    }
+  });
   const debtBanner = document.getElementById('debtBanner');
-  if (debtCount > 0) {
+  if (debtOrders > 0) {
     document.getElementById('debtTotalTxt').textContent = fmtCOP(debtTotal);
-    document.getElementById('debtCountTxt').textContent = debtCount === 1 ? '1 pedido' : debtCount + ' pedidos';
+    document.getElementById('debtCountTxt').textContent = debtOrders === 1 ? '1 pedido' : debtOrders + ' pedidos';
     debtBanner.classList.add('show');
   } else {
     debtBanner.classList.remove('show');
   }
 
-  // Progreso global
+  // 3. Progreso de taller
   const allVentas = DB.movimientos.filter(m => m.tipo === 'VENTA');
   const hechosV = allVentas.filter(m => m.hecho).length;
   const entregadosV = allVentas.filter(m => m.entregadoCliente).length;
@@ -1667,28 +2395,22 @@ function renderMovs() {
   document.getElementById('progFill').style.width = pct + '%';
   if (document.getElementById('prodDrawer').classList.contains('open')) renderProdSummary();
 
+  // 4. Filtrar por búsqueda y pestaña de estado
   const q = normalizeStr(document.getElementById('searchMovs').value);
-
-  const groupMap = {};
-  DB.movimientos.forEach(m => {
-    if (q && !normalizeStr(m.cliente + ' ' + m.productoDisplay + ' ' + m.fecha).includes(q)) return;
-    const f = m.fecha || '9999-99-99';
-    const c = m.cliente || 'MOSTRADOR';
-    const key = f + '||' + c;
-    if (!groupMap[key]) groupMap[key] = { fecha: f, cliente: c, items: [] };
-    groupMap[key].items.push(m);
-  });
-
-  const visibleGroups = Object.values(groupMap).filter(g => {
+  const visibleGroups = Object.values(allGroupsMap).filter(g => {
+    if (q) {
+      const hit = normalizeStr(g.cliente + ' ' + g.fecha + ' ' + g.items.map(i => i.productoDisplay).join(' ')).includes(q);
+      if (!hit) return false;
+    }
     const ventas = g.items.filter(x => x.tipo === 'VENTA');
     const isOnlyInternal = ventas.length === 0;
     const allHecho = g.items.every(x => x.hecho);
     const allEntregado = g.items.every(x => x.entregadoCliente);
-    const allPagado = g.items.every(x => x.pagado);
+    const pInfo = !isOnlyInternal ? getPagoInfo(g.fecha, g.cliente, ventas) : null;
 
     if (movFilter === 'PENDIENTES') return !isOnlyInternal && !allEntregado;
     if (movFilter === 'LISTOS') return !isOnlyInternal && allHecho && !allEntregado;
-    if (movFilter === 'POR_COBRAR') return !isOnlyInternal && allEntregado && !allPagado;
+    if (movFilter === 'POR_COBRAR') return !isOnlyInternal && allEntregado && pInfo.saldo > 0;
     if (movFilter === 'ENTREGADOS') return !isOnlyInternal && allEntregado;
     return true;
   });
@@ -1712,7 +2434,6 @@ function renderMovs() {
     byDate[g.fecha].push(g);
   });
 
-  const today = todayISO();
   const tomorrow = addDaysISO(today, 1);
   const dates = Object.keys(byDate).sort((a, b) => sortAsc ? a.localeCompare(b) : b.localeCompare(a));
 
@@ -1747,32 +2468,57 @@ function renderMovs() {
 
     const clientCardsHtml = dayGroups.map(g => {
       const cItems = g.items;
+      const ventas = cItems.filter(x => x.tipo === 'VENTA');
+      const hasVenta = ventas.length > 0;
       const cHechos = cItems.filter(x => x.hecho).length;
       const cAllHecho = cHechos === cItems.length;
       const cDelivered = cItems.every(x => x.entregadoCliente);
-      const cPaid = cItems.every(x => x.pagado);
-      const cSum = cItems.reduce((acc, x) => acc + (x.totalVenta || 0), 0);
-      const hasVenta = cItems.some(x => x.tipo === 'VENTA');
+      const pInfo = hasVenta ? getPagoInfo(fecha, g.cliente, ventas) : null;
 
       let cardStateCls = '';
       let statusBadge = '';
       let payBadge = '';
+      let payMiniBarHtml = '';
 
       if (!hasVenta) {
         statusBadge = '<span class="pill pill-entrada">INVENTARIO / BAJA</span>';
-      } else if (cDelivered) {
-        cardStateCls = cPaid ? 'is-delivered-paid' : 'is-delivered-debt';
-        statusBadge = '<span class="pill pill-done">✅ ENTREGADO</span>';
-        payBadge = cPaid
-          ? '<span class="pill pill-venta">💵 PAGADO</span>'
-          : '<span class="pill pill-debt">🔴 DEBE / FIADO</span>';
-      } else if (cAllHecho) {
-        cardStateCls = 'ready-to-deliver';
-        statusBadge = '<span class="pill pill-ready">📦 LISTO — FALTA ENTREGAR</span>';
-        if (cPaid) payBadge = '<span class="pill pill-venta">💵 PAGADO</span>';
       } else {
-        statusBadge = `<span class="pill pill-pend">${cHechos}/${cItems.length} hechos</span>`;
-        if (cPaid) payBadge = '<span class="pill pill-venta">💵 PAGADO</span>';
+        if (cDelivered) {
+          statusBadge = '<span class="pill pill-done">✅ ENTREGADO</span>';
+          if (pInfo.estadoPago === 'PAGADO') {
+            cardStateCls = 'is-delivered-paid';
+            payBadge = '<span class="pill pill-venta">💵 PAGADO</span>';
+          } else if (pInfo.estadoPago === 'ABONO') {
+            cardStateCls = 'is-delivered-abono';
+            payBadge = `<span class="pill pill-pend">🟠 DEBE ${fmtCOP(pInfo.saldo)}</span>`;
+          } else {
+            cardStateCls = 'is-delivered-debt';
+            payBadge = `<span class="pill pill-debt">🔴 FIADO • ${fmtCOP(pInfo.saldo)}</span>`;
+          }
+        } else if (cAllHecho) {
+          cardStateCls = 'ready-to-deliver';
+          statusBadge = '<span class="pill pill-ready">📦 LISTO — FALTA ENTREGAR</span>';
+          if (pInfo.estadoPago === 'PAGADO') payBadge = '<span class="pill pill-venta">💵 PAGADO</span>';
+          else if (pInfo.estadoPago === 'ABONO') payBadge = `<span class="pill pill-pend">🟠 ABONO ${fmtCOP(pInfo.abonado)}</span>`;
+        } else {
+          statusBadge = `<span class="pill pill-pend">${cHechos}/${cItems.length} hechos</span>`;
+          if (pInfo.estadoPago === 'PAGADO') payBadge = '<span class="pill pill-venta">💵 PAGADO</span>';
+          else if (pInfo.estadoPago === 'ABONO') payBadge = `<span class="pill pill-pend">🟠 ABONO ${fmtCOP(pInfo.abonado)}</span>`;
+        }
+
+        if (pInfo.estadoPago === 'ABONO') {
+          payMiniBarHtml = `
+            <div class="pay-mini-bar">
+              <div class="pay-mini-top">
+                <span style="color:var(--sage-text);">Abonó: ${fmtCOP(pInfo.abonado)}</span>
+                <span style="color:var(--rose-text);">Falta: ${fmtCOP(pInfo.saldo)}</span>
+              </div>
+              <div class="prog-track" style="height:7px;">
+                <div class="prog-fill pay" style="width:${pInfo.pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }
       }
 
       const rowsHtml = cItems.map(m => {
@@ -1808,11 +2554,26 @@ function renderMovs() {
         `;
       }).join('');
 
+      let payBtnCls = 'btn-danger';
+      let payBtnTxt = '🔴 Fiado / Abonar';
+      if (hasVenta) {
+        if (pInfo.estadoPago === 'PAGADO') {
+          payBtnCls = 'btn-sage-soft';
+          payBtnTxt = '💵 Pagado ✓';
+        } else if (pInfo.estadoPago === 'ABONO') {
+          payBtnCls = 'btn-peach-soft';
+          payBtnTxt = `🟠 Abonar (${fmtCOP(pInfo.saldo)})`;
+        } else {
+          payBtnCls = 'btn-danger';
+          payBtnTxt = '💵 Cobrar / Abono';
+        }
+      }
+
       const footHtml = hasVenta ? `
         <div class="client-order-foot">
-          <button class="btn ${cPaid ? 'btn-ghost' : 'btn-danger'}"
-                  onclick="togglePagadoCliente('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
-            ${cPaid ? '💵 Pagado ✓' : '🔴 Fiado / Debe'}
+          <button class="btn ${payBtnCls}"
+                  onclick="abrirModalPago('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
+            ${payBtnTxt}
           </button>
           <button class="btn ${cDelivered ? 'btn-ghost' : (cAllHecho ? 'btn-success' : 'btn-primary')}"
                   onclick="toggleEntregadoCliente('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
@@ -1824,14 +2585,13 @@ function renderMovs() {
       return `
         <div class="client-order-card ${cardStateCls}">
           <div class="client-order-head">
-            <div class="client-head-info">
-              <div class="client-head-name">${escapeHtml(g.cliente)}</div>
-              <div class="client-head-sub">
-                ${statusBadge}
-                ${payBadge}
-                ${hasVenta ? '<span>• <b>' + fmtCOP(cSum) + '</b></span>' : ''}
-              </div>
+            <div class="client-head-name">${escapeHtml(g.cliente)}</div>
+            <div class="client-head-sub">
+              ${statusBadge}
+              ${payBadge}
+              ${hasVenta ? '<span>• <b>' + fmtCOP(pInfo.total) + '</b></span>' : ''}
             </div>
+            ${payMiniBarHtml}
           </div>
           <div>${rowsHtml}</div>
           ${footHtml}
@@ -1857,14 +2617,28 @@ function renderMovs() {
 }
 
 function eliminarMov(id) {
+  const m = DB.movimientos.find(x => x.id === id);
+  if (!m) return;
   if (!confirm('¿Borrar este registro definitivamente?')) return;
-  DB.movimientos = DB.movimientos.filter(m => m.id !== id);
+  DB.movimientos = DB.movimientos.filter(x => x.id !== id);
+  if (m.tipo === 'VENTA') {
+    const quedan = getOrderVentas(m.fecha, m.cliente);
+    if (quedan.length === 0 && DB.pagos) delete DB.pagos[getPayKey(m.fecha, m.cliente)];
+    else syncPagadoFlags(m.fecha, m.cliente);
+  }
   saveDB();
   renderMovs();
   showToast('Registro borrado');
 }
 
-/* ---------- TAB CLIENTES ---------- */
+/* ================= TAB CLIENTES (CARTERA + EDICIÓN + LLAMADA) ================= */
+function setCliFilter(f) {
+  cliFilter = f;
+  document.getElementById('cflt-TODOS').classList.toggle('active', f === 'TODOS');
+  document.getElementById('cflt-DEUDA').classList.toggle('active', f === 'DEUDA');
+  renderClientes();
+}
+
 function crearClienteManual() {
   const nom = document.getElementById('newCliNombre').value.toUpperCase().trim();
   const tel = document.getElementById('newCliTel').value.trim();
@@ -1882,24 +2656,81 @@ function crearClienteManual() {
   showToast('Cliente guardado: ' + nom);
 }
 
+function abrirModalCli(nombre) {
+  const c = DB.clientes.find(x => x.nombre === nombre);
+  if (!c) return;
+  editingCliName = c.nombre;
+  document.getElementById('editCliTitle').textContent = c.nombre;
+  document.getElementById('editCliTel').value = c.telefono || '';
+  document.getElementById('editCliCiudad').value = c.ciudad || '';
+  document.getElementById('editCliModal').classList.add('open');
+}
+
+function cerrarModalCli() {
+  editingCliName = null;
+  document.getElementById('editCliModal').classList.remove('open');
+}
+
+function guardarEdicionCli() {
+  const c = DB.clientes.find(x => x.nombre === editingCliName);
+  if (!c) return;
+  c.telefono = document.getElementById('editCliTel').value.trim();
+  c.ciudad = document.getElementById('editCliCiudad').value.trim();
+  saveDB();
+  cerrarModalCli();
+  renderClientes();
+  showToast('💾 Datos del cliente guardados');
+}
+
+function verDeudasDeCliente(nombre) {
+  document.getElementById('searchMovs').value = nombre;
+  setMovFilter('POR_COBRAR');
+  switchTab('movs');
+}
+
 function renderClientes() {
   const q = normalizeStr(document.getElementById('searchCli').value);
-  const list = DB.clientes.filter(c => !q || normalizeStr(c.nombre + ' ' + c.ciudad).includes(q)).slice(0, 60);
+  const enriched = DB.clientes.map(c => {
+    const d = calcularDeudaCliente(c.nombre);
+    return { c, deuda: d.deuda, pedidosConDeuda: d.pedidosConDeuda };
+  }).filter(item => {
+    if (cliFilter === 'DEUDA' && item.deuda <= 0) return false;
+    if (!q) return true;
+    return normalizeStr(item.c.nombre + ' ' + item.c.ciudad + ' ' + item.c.telefono).includes(q);
+  });
+
+  if (cliFilter === 'DEUDA') {
+    enriched.sort((a, b) => b.deuda - a.deuda);
+  }
+
+  const list = enriched.slice(0, 60);
   const el = document.getElementById('clientesList');
-  if (!list.length) { el.innerHTML = '<div class="empty">Sin resultados.</div>'; return; }
-  el.innerHTML = list.map(c => {
+  if (!list.length) {
+    el.innerHTML = `<div class="empty">${cliFilter === 'DEUDA' ? '💵 ¡Ningún cliente tiene deudas pendientes!' : 'Sin resultados.'}</div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(({ c, deuda }) => {
     const tieneHist = Boolean(obtenerUltimoPedidoCliente(c.nombre));
+    const telLimpio = (c.telefono || '').replace(/[^0-9+]/g, '');
     return `
-      <div class="list-card">
-        <div style="min-width:0;flex:1;">
-          <b style="font-size:15px;">${escapeHtml(c.nombre)}</b> ${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}
-          <div style="font-size:13px;color:var(--muted);margin-top:2px;">
-            ${c.pedidos || 0} pedidos${c.telefono ? ' • 📞 ' + escapeHtml(c.telefono) : ''}${c.ciudad ? ' • ' + escapeHtml(c.ciudad) : ''}
+      <div class="list-card" style="flex-direction:column;align-items:stretch;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div style="min-width:0;flex:1;">
+            <b style="font-size:15px;color:var(--text);">${escapeHtml(c.nombre)}</b>
+            ${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}
+            <div style="font-size:13px;color:var(--muted);margin-top:3px;">
+              ${c.pedidos || 0} pedidos${c.telefono ? ' • 📞 ' + escapeHtml(c.telefono) : ''}${c.ciudad ? ' • ' + escapeHtml(c.ciudad) : ''}
+            </div>
+            ${deuda > 0 ? `<div style="margin-top:5px;"><span class="pill pill-debt">💰 Debe ${fmtCOP(deuda)}</span></div>` : ''}
           </div>
+          <button class="btn btn-ghost btn-icon" onclick="abrirModalCli('${escapeJs(c.nombre)}')" title="Editar teléfono/ciudad">✏️</button>
         </div>
-        <div style="display:flex;gap:6px;flex-shrink:0;">
-          ${tieneHist ? `<button class="btn btn-ghost btn-sm" onclick="repetirUltimoPedido('${escapeJs(c.nombre)}')" title="Repetir último pedido">🔁</button>` : ''}
-          <button class="btn btn-primary btn-sm" onclick="usarCliente('${escapeJs(c.nombre)}')">Vender</button>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn btn-success btn-sm" style="flex:1;" onclick="usarCliente('${escapeJs(c.nombre)}')">➕ Vender</button>
+          ${deuda > 0 ? `<button class="btn btn-danger btn-sm" onclick="verDeudasDeCliente('${escapeJs(c.nombre)}')">💵 Cobrar</button>` : ''}
+          ${tieneHist ? `<button class="btn btn-ghost btn-sm" onclick="repetirUltimoPedido('${escapeJs(c.nombre)}')">🔁 Repetir</button>` : ''}
+          ${telLimpio ? `<a href="tel:${telLimpio}" class="btn btn-ghost btn-sm" style="text-decoration:none;">📞 Llamar</a>` : ''}
         </div>
       </div>
     `;
@@ -1912,7 +2743,7 @@ function usarCliente(nom) {
   switchTab('registrar');
 }
 
-/* ---------- TAB EXCEL, LIMPIEZA (#8) Y CATÁLOGO ---------- */
+/* ================= TAB EXCEL, LIMPIEZA Y CATÁLOGO ================= */
 function renderCatalogo() {
   const q = normalizeStr(document.getElementById('searchCat').value);
   const list = DB.catalogo.filter(p => !q || normalizeStr(p.producto + ' ' + p.alias + ' ' + p.categoria).includes(q));
@@ -1921,7 +2752,7 @@ function renderCatalogo() {
       <div>
         <b style="font-size:15px;">${escapeHtml(p.producto)}</b> ${p.origen === 'APP_NUEVO' ? '<span class="pill pill-new">REVENTA</span>' : ''}
         <div style="font-size:13px;color:var(--muted);margin-top:3px;">
-          ${escapeHtml(p.categoria)} • Costo: ${fmtCOP(p.costo)} • Venta: <b style="color:#6EE7B7">${fmtCOP(p.precio)}</b>
+          ${escapeHtml(p.categoria)} • Costo: ${fmtCOP(p.costo)} • Venta: <b style="color:var(--sage-text)">${fmtCOP(p.precio)}</b>
         </div>
       </div>
     </div>
@@ -1934,7 +2765,8 @@ function limpiarHistorialViejo() {
     if ((m.fecha || '9999-99-99') >= corte) return false;
     if (m.estado !== 'EXPORTADO') return false;
     if (m.tipo === 'VENTA') {
-      return Boolean(m.hecho && m.entregadoCliente && m.pagado);
+      const pInfo = getPagoInfo(m.fecha, m.cliente);
+      return Boolean(m.hecho && m.entregadoCliente && pInfo.saldo <= 0);
     }
     return true;
   });
@@ -1944,10 +2776,19 @@ function limpiarHistorialViejo() {
     return;
   }
 
-  if (!confirm(`Se eliminarán ${borrables.length} registro(s) de hace más de 30 días que ya están entregados, pagados y pasados a Excel.\n\n(Los pedidos fiados o pendientes NO se tocan).\n\n¿Continuar?`)) return;
+  if (!confirm(`Se eliminarán ${borrables.length} registro(s) de hace más de 30 días que ya están entregados, pagados 100% y pasados a Excel.\n\n(Los pedidos fiados, con abono pendiente o sin entregar NO se tocan).\n\n¿Continuar?`)) return;
 
   const ids = new Set(borrables.map(x => x.id));
   DB.movimientos = DB.movimientos.filter(m => !ids.has(m.id));
+
+  // Limpiar entradas huérfanas de DB.pagos
+  if (DB.pagos) {
+    const activeKeys = new Set(DB.movimientos.filter(m => m.tipo === 'VENTA').map(m => getPayKey(m.fecha, m.cliente)));
+    Object.keys(DB.pagos).forEach(k => {
+      if (!activeKeys.has(k)) delete DB.pagos[k];
+    });
+  }
+
   saveDB();
   renderMovs();
   showToast(`🧹 ${borrables.length} registros viejos limpiados`);
@@ -1959,7 +2800,6 @@ async function exportarExcelPuente() {
     return;
   }
 
-  // FILTRO ESTRICTO: Solo movimientos HECHOS Y ENTREGADOS (o ENTRADA/BAJA) con estado PENDIENTE
   const toExport = DB.movimientos.filter(esListoParaExcel);
   if (toExport.length === 0) {
     showToast('No hay pedidos hechos y entregados listos para pasar a Excel', true);
@@ -1968,7 +2808,7 @@ async function exportarExcelPuente() {
 
   const wb = XLSX.utils.book_new();
 
-  // 1. MOVIMIENTOS (A:O exactas para SincronizarAppOniplas)
+  // 1. MOVIMIENTOS (A:O 100% compatible con SincronizarAppOniplas sin tocar macros)
   const movRows = [[
     'ID_MOV', 'FECHA', 'TIPO', 'CLIENTE', 'ES_REVENTA',
     'PRODUCTO', 'PRODUCTO_REVENTA', 'CANTIDAD', 'PRECIO_VENTA',
@@ -2122,6 +2962,7 @@ function importarBackupJSON(ev) {
     try {
       const parsed = JSON.parse(e.target.result);
       if (parsed.catalogo && parsed.clientes && parsed.movimientos) {
+        if (!parsed.pagos || typeof parsed.pagos !== 'object') parsed.pagos = {};
         parsed.movimientos.forEach(m => {
           if (typeof m.hecho !== 'boolean') m.hecho = Boolean(m.entregado);
           if (typeof m.entregadoCliente !== 'boolean') m.entregadoCliente = (m.tipo !== 'VENTA');
@@ -2129,7 +2970,7 @@ function importarBackupJSON(ev) {
         });
         DB = parsed;
         saveDB();
-        renderMovs(); renderCatalogo(); renderClientes();
+        renderMovs(); renderCatalogo(); renderClientes(); renderQuickProdChips();
         showToast('📂 Copia restaurada');
       }
     } catch (err) { showToast('Archivo inválido', true); }
@@ -2140,6 +2981,8 @@ function importarBackupJSON(ev) {
 
 /* ---------- INIT & PWA ---------- */
 document.getElementById('inpFecha').value = todayISO();
+syncQuickDateButtons();
+renderQuickProdChips();
 updateBadges();
 
 document.addEventListener('click', (e) => {

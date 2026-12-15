@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oniplas-pwa-v4';
+const CACHE_NAME = 'oniplas-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
