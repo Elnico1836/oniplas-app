@@ -1,7 +1,7 @@
 {
-  "name": "ONIPLAS — Pedidos y Cobros",
+  "name": "ONIPLAS — Pedidos, Cartera y DIAN",
   "short_name": "ONIPLAS",
-  "description": "App amigable para pedidos, entregas, abonos y sincronizacion con Excel ONIPLAS",
+  "description": "Pedidos, entregas, abonos, cartera sincronizada con Excel y facturacion electronica DIAN para ONIPLAS",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FAF6F0",

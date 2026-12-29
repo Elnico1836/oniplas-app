@@ -8,14 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ONIPLAS" />
-  <title>ONIPLAS — Pedidos y Cobros</title>
+  <title>ONIPLAS — Pedidos, Cartera y DIAN</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      /* Paleta cálida Beige & Pasteles suaves — alta legibilidad */
       --bg: #FAF6F0;
       --bg-soft: #F3ECE2;
       --surface: #FFFFFF;
@@ -28,7 +27,6 @@
       --text-soft: #594C42;
       --muted: #847568;
 
-      /* Pasteles funcionales + acentos profundos para contraste perfecto */
       --sage-bg: #E2F3E8;
       --sage-border: #B4DEC3;
       --sage-text: #1B5E3C;
@@ -52,321 +50,146 @@
       --lav-bg: #EFE9FA;
       --lav-border: #D2C0F0;
       --lav-text: #593B8A;
+      --lav-solid: #7C52B8;
 
       --radius: 18px;
       --shadow-sm: 0 2px 10px rgba(74, 54, 34, 0.06);
       --shadow-md: 0 8px 24px rgba(74, 54, 34, 0.10);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
+      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
+      background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
     }
-    body {
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
-      min-height: 100vh;
-    }
+    body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); min-height: 100vh; }
 
-    /* ===== HEADER CÁLIDO Y LIMPIO (OPPO RENO 5G) ===== */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
+      position: sticky; top: 0; z-index: 60;
       background: rgba(255, 253, 249, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       border-bottom: 1.5px solid var(--border);
       box-shadow: 0 3px 14px rgba(74, 54, 34, 0.06);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--sage-bg), var(--sky-bg));
       border: 2px solid var(--sage-border);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      color: var(--sage-text);
-      font-size: 20px;
-      box-shadow: var(--shadow-sm);
+      display: grid; place-items: center; font-weight: 900; color: var(--sage-text);
+      font-size: 20px; box-shadow: var(--shadow-sm);
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      letter-spacing: 0.7px;
-      line-height: 1.1;
-      color: var(--text);
-    }
-    .brand small {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-      font-weight: 600;
-    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.7px; line-height: 1.1; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 600; }
     .hdr-pill {
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      border: 1.5px solid var(--peach-border);
-      background: var(--peach-bg);
-      color: var(--peach-text);
+      padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      border: 1.5px solid var(--peach-border); background: var(--peach-bg); color: var(--peach-text);
     }
-    .hdr-pill.done {
-      background: var(--sage-bg);
-      border-color: var(--sage-border);
-      color: var(--sage-text);
-    }
+    .hdr-pill.done { background: var(--sage-bg); border-color: var(--sage-border); color: var(--sage-text); }
 
-    main {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 14px 12px;
-    }
+    main { max-width: 560px; margin: 0 auto; padding: 14px 12px; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; animation: fadeIn .18s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
-    /* ===== TARJETAS Y CAMPOS ERGONÓMICOS ===== */
     .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 14px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 16px 14px; margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
     .card-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-soft);
-      margin: 0 0 13px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--text-soft); margin: 0 0 13px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-soft);
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 14px; font-weight: 700; color: var(--text-soft); margin-bottom: 6px; }
     input, select {
-      width: 100%;
-      min-height: 50px;
-      background: var(--surface-warm);
-      color: var(--text);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 16px;
-      font-weight: 600;
-      outline: none;
+      width: 100%; min-height: 50px; background: var(--surface-warm); color: var(--text);
+      border: 1.5px solid var(--border-strong); border-radius: 13px; padding: 12px 14px;
+      font-size: 16px; font-weight: 600; outline: none;
       transition: border-color .15s, box-shadow .15s, background .15s;
     }
     input:focus, select:focus {
-      background: #FFFFFF;
-      border-color: var(--sage-solid);
+      background: #FFFFFF; border-color: var(--sage-solid);
       box-shadow: 0 0 0 3px rgba(46, 125, 87, 0.16);
     }
     input::placeholder { color: #A6988A; font-weight: 500; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
+    .row-doc { display: grid; grid-template-columns: 95px 1fr 64px; gap: 8px; margin-bottom: 13px; }
     .field { margin-bottom: 13px; position: relative; }
 
     .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-soft);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+      background: var(--bg-soft); padding: 5px; border-radius: 14px;
+      border: 1.5px solid var(--border); margin-bottom: 14px;
     }
     .segmented button {
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--text-soft);
-      min-height: 44px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all .15s;
+      border: 1.5px solid transparent; background: transparent; color: var(--text-soft);
+      min-height: 44px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer;
     }
-    .segmented button.active-venta {
-      background: var(--sage-solid); color: #fff; box-shadow: var(--shadow-sm);
-    }
-    .segmented button.active-entrada {
-      background: var(--sky-solid); color: #fff; box-shadow: var(--shadow-sm);
-    }
-    .segmented button.active-baja {
-      background: var(--peach-solid); color: #fff; box-shadow: var(--shadow-sm);
-    }
+    .segmented button.active-venta { background: var(--sage-solid); color: #fff; box-shadow: var(--shadow-sm); }
+    .segmented button.active-entrada { background: var(--sky-solid); color: #fff; box-shadow: var(--shadow-sm); }
+    .segmented button.active-baja { background: var(--peach-solid); color: #fff; box-shadow: var(--shadow-sm); }
 
-    /* CHIPS RÁPIDOS (FECHA, CANTIDAD, PRODUCTOS FRECUENTES) */
-    .chip-row {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
+    .chip-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
     .chip-scroll {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-top: 8px;
-      scrollbar-width: none;
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-top: 8px; scrollbar-width: none;
     }
     .chip-scroll::-webkit-scrollbar { display: none; }
     .chip {
-      background: var(--bg-soft);
-      color: var(--text-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform .08s, background .15s;
+      background: var(--bg-soft); color: var(--text-soft); border: 1.5px solid var(--border);
+      border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .chip:active { transform: scale(0.95); }
     .chip.sage { background: var(--sage-bg); color: var(--sage-text); border-color: var(--sage-border); }
     .chip.sky { background: var(--sky-bg); color: var(--sky-text); border-color: var(--sky-border); }
     .chip.peach { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
 
-    .date-head-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
+    .date-head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .date-head-row label { margin-bottom: 0; }
     .mini-date-btns { display: flex; gap: 6px; }
     .mini-date-btns button {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--text-soft);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+      background: var(--bg-soft); border: 1px solid var(--border-strong); color: var(--text-soft);
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .mini-date-btns button.active {
-      background: var(--sky-bg);
-      border-color: var(--sky-border);
-      color: var(--sky-text);
-    }
+    .mini-date-btns button.active { background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text); }
 
-    /* DROPDOWNS */
     .dropdown-list {
-      position: absolute;
-      left: 0; right: 0; top: 100%;
-      background: #FFFFFF;
-      border: 2px solid var(--sage-solid);
-      border-radius: 14px;
-      max-height: 260px;
-      overflow-y: auto;
-      z-index: 80;
-      margin-top: 5px;
-      box-shadow: 0 14px 34px rgba(52, 38, 24, 0.18);
-      display: none;
+      position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF;
+      border: 2px solid var(--sage-solid); border-radius: 14px; max-height: 260px; overflow-y: auto;
+      z-index: 80; margin-top: 5px; box-shadow: 0 14px 34px rgba(52, 38, 24, 0.18); display: none;
     }
     .dropdown-list.open { display: block; }
     .dropdown-item {
-      padding: 13px 14px;
-      border-bottom: 1px solid var(--bg-soft);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      min-height: 54px;
+      padding: 13px 14px; border-bottom: 1px solid var(--bg-soft); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 54px;
     }
     .dropdown-item:last-child { border-bottom: none; }
     .dropdown-item:active, .dropdown-item:hover { background: var(--sage-bg); }
     .dropdown-item b { font-size: 15px; color: var(--text); }
     .dropdown-item .sub { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
     .dropdown-item .price-pill {
-      background: var(--sage-bg);
-      color: var(--sage-text);
-      border: 1px solid var(--sage-border);
-      padding: 5px 10px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
+      background: var(--sage-bg); color: var(--sage-text); border: 1px solid var(--sage-border);
+      padding: 5px 10px; border-radius: 9px; font-size: 13px; font-weight: 800; white-space: nowrap;
     }
 
-    /* ALERTAS PASTELES */
-    .alert {
-      border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 14px;
-      margin-top: 8px;
-      display: none;
-      line-height: 1.35;
-    }
+    .alert { border-radius: 13px; padding: 12px 14px; font-size: 14px; margin-top: 8px; display: none; line-height: 1.35; }
     .alert.show { display: block; }
-    .alert-warn {
-      background: var(--peach-bg);
-      border: 1.5px solid var(--peach-border);
-      color: var(--peach-text);
-    }
-    .alert-info {
-      background: var(--sky-bg);
-      border: 1.5px solid var(--sky-border);
-      color: var(--sky-text);
-    }
-    .alert-repeat {
-      background: var(--sage-bg);
-      border: 1.5px solid var(--sage-border);
-      color: var(--sage-text);
-    }
-    .alert-actions {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
-    }
+    .alert-warn { background: var(--peach-bg); border: 1.5px solid var(--peach-border); color: var(--peach-text); }
+    .alert-info { background: var(--sky-bg); border: 1.5px solid var(--sky-border); color: var(--sky-text); }
+    .alert-repeat { background: var(--sage-bg); border: 1.5px solid var(--sage-border); color: var(--sage-text); }
+    .alert-lav { background: var(--lav-bg); border: 1.5px solid var(--lav-border); color: var(--lav-text); }
+    .alert-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--surface-tint); border: 1.5px solid var(--border);
-      border-radius: 13px; padding: 12px 14px; margin-bottom: 13px; cursor: pointer;
-      min-height: 56px;
+      border-radius: 13px; padding: 12px 14px; margin-bottom: 13px; cursor: pointer; min-height: 56px;
     }
     .switch {
       width: 50px; height: 28px; background: #CFC3B4; border-radius: 999px;
@@ -380,37 +203,23 @@
     .switch.on { background: var(--peach-solid); }
     .switch.on::after { left: 25px; }
 
-    /* BOTONES */
     .btn {
-      border: none;
-      border-radius: 13px;
-      min-height: 50px;
-      padding: 12px 16px;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      transition: opacity .15s, transform .08s;
+      border: none; border-radius: 13px; min-height: 50px; padding: 12px 16px;
+      font-weight: 800; font-size: 15px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; transition: opacity .15s, transform .08s;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--sky-solid); color: #fff; }
     .btn-success { background: var(--sage-solid); color: #fff; }
     .btn-warn { background: var(--peach-solid); color: #fff; }
+    .btn-lav { background: var(--lav-solid); color: #fff; }
+    .btn-lav-soft { background: var(--lav-bg); color: var(--lav-text); border: 1.5px solid var(--lav-border); }
     .btn-peach-soft { background: var(--peach-bg); color: var(--peach-text); border: 1.5px solid var(--peach-border); }
     .btn-sage-soft { background: var(--sage-bg); color: var(--sage-text); border: 1.5px solid var(--sage-border); }
     .btn-danger { background: var(--rose-bg); color: var(--rose-text); border: 1.5px solid var(--rose-border); }
     .btn-ghost { background: var(--bg-soft); color: var(--text); border: 1.5px solid var(--border-strong); }
-    .btn-sm {
-      min-height: 42px;
-      padding: 8px 12px;
-      font-size: 13px;
-      width: auto;
-      border-radius: 11px;
-    }
+    .btn-sm { min-height: 42px; padding: 8px 12px; font-size: 13px; width: auto; border-radius: 11px; }
     .btn-icon {
       width: 42px; height: 42px; min-height: 42px; padding: 0; border-radius: 11px;
       flex-shrink: 0; display: inline-grid; place-items: center; font-size: 17px;
@@ -419,52 +228,35 @@
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
     .kpi-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .kpi {
-      background: var(--surface-tint);
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 12px;
+      background: var(--surface-tint); border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 11px 12px;
     }
     .kpi.sage { background: var(--sage-bg); border-color: var(--sage-border); }
     .kpi.peach { background: var(--peach-bg); border-color: var(--peach-border); }
     .kpi.rose { background: var(--rose-bg); border-color: var(--rose-border); }
     .kpi.sky { background: var(--sky-bg); border-color: var(--sky-border); }
+    .kpi.lav { background: var(--lav-bg); border-color: var(--lav-border); }
     .kpi span { font-size: 12px; color: var(--text-soft); display: block; margin-bottom: 2px; font-weight: 700; }
     .kpi strong { font-size: 18px; color: var(--text); }
     .kpi.sage strong { color: var(--sage-text); }
     .kpi.peach strong { color: var(--peach-text); }
     .kpi.rose strong { color: var(--rose-text); }
     .kpi.sky strong { color: var(--sky-text); }
+    .kpi.lav strong { color: var(--lav-text); }
 
     .cart-item, .list-card {
-      background: var(--surface-warm);
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 13px;
-      margin-bottom: 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: var(--surface-warm); border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 12px 13px; margin-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .cart-qty-input {
-      width: 78px;
-      min-height: 42px;
-      padding: 6px 8px;
-      font-size: 15px;
-      font-weight: 800;
-      text-align: center;
-      border-radius: 10px;
+      width: 78px; min-height: 42px; padding: 6px 8px; font-size: 15px;
+      font-weight: 800; text-align: center; border-radius: 10px;
     }
 
-    /* ETIQUETAS PASTELES */
     .pill {
-      display: inline-block;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
+      display: inline-block; padding: 4px 9px; border-radius: 8px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;
       border: 1px solid transparent;
     }
     .pill-venta { background: var(--sage-bg); color: var(--sage-text); border-color: var(--sage-border); }
@@ -473,6 +265,7 @@
     .pill-pend { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
     .pill-exp { background: var(--bg-soft); color: var(--text-soft); border-color: var(--border); }
     .pill-new { background: var(--lav-bg); color: var(--lav-text); border-color: var(--lav-border); }
+    .pill-dian { background: var(--lav-bg); color: var(--lav-text); border-color: var(--lav-solid); }
     .pill-urgent { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
     .pill-today { background: var(--sky-bg); color: var(--sky-text); border-color: var(--sky-border); }
     .pill-soon { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
@@ -480,47 +273,20 @@
     .pill-done { background: var(--sage-bg); color: var(--sage-text); border-color: var(--sage-border); }
     .pill-debt { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-solid); }
 
-    /* ===== SECCIÓN PEDIDOS, CAJA DEL DÍA Y COBROS ===== */
-    .today-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
+    .today-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
     .today-box {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 11px 13px; box-shadow: var(--shadow-sm);
     }
-    .today-box span {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: block;
-    }
-    .today-box strong {
-      font-size: 18px;
-      color: var(--text);
-      display: block;
-      margin-top: 2px;
-    }
+    .today-box span { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); display: block; }
+    .today-box strong { font-size: 18px; color: var(--text); display: block; margin-top: 2px; }
     .today-box.cash strong { color: var(--sage-text); }
 
     .debt-banner {
-      display: none;
-      background: var(--rose-bg);
-      border: 1.5px solid var(--rose-border);
-      border-radius: 15px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
+      display: none; background: var(--rose-bg); border: 1.5px solid var(--rose-border);
+      border-radius: 15px; padding: 13px 14px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; box-shadow: var(--shadow-sm);
     }
     .debt-banner.show { display: flex; }
     .debt-banner .lbl { font-size: 12px; color: var(--rose-text); font-weight: 800; }
@@ -528,38 +294,18 @@
 
     .delivery-summary-card {
       background: linear-gradient(135deg, #FFFDF9 0%, #F4ECE0 100%);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
     }
-    .prog-top {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 14px; margin-bottom: 8px;
-    }
-    .prog-track {
-      height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .prog-fill {
-      height: 100%; background: linear-gradient(90deg, var(--sky-solid), var(--sage-solid));
-      border-radius: 999px; transition: width .25s ease;
-    }
-    .prog-fill.pay {
-      background: linear-gradient(90deg, var(--peach-solid), var(--sage-solid));
-    }
-    .prog-note {
-      margin-top: 9px; font-size: 12px; color: var(--text-soft); line-height: 1.4;
-    }
+    .prog-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 8px; }
+    .prog-track { height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--sky-solid), var(--sage-solid)); border-radius: 999px; transition: width .25s ease; }
+    .prog-fill.pay { background: linear-gradient(90deg, var(--peach-solid), var(--sage-solid)); }
+    .prog-note { margin-top: 9px; font-size: 12px; color: var(--text-soft); line-height: 1.4; }
 
     .prod-drawer {
-      display: none;
-      margin-top: 10px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 12px;
+      display: none; margin-top: 10px; background: #FFFFFF;
+      border: 1.5px solid var(--border); border-radius: 13px; padding: 10px 12px;
     }
     .prod-drawer.open { display: block; }
     .prod-sum-row {
@@ -568,36 +314,24 @@
     }
     .prod-sum-row:last-child { border-bottom: none; }
 
-    .filter-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
+    .filter-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
     .filter-bar button {
       background: var(--surface); color: var(--text-soft); border: 1.5px solid var(--border);
       min-height: 44px; padding: 8px 10px; border-radius: 12px;
       font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .filter-bar button.active {
-      background: var(--text); color: #FAF6F0; border-color: var(--text);
-    }
+    .filter-bar button.active { background: var(--text); color: #FAF6F0; border-color: var(--text); }
     .filter-bar button.span-2 { grid-column: span 2; }
 
-    .sort-row {
-      display: flex; gap: 8px; margin-bottom: 12px;
-    }
+    .sort-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .sort-row input { flex: 1; }
 
     .date-group { margin-bottom: 18px; }
     .date-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 13px;
-      background: var(--bg-soft);
-      border: 1.5px solid var(--border);
-      border-left: 5px solid var(--sky-solid);
-      border-radius: 13px;
-      margin-bottom: 10px;
+      padding: 10px 13px; background: var(--bg-soft);
+      border: 1.5px solid var(--border); border-left: 5px solid var(--sky-solid);
+      border-radius: 13px; margin-bottom: 10px;
     }
     .date-header.urgent { border-left-color: var(--rose-solid); background: #FDF2F0; }
     .date-header.today { border-left-color: var(--sky-solid); background: #F1F6FB; }
@@ -606,213 +340,105 @@
     .date-meta { font-size: 12px; color: var(--text-soft); text-align: right; white-space: nowrap; }
 
     .client-order-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: border-color .2s;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 16px; margin-bottom: 12px; overflow: hidden;
+      box-shadow: var(--shadow-sm); transition: border-color .2s;
     }
-    .client-order-card.ready-to-deliver {
-      border-color: var(--peach-solid);
-      box-shadow: 0 3px 14px rgba(208, 125, 38, 0.14);
-    }
-    .client-order-card.is-delivered-debt {
-      border-color: var(--rose-solid);
-    }
-    .client-order-card.is-delivered-abono {
-      border-color: var(--peach-solid);
-    }
-    .client-order-card.is-delivered-paid {
-      border-color: var(--sage-border);
-      background: #FCFDFC;
-    }
-    .client-order-head {
-      background: var(--surface-tint);
-      padding: 12px 13px;
-      border-bottom: 1.5px solid var(--border);
-    }
-    .client-head-name {
-      font-weight: 900;
-      font-size: 16px;
-      color: var(--text);
-      line-height: 1.2;
-      word-break: break-word;
-    }
+    .client-order-card.ready-to-deliver { border-color: var(--peach-solid); box-shadow: 0 3px 14px rgba(208, 125, 38, 0.14); }
+    .client-order-card.is-delivered-debt { border-color: var(--rose-solid); }
+    .client-order-card.is-delivered-abono { border-color: var(--peach-solid); }
+    .client-order-card.is-delivered-paid { border-color: var(--sage-border); background: #FCFDFC; }
+    .client-order-head { background: var(--surface-tint); padding: 12px 13px; border-bottom: 1.5px solid var(--border); }
+    .client-head-name { font-weight: 900; font-size: 16px; color: var(--text); line-height: 1.2; word-break: break-word; }
     .client-head-sub {
-      font-size: 13px;
-      color: var(--text-soft);
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      font-size: 13px; color: var(--text-soft); margin-top: 6px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     }
     .pay-mini-bar {
-      margin-top: 8px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
+      margin-top: 8px; background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px;
     }
-    .pay-mini-top {
-      display: flex; justify-content: space-between; font-size: 12px; font-weight: 800;
-      margin-bottom: 5px;
-    }
+    .pay-mini-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
 
     .order-item-row {
-      padding: 13px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      border-bottom: 1px solid var(--bg-soft);
-      transition: background .15s;
+      padding: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid var(--bg-soft); transition: background .15s;
     }
     .order-item-row:last-child { border-bottom: none; }
-    .order-item-main {
-      display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; cursor: pointer;
-    }
-    .item-actions {
-      display: flex; gap: 6px; flex-shrink: 0;
-    }
+    .order-item-main { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; cursor: pointer; }
+    .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .check-box {
       width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
       border: 2px solid var(--border-strong); background: #FFFFFF;
       display: grid; place-items: center; font-size: 17px; font-weight: 900;
       color: transparent; transition: all .15s;
     }
-    .check-box.checked {
-      background: var(--sage-solid); border-color: var(--sage-solid); color: #FFFFFF;
-    }
-    .order-item-row.is-done {
-      background: #F4FAF6;
-    }
-    .order-item-row.is-done .item-prod {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-    .order-item-row.is-done .item-sub {
-      text-decoration: line-through;
-      opacity: 0.72;
-    }
-    .item-prod { font-weight: 800; font-size: 15px; line-height: 1.25; word-break: break-word; color: var(--text); }
+    .check-box.checked { background: var(--sage-solid); border-color: var(--sage-solid); color: #FFFFFF; }
+    .order-item-row.is-done { background: #F4FAF6; }
+    .order-item-row.is-done .item-prod { text-decoration: line-through; color: var(--muted); }
+    .order-item-row.is-done .item-sub { text-decoration: line-through; opacity: 0.72; }
+    .item-prod { font-weight: 800; font-size: 15px; line-height: 1.25; word-break: break-word; }
     .item-sub { font-size: 13px; color: var(--text-soft); margin-top: 3px; }
     .item-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 
     .client-order-foot {
-      background: var(--surface-tint);
-      padding: 10px 12px;
+      background: var(--surface-tint); padding: 10px 12px;
       border-top: 1.5px solid var(--border);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
-    .client-order-foot .btn { width: 100%; min-height: 45px; font-size: 13px; padding: 8px 10px; }
+    .client-order-foot .btn { width: 100%; min-height: 44px; font-size: 13px; padding: 8px 10px; }
+    .client-order-foot .btn-full { grid-column: span 2; }
 
-    /* ===== MODALES (PAGOS/ABONOS, EDITAR PEDIDO, EDITAR CLIENTE) ===== */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(43, 33, 26, 0.55);
-      backdrop-filter: blur(3px);
-      z-index: 150;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 10px;
+      position: fixed; inset: 0; background: rgba(43, 33, 26, 0.55);
+      backdrop-filter: blur(3px); z-index: 150; display: none;
+      align-items: flex-end; justify-content: center; padding: 10px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface-warm);
-      border: 2px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
-      box-shadow: 0 -10px 40px rgba(43, 33, 26, 0.25);
-      animation: fadeIn .16s ease;
+      width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface-warm); border: 2px solid var(--border-strong);
+      border-radius: 22px; padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 40px rgba(43, 33, 26, 0.25); animation: fadeIn .16s ease;
     }
     .abono-hist-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 12px;
-      margin-bottom: 7px;
-      font-size: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 12px; margin-bottom: 7px; font-size: 14px;
     }
 
-    /* ===== NAVEGACIÓN INFERIOR BEIGE PASTEL ===== */
     nav.bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(255, 253, 249, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1.5px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-      gap: 4px;
-      z-index: 90;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 253, 249, 0.96); backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); gap: 4px; z-index: 90;
       box-shadow: 0 -4px 16px rgba(74, 54, 34, 0.06);
     }
     nav.bottom-nav button {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 7px 2px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background .15s, color .15s;
+      background: transparent; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 7px 2px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     nav.bottom-nav button .ico { font-size: 21px; line-height: 1; }
-    nav.bottom-nav button.active {
-      background: var(--sage-bg);
-      color: var(--sage-text);
-    }
+    nav.bottom-nav button.active { background: var(--sage-bg); color: var(--sage-text); }
 
     #toast {
-      position: fixed;
-      bottom: calc(94px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #FAF6F0;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-md);
-      z-index: 170;
-      display: none;
-      max-width: 92vw;
-      text-align: center;
+      position: fixed; bottom: calc(94px + env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%); background: var(--text); color: #FAF6F0;
+      font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 999px;
+      box-shadow: var(--shadow-md); z-index: 170; display: none; max-width: 92vw; text-align: center;
     }
     #toast.err { background: var(--rose-solid); color: #fff; }
     #installBanner {
-      display: none;
-      background: var(--sage-bg);
-      border: 1.5px solid var(--sage-border);
-      color: var(--sage-text);
-      padding: 12px 14px;
-      border-radius: 15px;
-      margin-bottom: 12px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 700;
+      display: none; background: var(--sage-bg); border: 1.5px solid var(--sage-border);
+      color: var(--sage-text); padding: 12px 14px; border-radius: 15px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700;
     }
     .empty { text-align: center; color: var(--muted); padding: 30px 14px; font-size: 15px; font-weight: 600; }
+    .dian-preview {
+      background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 12px; font-size: 13px; line-height: 1.45; margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
@@ -981,7 +607,7 @@
         <div id="progFill" class="prog-fill" style="width:0%;"></div>
       </div>
       <div class="prog-note">
-        Toca cada producto para <b>tacharlo cuando esté hecho</b>. Solo lo <b>hecho y entregado</b> se exporta a Excel.
+        Los pedidos que ya pasaron a Excel y están pagados <b>no se borran</b>: se ocultan automáticamente en <b>📁 En Excel</b> para mantener limpia tu pantalla.
       </div>
       <div style="margin-top:10px;">
         <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="toggleProdDrawer()">
@@ -995,8 +621,8 @@
       <button class="active" id="flt-PENDIENTES" onclick="setMovFilter('PENDIENTES')">⏳ Por entregar</button>
       <button id="flt-LISTOS" onclick="setMovFilter('LISTOS')">📦 Hechos sin entregar</button>
       <button id="flt-POR_COBRAR" onclick="setMovFilter('POR_COBRAR')">💰 Por cobrar</button>
-      <button id="flt-ENTREGADOS" onclick="setMovFilter('ENTREGADOS')">✅ Entregados</button>
-      <button class="span-2" id="flt-TODOS" onclick="setMovFilter('TODOS')">📋 Ver todos</button>
+      <button id="flt-ENTREGADOS" onclick="setMovFilter('ENTREGADOS')">✅ Sin pasar a Excel</button>
+      <button class="span-2" id="flt-EN_EXCEL" onclick="setMovFilter('EN_EXCEL')">📁 En Excel (Ocultos: <span id="cntHiddenExcel">0</span>)</button>
     </div>
 
     <div class="sort-row">
@@ -1007,23 +633,49 @@
     <div id="movsList"></div>
   </section>
 
-  <!-- ================= TAB 3: CLIENTES ================= -->
+  <!-- ================= TAB 3: CLIENTES (CON DATOS FISCALES DIAN) ================= -->
   <section id="tab-clientes" class="tab-pane">
     <div class="card">
-      <div class="card-title"><span>➕ Guardar Cliente Nuevo</span></div>
+      <div class="card-title"><span>➕ Guardar Cliente Nuevo (Listo para DIAN)</span></div>
       <div class="field">
-        <label>Nombre del cliente</label>
-        <input type="text" id="newCliNombre" placeholder="Ej: FERRETERIA EL SOL" />
+        <label>Nombre o Razón Social</label>
+        <input type="text" id="newCliNombre" placeholder="Ej: FERRETERIA EL SOL SAS" />
+      </div>
+      <div class="row-doc">
+        <div>
+          <label>Tipo</label>
+          <select id="newCliTipoDoc" onchange="autoCalcDV('newCliTipoDoc','newCliDoc','newCliDV')">
+            <option value="CC">CC</option>
+            <option value="NIT">NIT</option>
+            <option value="CE">CE</option>
+          </select>
+        </div>
+        <div>
+          <label>NIT o Cédula</label>
+          <input type="text" id="newCliDoc" inputmode="numeric" placeholder="Sin guión" oninput="autoCalcDV('newCliTipoDoc','newCliDoc','newCliDV')" />
+        </div>
+        <div>
+          <label>DV</label>
+          <input type="text" id="newCliDV" readonly placeholder="-" style="text-align:center;background:var(--bg-soft);" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Correo para Factura Electrónica DIAN</label>
+        <input type="email" id="newCliCorreo" placeholder="facturacion@cliente.com" />
       </div>
       <div class="row">
         <div>
-          <label>Teléfono (opcional)</label>
+          <label>Teléfono</label>
           <input type="tel" id="newCliTel" placeholder="300..." />
         </div>
         <div>
-          <label>Ciudad (opcional)</label>
+          <label>Ciudad</label>
           <input type="text" id="newCliCiudad" placeholder="Bogotá" />
         </div>
+      </div>
+      <div class="field">
+        <label>Dirección (opcional)</label>
+        <input type="text" id="newCliDir" placeholder="Calle / Carrera..." />
       </div>
       <button class="btn btn-primary" onclick="crearClienteManual()">Guardar Cliente</button>
     </div>
@@ -1034,20 +686,20 @@
     </div>
 
     <div class="field">
-      <input type="text" id="searchCli" placeholder="Buscar cliente..." oninput="renderClientes()" />
+      <input type="text" id="searchCli" placeholder="Buscar cliente por nombre, NIT o correo..." oninput="renderClientes()" />
     </div>
     <div id="clientesList"></div>
   </section>
 
-  <!-- ================= TAB 4: EXCEL Y CATÁLOGO ================= -->
+  <!-- ================= TAB 4: EXCEL, DIAN Y CATÁLOGO ================= -->
   <section id="tab-sync" class="tab-pane">
     <div class="card">
       <div class="card-title">
-        <span>📊 Pasar pedidos al Excel</span>
+        <span>📊 Sincronizar Excel (Pedidos + Cartera)</span>
         <span id="syncPillCount" class="pill pill-pend">0 listos</span>
       </div>
       <p style="font-size:14px;color:var(--text-soft);margin-top:0;line-height:1.45;">
-        Exporta <b>únicamente los pedidos hechos y entregados</b> (más entradas o bajas nuevas). Los que faltan por entregar se quedan aquí esperando.
+        Exporta solo <b>pedidos hechos y entregados</b> junto con <b>abonos/cartera</b> y los datos DIAN de clientes. Al importar el puente desde tu PC, las deudas saldadas en Excel <b>se quitan solas aquí</b>.
       </p>
       <div class="kpi-grid">
         <div class="kpi sage">
@@ -1055,31 +707,53 @@
           <strong id="syncReadyNum">0</strong>
         </div>
         <div class="kpi peach">
-          <span>Esperando entrega</span>
+          <span>Sin entregar aún</span>
           <strong id="syncWaitNum">0</strong>
         </div>
       </div>
       <div class="field">
-        <button class="btn btn-success" onclick="exportarExcelPuente()">📤 Enviar entregados a Excel (.xlsx)</button>
+        <button class="btn btn-success" onclick="exportarExcelPuente()">📤 Enviar entregados y cartera a Excel (.xlsx)</button>
       </div>
       <div class="row">
-        <button class="btn btn-primary" onclick="document.getElementById('fileImportXlsx').click()">📥 Traer precios PC</button>
-        <button class="btn btn-ghost" onclick="exportarBackupJSON()">💾 Guardar copia</button>
+        <button class="btn btn-primary" onclick="document.getElementById('fileImportXlsx').click()">📥 Traer del PC (.xlsx)</button>
+        <button class="btn btn-ghost" onclick="exportarBackupJSON()">💾 Copia JSON</button>
       </div>
       <input type="file" id="fileImportXlsx" accept=".xlsx,.xls" style="display:none" onchange="importarExcelDesdePC(event)" />
       <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);">
         <span id="lblLastSync">Última vez: —</span>
-        <a href="#" onclick="document.getElementById('fileImportJson').click();return false;" style="color:var(--sky-text);font-weight:800;">Restaurar copia</a>
+        <a href="#" onclick="document.getElementById('fileImportJson').click();return false;" style="color:var(--sky-text);font-weight:800;">Restaurar JSON</a>
         <input type="file" id="fileImportJson" accept=".json" style="display:none" onchange="importarBackupJSON(event)" />
       </div>
     </div>
 
+    <!-- CONFIGURACIÓN CONECTOR FACTURACIÓN ELECTRÓNICA DIAN -->
     <div class="card">
-      <div class="card-title"><span>🧹 Mantenimiento del celular</span></div>
+      <div class="card-title">
+        <span>🧾 Conector Factura Electrónica DIAN</span>
+        <span id="dianStatusPill" class="pill pill-exp">Modo asistido</span>
+      </div>
       <p style="font-size:13px;color:var(--text-soft);margin-top:0;line-height:1.45;">
-        Limpia de la pantalla los pedidos de hace más de 30 días que ya están <b>entregados, pagados 100% y pasados a Excel</b>. Nunca borra deudas ni pendientes.
+        Conecta tu puente automático (Factus, Alegra, Siigo, Dataico o tu servidor en Raspberry Pi / Make) para emitir la factura ante la DIAN y enviarla al correo del cliente en 1 toque.
       </p>
-      <button class="btn btn-ghost" onclick="limpiarHistorialViejo()">🧹 Limpiar pedidos viejos (+30 días)</button>
+      <div class="field">
+        <label>URL del Webhook / API DIAN (HTTPS)</label>
+        <input type="url" id="cfgDianUrl" placeholder="https://tu-servidor-o-make.com/facturar-dian" />
+      </div>
+      <div class="row">
+        <div>
+          <label>Token / API Key (privado)</label>
+          <input type="password" id="cfgDianToken" placeholder="Opcional" />
+        </div>
+        <div>
+          <label>IVA por defecto (%)</label>
+          <select id="cfgDianIva">
+            <option value="0">0% (No resp. IVA)</option>
+            <option value="19">19% (IVA incluido)</option>
+            <option value="19_mas">19% (Más IVA)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-lav" onclick="guardarConfigDian()">💾 Guardar configuración DIAN</button>
     </div>
 
     <div class="card">
@@ -1092,6 +766,31 @@
   </section>
 </main>
 
+<!-- ================= MODAL FACTURA ELECTRÓNICA DIAN ================= -->
+<div id="dianModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalDian()">
+  <div class="modal-sheet">
+    <div class="card-title" style="margin-bottom:8px;">
+      <span>🧾 Factura Electrónica DIAN</span>
+      <button class="btn btn-ghost btn-sm" onclick="cerrarModalDian()">✕</button>
+    </div>
+    <div id="dianSummaryBox" class="dian-preview"></div>
+    <div id="dianMissingAlert" class="alert alert-warn" style="margin-top:0;margin-bottom:12px;"></div>
+    <div id="dianAlreadyBox" class="alert alert-lav" style="margin-top:0;margin-bottom:12px;"></div>
+
+    <div class="field" id="dianEmitWrap">
+      <button class="btn btn-lav" id="btnEmitirDianAuto" onclick="emitirFacturaDianWebhook()">🚀 Emitir ante DIAN y enviar al correo</button>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary btn-sm" style="width:100%;" onclick="enviarCorreoCliente()">📧 Correo cliente</button>
+      <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="descargarJsonDian()">📥 JSON DIAN</button>
+    </div>
+    <div class="row" style="margin-bottom:0;">
+      <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="editarClienteDesdeDian()">✏️ Datos fiscales</button>
+      <button class="btn btn-sage-soft btn-sm" style="width:100%;" onclick="marcarFacturadaManual()">✅ Marcar facturada</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= MODAL COBRO Y ABONOS PARCIALES ================= -->
 <div id="payModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalPago()">
   <div class="modal-sheet">
@@ -1103,18 +802,9 @@
     <div id="payFechaSub" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></div>
 
     <div class="kpi-grid-3">
-      <div class="kpi">
-        <span>Total</span>
-        <strong id="payTotalVal" style="font-size:15px;">$0</strong>
-      </div>
-      <div class="kpi sage">
-        <span>Abonado</span>
-        <strong id="payAbonadoVal" style="font-size:15px;">$0</strong>
-      </div>
-      <div class="kpi rose">
-        <span>Falta</span>
-        <strong id="paySaldoVal" style="font-size:15px;">$0</strong>
-      </div>
+      <div class="kpi"><span>Total</span><strong id="payTotalVal" style="font-size:15px;">$0</strong></div>
+      <div class="kpi sage"><span>Abonado</span><strong id="payAbonadoVal" style="font-size:15px;">$0</strong></div>
+      <div class="kpi rose"><span>Falta</span><strong id="paySaldoVal" style="font-size:15px;">$0</strong></div>
     </div>
 
     <div class="prog-track" style="margin-bottom:14px;">
@@ -1125,11 +815,7 @@
       <div class="field">
         <button class="btn btn-success" id="btnPagarTodoModal" onclick="pagarSaldoCompletoModal()">💵 Pagó todo el saldo</button>
       </div>
-
-      <div style="text-align:center;font-size:12px;font-weight:800;color:var(--muted);margin:10px 0;">
-        — O ESCRIBE CUÁNTO ABONÓ —
-      </div>
-
+      <div style="text-align:center;font-size:12px;font-weight:800;color:var(--muted);margin:10px 0;">— O ESCRIBE CUÁNTO ABONÓ —</div>
       <div class="field">
         <label>¿Cuánto pagó hoy? ($)</label>
         <input type="number" id="inpAbonoMonto" inputmode="numeric" placeholder="Ej: 50000" />
@@ -1140,7 +826,6 @@
           <button class="chip sky" onclick="ponerMitadSaldo()">Mitad</button>
         </div>
       </div>
-
       <button class="btn btn-warn" onclick="registrarAbonoParcial()">✅ Guardar abono</button>
     </div>
 
@@ -1172,30 +857,13 @@
       Este registro ya fue pasado a Excel. Si lo modificas aquí, revisa también el Excel del PC.
     </div>
 
-    <div class="field">
-      <label>Fecha</label>
-      <input type="date" id="editFecha" />
-    </div>
-    <div class="field">
-      <label>Cantidad (unidades)</label>
-      <input type="number" id="editCant" inputmode="numeric" oninput="calcEditLive()" />
-    </div>
+    <div class="field"><label>Fecha</label><input type="date" id="editFecha" /></div>
+    <div class="field"><label>Cantidad (unidades)</label><input type="number" id="editCant" inputmode="numeric" oninput="calcEditLive()" /></div>
     <div class="row" id="editPreciosRow">
-      <div>
-        <label>Precio Venta ($)</label>
-        <input type="number" id="editPrecio" inputmode="numeric" oninput="calcEditLive()" />
-      </div>
-      <div>
-        <label>Costo Unit. ($)</label>
-        <input type="number" id="editCosto" inputmode="numeric" oninput="calcEditLive()" />
-      </div>
+      <div><label>Precio Venta ($)</label><input type="number" id="editPrecio" inputmode="numeric" oninput="calcEditLive()" /></div>
+      <div><label>Costo Unit. ($)</label><input type="number" id="editCosto" inputmode="numeric" oninput="calcEditLive()" /></div>
     </div>
-
-    <div class="kpi sage" style="margin-bottom:14px;">
-      <span>Nuevo Total</span>
-      <strong id="editLiveTotal">$0</strong>
-    </div>
-
+    <div class="kpi sage" style="margin-bottom:14px;"><span>Nuevo Total</span><strong id="editLiveTotal">$0</strong></div>
     <div class="row" style="margin-bottom:0;">
       <button class="btn btn-ghost" onclick="cerrarModalEditar()">Cancelar</button>
       <button class="btn btn-success" onclick="guardarEdicionMov()">💾 Guardar</button>
@@ -1203,21 +871,49 @@
   </div>
 </div>
 
-<!-- ================= MODAL EDITAR CLIENTE ================= -->
+<!-- ================= MODAL EDITAR CLIENTE (FISCAL DIAN) ================= -->
 <div id="editCliModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalCli()">
   <div class="modal-sheet">
     <div class="card-title" style="margin-bottom:10px;">
-      <span>✏️ Datos del cliente</span>
+      <span>✏️ Datos del cliente y DIAN</span>
       <button class="btn btn-ghost btn-sm" onclick="cerrarModalCli()">✕</button>
     </div>
     <div id="editCliTitle" style="font-size:16px;font-weight:900;margin-bottom:12px;"></div>
-    <div class="field">
-      <label>Teléfono</label>
-      <input type="tel" id="editCliTel" placeholder="300..." />
+    <div class="row-doc">
+      <div>
+        <label>Tipo</label>
+        <select id="editCliTipoDoc" onchange="autoCalcDV('editCliTipoDoc','editCliDoc','editCliDV')">
+          <option value="CC">CC</option>
+          <option value="NIT">NIT</option>
+          <option value="CE">CE</option>
+        </select>
+      </div>
+      <div>
+        <label>NIT o Cédula</label>
+        <input type="text" id="editCliDoc" inputmode="numeric" placeholder="Sin guión" oninput="autoCalcDV('editCliTipoDoc','editCliDoc','editCliDV')" />
+      </div>
+      <div>
+        <label>DV</label>
+        <input type="text" id="editCliDV" readonly style="text-align:center;background:var(--bg-soft);" />
+      </div>
     </div>
     <div class="field">
-      <label>Ciudad / Sector</label>
-      <input type="text" id="editCliCiudad" placeholder="Bogotá / Kennedy" />
+      <label>Correo para Factura DIAN</label>
+      <input type="email" id="editCliCorreo" placeholder="correo@cliente.com" />
+    </div>
+    <div class="row">
+      <div><label>Teléfono</label><input type="tel" id="editCliTel" placeholder="300..." /></div>
+      <div><label>Ciudad</label><input type="text" id="editCliCiudad" placeholder="Bogotá" /></div>
+    </div>
+    <div class="row">
+      <div><label>Dirección</label><input type="text" id="editCliDir" placeholder="Calle / Cra..." /></div>
+      <div>
+        <label>Régimen</label>
+        <select id="editCliRegimen">
+          <option value="NO_IVA">No resp. IVA</option>
+          <option value="IVA">Responsable IVA</option>
+        </select>
+      </div>
     </div>
     <div class="row" style="margin-bottom:0;">
       <button class="btn btn-ghost" onclick="cerrarModalCli()">Cancelar</button>
@@ -1259,6 +955,8 @@ let sortAsc = true;
 let editingId = null;
 let editingCliName = null;
 let activePayGroup = null;
+let activeDianGroup = null;
+let returnToDianAfterCliEdit = false;
 let deferredPrompt = null;
 
 function loadDB() {
@@ -1268,6 +966,18 @@ function loadDB() {
       const parsed = JSON.parse(raw);
       if (parsed.catalogo && parsed.clientes && parsed.movimientos) {
         if (!parsed.pagos || typeof parsed.pagos !== 'object') parsed.pagos = {};
+        if (!parsed.facturas || typeof parsed.facturas !== 'object') parsed.facturas = {};
+        if (!parsed.deudaExcel || typeof parsed.deudaExcel !== 'object') parsed.deudaExcel = {};
+        if (!parsed.config) parsed.config = { ppKg: 4300, lastSync: 'Aún no' };
+        if (!parsed.config.dian) parsed.config.dian = { webhookUrl: '', token: '', ivaMode: '0' };
+        parsed.clientes.forEach(c => {
+          if (!c.tipoDoc) c.tipoDoc = 'CC';
+          if (typeof c.numDoc !== 'string') c.numDoc = '';
+          if (typeof c.dv !== 'string') c.dv = '';
+          if (typeof c.correo !== 'string') c.correo = '';
+          if (typeof c.direccion !== 'string') c.direccion = '';
+          if (!c.regimen) c.regimen = 'NO_IVA';
+        });
         parsed.movimientos.forEach(m => {
           if (typeof m.hecho !== 'boolean') m.hecho = Boolean(m.entregado);
           if (typeof m.entregadoCliente !== 'boolean') m.entregadoCliente = (m.tipo !== 'VENTA');
@@ -1279,10 +989,14 @@ function loadDB() {
   } catch (e) {}
   const fresh = {
     catalogo: INITIAL_CATALOGO,
-    clientes: INITIAL_CLIENTES,
+    clientes: INITIAL_CLIENTES.map(c => ({
+      ...c, tipoDoc: 'CC', numDoc: '', dv: '', correo: '', direccion: '', regimen: 'NO_IVA'
+    })),
     movimientos: [],
     pagos: {},
-    config: { ppKg: 4300, lastSync: 'Aún no' }
+    facturas: {},
+    deudaExcel: {},
+    config: { ppKg: 4300, lastSync: 'Aún no', dian: { webhookUrl: '', token: '', ivaMode: '0' } }
   };
   localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
   return fresh;
@@ -1331,6 +1045,26 @@ function escapeJs(s) {
   return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 }
 
+/* Algoritmo oficial DIAN para Dígito de Verificación (DV) de NIT en Colombia */
+function calcularDVColombia(nitStr) {
+  const limpio = String(nitStr || '').replace(/[^0-9]/g, '');
+  if (!limpio) return '';
+  const pesos = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71];
+  let suma = 0;
+  for (let i = 0; i < limpio.length && i < pesos.length; i++) {
+    const dig = Number(limpio[limpio.length - 1 - i]);
+    suma += dig * pesos[i];
+  }
+  const res = suma % 11;
+  return res > 1 ? String(11 - res) : String(res);
+}
+
+function autoCalcDV(idTipo, idDoc, idDv) {
+  const tipo = document.getElementById(idTipo).value;
+  const doc = document.getElementById(idDoc).value;
+  document.getElementById(idDv).value = tipo === 'NIT' ? calcularDVColombia(doc) : '';
+}
+
 function levenshtein(a, b) {
   if (!a.length) return b.length;
   if (!b.length) return a.length;
@@ -1350,10 +1084,10 @@ function showToast(msg, isErr = false) {
   t.className = isErr ? 'err' : '';
   t.style.display = 'block';
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2700);
+  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2900);
 }
 
-/* ================= MOTOR DE PAGOS Y ABONOS PARCIALES ================= */
+/* ================= MOTOR DE PAGOS, CARTERA Y OCULTAMIENTO EN EXCEL ================= */
 function getPayKey(fecha, cliente) {
   return (fecha || '9999-99-99') + '||' + normalizeStr(cliente || 'MOSTRADOR');
 }
@@ -1380,7 +1114,6 @@ function getPagoInfo(fecha, cliente, ventasOpt) {
     abonos = rec.abonos;
     abonado = abonos.reduce((s, a) => s + (Number(a.monto) || 0), 0);
   } else if (ventas.length > 0 && ventas.every(m => m.pagado)) {
-    // Compatibilidad con pedidos marcados como pagados en V4
     abonado = total;
   }
 
@@ -1408,26 +1141,38 @@ function calcularDeudaCliente(nombreCliente) {
       fechasSet.add(m.fecha || '9999-99-99');
     }
   });
-  let deuda = 0;
+  let deudaApp = 0;
   let pedidosConDeuda = 0;
   fechasSet.forEach(f => {
     const ventas = getOrderVentas(f, nombreCliente);
     if (ventas.length && ventas.every(x => x.entregadoCliente)) {
       const info = getPagoInfo(f, nombreCliente, ventas);
       if (info.saldo > 0) {
-        deuda += info.saldo;
+        deudaApp += info.saldo;
         pedidosConDeuda++;
       }
     }
   });
-  return { deuda, pedidosConDeuda };
+  // Si Excel reporta saldo histórico/manual adicional en deudaExcel, mostrar el mayor para no subestimar cartera
+  const deudaPc = (DB.deudaExcel && Number(DB.deudaExcel[cNorm])) || 0;
+  const deuda = Math.max(deudaApp, deudaPc);
+  return { deuda, deudaApp, deudaPc, pedidosConDeuda };
 }
 
-/* REGLA ESTRICTA EXCEL: Solo pasa a Excel lo HECHO Y ENTREGADO (o ENTRADA/BAJA) */
 function esListoParaExcel(m) {
   if (m.estado !== 'PENDIENTE') return false;
   if (m.tipo !== 'VENTA') return true;
   return Boolean(m.hecho && m.entregadoCliente);
+}
+
+/* Un grupo se oculta en "📁 En Excel" solo cuando YA está exportado a Excel Y pagado 100% (si aún deben, sigue visible en Por Cobrar!) */
+function esOcultoEnExcel(g) {
+  const allExported = g.items.every(x => x.estado === 'EXPORTADO');
+  if (!allExported) return false;
+  const ventas = g.items.filter(x => x.tipo === 'VENTA');
+  if (ventas.length === 0) return true; // Entradas/Bajas ya en Excel van a ocultos
+  const pInfo = getPagoInfo(g.fecha, g.cliente, ventas);
+  return g.items.every(x => x.entregadoCliente) && pInfo.saldo <= 0;
 }
 
 function updateBadges() {
@@ -1451,6 +1196,13 @@ function updateBadges() {
   db.textContent = nPedidos === 0 ? '✓ Al día' : (nPedidos === 1 ? '1 por entregar' : nPedidos + ' por entregar');
   db.className = nPedidos > 0 ? 'hdr-pill' : 'hdr-pill done';
 
+  const dianPill = document.getElementById('dianStatusPill');
+  if (dianPill) {
+    const hasUrl = Boolean(DB.config && DB.config.dian && DB.config.dian.webhookUrl);
+    dianPill.textContent = hasUrl ? 'API Conectada' : 'Modo asistido';
+    dianPill.className = hasUrl ? 'pill pill-dian' : 'pill pill-exp';
+  }
+
   document.getElementById('hdrSub').textContent = `${DB.clientes.length} clientes • ${DB.catalogo.length} productos`;
   document.getElementById('catCount').textContent = DB.catalogo.length;
   document.getElementById('lblLastSync').textContent = 'Última vez: ' + (DB.config.lastSync || '—');
@@ -1465,12 +1217,11 @@ function switchTab(tab) {
   if (tab === 'registrar') renderQuickProdChips();
   if (tab === 'movs') renderMovs();
   if (tab === 'clientes') renderClientes();
-  if (tab === 'sync') renderCatalogo();
+  if (tab === 'sync') { loadDianConfigInputs(); renderCatalogo(); }
 }
 
 function setQuickDate(offsetDays) {
-  const target = addDaysISO(todayISO(), offsetDays);
-  document.getElementById('inpFecha').value = target;
+  document.getElementById('inpFecha').value = addDaysISO(todayISO(), offsetDays);
   syncQuickDateButtons();
 }
 
@@ -1493,21 +1244,15 @@ function setTipo(t) {
   const curCli = normalizeStr(inpCli.value);
 
   if (t === 'ENTRADA') {
-    inpCli.value = 'INVENTARIO';
-    boxCli.style.display = 'none';
+    inpCli.value = 'INVENTARIO'; boxCli.style.display = 'none';
     document.getElementById('inpPrecio').value = 0;
   } else if (t === 'BAJA') {
-    inpCli.value = 'BAJA INVENTARIO';
-    boxCli.style.display = 'none';
+    inpCli.value = 'BAJA INVENTARIO'; boxCli.style.display = 'none';
     document.getElementById('inpPrecio').value = 0;
   } else {
     boxCli.style.display = 'block';
-    if (curCli === 'INVENTARIO' || curCli === 'PRODUCCION' || curCli === 'BAJA INVENTARIO' || curCli === 'COMPRA REVENTA') {
-      inpCli.value = '';
-    }
-    if (selectedProdObj) {
-      document.getElementById('inpPrecio').value = selectedProdObj.precio;
-    }
+    if (['INVENTARIO','PRODUCCION','BAJA INVENTARIO','COMPRA REVENTA'].includes(curCli)) inpCli.value = '';
+    if (selectedProdObj) document.getElementById('inpPrecio').value = selectedProdObj.precio;
   }
   document.getElementById('alertCliente').classList.remove('show');
   document.getElementById('alertRepeat').classList.remove('show');
@@ -1529,37 +1274,28 @@ function toggleReventa() {
   calcLive();
 }
 
-/* ---------- PRODUCTOS RÁPIDOS (FRECUENTES) ---------- */
 function renderQuickProdChips() {
   const wrap = document.getElementById('quickProdChips');
   if (!wrap) return;
   const counts = {};
   DB.movimientos.forEach(m => {
-    if (!m.esReventa && m.productoDisplay) {
-      counts[m.productoDisplay] = (counts[m.productoDisplay] || 0) + 1;
-    }
+    if (!m.esReventa && m.productoDisplay) counts[m.productoDisplay] = (counts[m.productoDisplay] || 0) + 1;
   });
   const defaults = ['VALVULA UNION PVC', 'REJILLA 3X 1 1/2" PVC', 'VALVULA ORING 1 1/2"', 'ACORDEON DOBLE', 'MALLA HOJALATA'];
   const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(x => x[0]);
   const topList = [];
   [...sorted, ...defaults].forEach(name => {
-    if (topList.length < 5 && !topList.includes(name) && DB.catalogo.some(p => p.producto === name)) {
-      topList.push(name);
-    }
+    if (topList.length < 5 && !topList.includes(name) && DB.catalogo.some(p => p.producto === name)) topList.push(name);
   });
-  wrap.innerHTML = topList.map(p => `
-    <button class="chip" onclick="selectProducto('${escapeJs(p)}')">⚡ ${escapeHtml(p)}</button>
-  `).join('');
+  wrap.innerHTML = topList.map(p => `<button class="chip" onclick="selectProducto('${escapeJs(p)}')">⚡ ${escapeHtml(p)}</button>`).join('');
 }
 
 function addCantChip(delta) {
   const inp = document.getElementById('inpCant');
-  const cur = Number(inp.value) || 0;
-  inp.value = cur + delta;
+  inp.value = (Number(inp.value) || 0) + delta;
   calcLive();
 }
 
-/* ---------- COMBO INTELIGENTE VALVULA UNION -> REJILLA 3X 1 1/2" PVC ---------- */
 function esValvulaUnionPVC(nombre) {
   const n = normalizeStr(nombre).replace(/"/g, '');
   return n.includes('VALVULA') && n.includes('UNION') && n.includes('PVC');
@@ -1583,8 +1319,7 @@ function checkComboRejilla() {
         <b>💡 ¿También lleva ${cant} uds de ${escapeHtml(rej.producto)}?</b>
         <div class="alert-actions">
           <button class="btn btn-primary btn-sm" onclick="agregarComboUnionYRejilla()">➕ Agregar ambas al pedido</button>
-        </div>
-      `;
+        </div>`;
       box.classList.add('show');
       return;
     }
@@ -1600,24 +1335,12 @@ function agregarComboUnionYRejilla() {
   const cant = itemUnion.cantidad;
   const itemRej = {
     id: 'M-' + (Date.now() + 1) + '-' + Math.floor(Math.random()*90+10),
-    fecha: itemUnion.fecha,
-    tipo: 'VENTA',
-    cliente: itemUnion.cliente,
-    esReventa: false,
-    producto: rej.producto,
-    productoReventa: '',
-    productoDisplay: rej.producto,
-    cantidad: cant,
-    precioVenta: Number(rej.precio) || 0,
-    costoUnitario: Number(rej.costo) || 0,
+    fecha: itemUnion.fecha, tipo: 'VENTA', cliente: itemUnion.cliente, esReventa: false,
+    producto: rej.producto, productoReventa: '', productoDisplay: rej.producto,
+    cantidad: cant, precioVenta: Number(rej.precio) || 0, costoUnitario: Number(rej.costo) || 0,
     totalVenta: cant * (Number(rej.precio) || 0),
     utilidadEst: ((Number(rej.precio) || 0) - (Number(rej.costo) || 0)) * cant,
-    notas: '',
-    estado: 'PENDIENTE',
-    fechaSync: '',
-    hecho: false,
-    entregadoCliente: false,
-    pagado: false
+    notas: '', estado: 'PENDIENTE', fechaSync: '', hecho: false, entregadoCliente: false, pagado: false
   };
   cart.push(itemUnion, itemRej);
   renderCart();
@@ -1629,35 +1352,23 @@ function agregarComboUnionYRejilla() {
   document.getElementById('alertComboRejilla').classList.remove('show');
   calcLive();
   showToast(`✅ Válvula Unión + Rejilla 3x1½ (${cant} uds) agregadas`);
-  setTimeout(() => {
-    const el = document.getElementById('cardCarrito');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, 100);
 }
 
-/* ---------- REPETIR ÚLTIMO PEDIDO DEL CLIENTE ---------- */
 function obtenerUltimoPedidoCliente(nombreCliente) {
   const target = normalizeStr(nombreCliente);
   if (!target) return null;
   const ventasCli = DB.movimientos.filter(m => m.tipo === 'VENTA' && normalizeStr(m.cliente) === target);
   if (!ventasCli.length) return null;
   let maxFecha = '';
-  ventasCli.forEach(m => {
-    const f = m.fecha || '';
-    if (f > maxFecha) maxFecha = f;
-  });
-  const items = ventasCli.filter(m => (m.fecha || '') === maxFecha);
-  return { fecha: maxFecha, items };
+  ventasCli.forEach(m => { if ((m.fecha || '') > maxFecha) maxFecha = m.fecha || ''; });
+  return { fecha: maxFecha, items: ventasCli.filter(m => (m.fecha || '') === maxFecha) };
 }
 
 function checkRepeatBanner(nombreCliente) {
   const box = document.getElementById('alertRepeat');
   if (currentTipo !== 'VENTA') { box.classList.remove('show'); return; }
   const ult = obtenerUltimoPedidoCliente(nombreCliente);
-  if (!ult || !ult.items.length) {
-    box.classList.remove('show');
-    return;
-  }
+  if (!ult || !ult.items.length) { box.classList.remove('show'); return; }
   const resumen = ult.items.slice(0, 2).map(x => `${x.cantidad}× ${x.productoDisplay}`).join(', ') +
                   (ult.items.length > 2 ? ` (+${ult.items.length - 2} más)` : '');
   box.innerHTML = `
@@ -1665,15 +1376,13 @@ function checkRepeatBanner(nombreCliente) {
     <div style="font-size:12px;margin-top:3px;">${escapeHtml(resumen)}</div>
     <div class="alert-actions">
       <button class="btn btn-success btn-sm" onclick="repetirUltimoPedido('${escapeJs(nombreCliente)}')">🔁 Repetir este pedido</button>
-    </div>
-  `;
+    </div>`;
   box.classList.add('show');
 }
 
 function repetirUltimoPedido(nombreCliente) {
   const ult = obtenerUltimoPedidoCliente(nombreCliente);
   if (!ult || !ult.items.length) { showToast('Este cliente aún no tiene pedidos aquí', true); return; }
-
   setTipo('VENTA');
   document.getElementById('inpCliente').value = nombreCliente;
   document.getElementById('ddClientes').classList.remove('open');
@@ -1688,37 +1397,21 @@ function repetirUltimoPedido(nombreCliente) {
     const cant = Number(orig.cantidad) || 1;
     return {
       id: 'M-' + (Date.now() + idx) + '-' + Math.floor(Math.random()*90+10),
-      fecha: fechaHoy,
-      tipo: 'VENTA',
-      cliente: nombreCliente,
-      esReventa: Boolean(orig.esReventa),
+      fecha: fechaHoy, tipo: 'VENTA', cliente: nombreCliente, esReventa: Boolean(orig.esReventa),
       producto: orig.esReventa ? '' : orig.productoDisplay,
       productoReventa: orig.esReventa ? orig.productoDisplay : '',
       productoDisplay: orig.productoDisplay,
-      cantidad: cant,
-      precioVenta: precio,
-      costoUnitario: costo,
-      totalVenta: cant * precio,
-      utilidadEst: (precio - costo) * cant,
-      notas: '',
-      estado: 'PENDIENTE',
-      fechaSync: '',
-      hecho: false,
-      entregadoCliente: false,
-      pagado: false
+      cantidad: cant, precioVenta: precio, costoUnitario: costo,
+      totalVenta: cant * precio, utilidadEst: (precio - costo) * cant,
+      notas: '', estado: 'PENDIENTE', fechaSync: '', hecho: false, entregadoCliente: false, pagado: false
     };
   });
-
   renderCart();
   switchTab('registrar');
-  setTimeout(() => {
-    const el = document.getElementById('cardCarrito');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, 120);
-  showToast(`🔁 ${cart.length} producto(s) cargados. Ajusta cantidades si hace falta.`);
+  setTimeout(() => { const el = document.getElementById('cardCarrito'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+  showToast(`🔁 ${cart.length} producto(s) cargados.`);
 }
 
-/* ---------- AUTOCOMPLETAR CLIENTES ---------- */
 function onClienteInput() {
   const val = document.getElementById('inpCliente').value;
   const q = normalizeStr(val);
@@ -1740,7 +1433,7 @@ function onClienteInput() {
       <div class="dropdown-item" onclick="selectCliente('${escapeJs(c.nombre)}')">
         <div>
           <b>${escapeHtml(c.nombre)}</b>
-          <span class="sub">${c.pedidos || 0} pedidos${c.ciudad ? ' • ' + escapeHtml(c.ciudad) : ''}</span>
+          <span class="sub">${c.pedidos || 0} pedidos${c.numDoc ? ' • ' + c.tipoDoc + ' ' + escapeHtml(c.numDoc) : ''}</span>
         </div>
         ${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}
       </div>
@@ -1750,32 +1443,25 @@ function onClienteInput() {
     dd.classList.remove('open');
   }
 
-  if (exact) {
-    checkRepeatBanner(exact.nombre);
-  } else {
-    document.getElementById('alertRepeat').classList.remove('show');
-  }
+  if (exact) checkRepeatBanner(exact.nombre);
+  else document.getElementById('alertRepeat').classList.remove('show');
 
-  const internos = ['INVENTARIO', 'PRODUCCION', 'MOSTRADOR', 'COMPRA REVENTA', 'INVENTARIO INICIAL', 'BAJA INVENTARIO'];
+  const internos = ['INVENTARIO','PRODUCCION','MOSTRADOR','COMPRA REVENTA','INVENTARIO INICIAL','BAJA INVENTARIO'];
   if (!exact && !internos.includes(q) && q.length >= 2) {
     const words = q.split(/\s+/).filter(w => w.length >= 3);
     const similar = DB.clientes
       .map(c => {
         const cn = normalizeStr(c.nombre);
         const dist = levenshtein(q, cn);
-        const wordHit = words.some(w => cn.includes(w));
-        return { c, score: wordHit ? dist - 4 : dist };
+        return { c, score: words.some(w => cn.includes(w)) ? dist - 4 : dist };
       })
       .filter(x => x.score <= Math.max(3, Math.floor(q.length * 0.45)))
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 2);
+      .sort((a, b) => a.score - b.score).slice(0, 2);
 
     let html = `<b>⚠️ "${escapeHtml(val.toUpperCase().trim())}" no está en tu lista.</b>`;
     if (similar.length > 0) {
       html += `<div style="margin-top:4px;font-size:13px;">¿Es alguno de estos?</div><div class="alert-actions">`;
-      similar.forEach(s => {
-        html += `<button class="btn btn-ghost btn-sm" onclick="selectCliente('${escapeJs(s.c.nombre)}')">✓ ${escapeHtml(s.c.nombre)}</button>`;
-      });
+      similar.forEach(s => { html += `<button class="btn btn-ghost btn-sm" onclick="selectCliente('${escapeJs(s.c.nombre)}')">✓ ${escapeHtml(s.c.nombre)}</button>`; });
       html += `</div>`;
     }
     html += `<div class="alert-actions"><button class="btn btn-warn btn-sm" onclick="quickAddCliente()">+ Crear cliente "${escapeHtml(val.toUpperCase().trim())}"</button></div>`;
@@ -1797,20 +1483,21 @@ function quickAddCliente() {
   const nom = document.getElementById('inpCliente').value.toUpperCase().trim();
   if (!nom) return;
   if (!DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(nom))) {
-    DB.clientes.unshift({ nombre: nom, telefono: '', ciudad: '', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO' });
+    DB.clientes.unshift({
+      nombre: nom, telefono: '', ciudad: '', tipoDoc: 'CC', numDoc: '', dv: '',
+      correo: '', direccion: '', regimen: 'NO_IVA', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
+    });
     saveDB();
     showToast('Cliente creado: ' + nom);
   }
   selectCliente(nom);
 }
 
-/* ---------- AUTOCOMPLETAR PRODUCTOS ---------- */
 function onProdInput() {
   const val = document.getElementById('inpProducto').value;
   const q = normalizeStr(val);
   const dd = document.getElementById('ddProductos');
   const alertBox = document.getElementById('alertProd');
-
   selectedProdObj = null;
 
   const list = !q ? DB.catalogo.slice(0, 14) : DB.catalogo.filter(p => {
@@ -1821,22 +1508,16 @@ function onProdInput() {
   if (list.length > 0) {
     dd.innerHTML = list.map(p => `
       <div class="dropdown-item" onclick="selectProducto('${escapeJs(p.producto)}')">
-        <div>
-          <b>${escapeHtml(p.producto)}</b>
-          <span class="sub">${escapeHtml(p.categoria)}</span>
-        </div>
+        <div><b>${escapeHtml(p.producto)}</b><span class="sub">${escapeHtml(p.categoria)}</span></div>
         <span class="price-pill">${fmtCOP(p.precio)}</span>
-      </div>
-    `).join('');
+      </div>`).join('');
     dd.classList.add('open');
     alertBox.classList.remove('show');
   } else {
     dd.classList.remove('open');
     if (q.length >= 2) {
       alertBox.innerHTML = `No existe "${escapeHtml(val)}" en catálogo.
-        <div class="alert-actions">
-          <button class="btn btn-warn btn-sm" onclick="pasarAReventa('${escapeJs(val)}')">Pasar a REVENTA</button>
-        </div>`;
+        <div class="alert-actions"><button class="btn btn-warn btn-sm" onclick="pasarAReventa('${escapeJs(val)}')">Pasar a REVENTA</button></div>`;
       alertBox.classList.add('show');
     }
   }
@@ -1866,10 +1547,8 @@ function calcLive() {
   const cant = Number(document.getElementById('inpCant').value) || 0;
   const precio = Number(document.getElementById('inpPrecio').value) || 0;
   const costo = Number(document.getElementById('inpCosto').value) || 0;
-  const total = currentTipo === 'VENTA' ? cant * precio : 0;
-  const util = currentTipo === 'VENTA' ? (precio - costo) * cant : 0;
-  document.getElementById('liveTotal').textContent = fmtCOP(total);
-  document.getElementById('liveUtil').textContent = fmtCOP(util);
+  document.getElementById('liveTotal').textContent = fmtCOP(currentTipo === 'VENTA' ? cant * precio : 0);
+  document.getElementById('liveUtil').textContent = fmtCOP(currentTipo === 'VENTA' ? (precio - costo) * cant : 0);
   checkComboRejilla();
 }
 
@@ -1900,17 +1579,12 @@ function buildItemFromForm() {
   return {
     id: 'M-' + Date.now() + '-' + Math.floor(Math.random()*90+10),
     fecha, tipo: currentTipo, cliente, esReventa: isReventa,
-    producto: isReventa ? '' : producto,
-    productoReventa: isReventa ? producto : '',
-    productoDisplay: producto,
-    cantidad: cant, precioVenta: precio, costoUnitario: costo,
+    producto: isReventa ? '' : producto, productoReventa: isReventa ? producto : '',
+    productoDisplay: producto, cantidad: cant, precioVenta: precio, costoUnitario: costo,
     totalVenta: currentTipo === 'VENTA' ? cant * precio : 0,
     utilidadEst: currentTipo === 'VENTA' ? (precio - costo) * cant : 0,
-    notas: '',
-    estado: 'PENDIENTE', fechaSync: '',
-    hecho: currentTipo !== 'VENTA',
-    entregadoCliente: currentTipo !== 'VENTA',
-    pagado: currentTipo !== 'VENTA'
+    notas: '', estado: 'PENDIENTE', fechaSync: '',
+    hecho: currentTipo !== 'VENTA', entregadoCliente: currentTipo !== 'VENTA', pagado: currentTipo !== 'VENTA'
   };
 }
 
@@ -1968,19 +1642,20 @@ function renderCart() {
 function limpiarCarrito() { cart = []; renderCart(); }
 
 function persistItems(items) {
-  const internos = ['INVENTARIO', 'PRODUCCION', 'MOSTRADOR', 'COMPRA REVENTA', 'INVENTARIO INICIAL', 'BAJA INVENTARIO'];
+  const internos = ['INVENTARIO','PRODUCCION','MOSTRADOR','COMPRA REVENTA','INVENTARIO INICIAL','BAJA INVENTARIO'];
   const fechaForm = document.getElementById('inpFecha').value || todayISO();
   items.forEach(it => {
     if (!it.fecha) it.fecha = fechaForm;
     if (it.tipo === 'VENTA' && !internos.includes(normalizeStr(it.cliente)) && !DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(it.cliente))) {
-      DB.clientes.unshift({ nombre: it.cliente, telefono: '', ciudad: '', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO' });
+      DB.clientes.unshift({
+        nombre: it.cliente, telefono: '', ciudad: '', tipoDoc: 'CC', numDoc: '', dv: '',
+        correo: '', direccion: '', regimen: 'NO_IVA', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
+      });
     }
     if (it.esReventa && !DB.catalogo.some(p => normalizeStr(p.producto) === normalizeStr(it.productoReventa))) {
       DB.catalogo.push({
-        producto: it.productoReventa, categoria: 'REVENTA',
-        alias: it.productoReventa.toLowerCase(),
-        costo: it.costoUnitario, precio: it.precioVenta || it.costoUnitario,
-        saldo: 0, origen: 'APP_NUEVO'
+        producto: it.productoReventa, categoria: 'REVENTA', alias: it.productoReventa.toLowerCase(),
+        costo: it.costoUnitario, precio: it.precioVenta || it.costoUnitario, saldo: 0, origen: 'APP_NUEVO'
       });
     }
     DB.movimientos.unshift(it);
@@ -1991,17 +1666,13 @@ function persistItems(items) {
 }
 
 function guardarDirectoOCarrito() {
-  if (cart.length > 0 && !document.getElementById('inpCant').value) {
-    confirmarCarrito();
-    return;
-  }
+  if (cart.length > 0 && !document.getElementById('inpCant').value) { confirmarCarrito(); return; }
   const item = buildItemFromForm();
   if (!item) return;
   const all = [...cart, item].filter(x => x.cantidad > 0);
   if (!all.length) { showToast('Agrega cantidades mayores a 0', true); return; }
   persistItems(all);
-  cart = [];
-  renderCart();
+  cart = []; renderCart();
   document.getElementById('inpProducto').value = '';
   document.getElementById('inpProdReventa').value = '';
   document.getElementById('inpCant').value = '';
@@ -2015,25 +1686,258 @@ function guardarDirectoOCarrito() {
 
 function confirmarCarrito() {
   const valid = cart.filter(x => x.cantidad > 0);
-  if (valid.length === 0) { showToast('Revisa que las cantidades sean mayores a 0', true); return; }
+  if (!valid.length) { showToast('Revisa que las cantidades sean mayores a 0', true); return; }
   const fechaForm = document.getElementById('inpFecha').value || todayISO();
   valid.forEach(x => { x.fecha = fechaForm; });
   persistItems(valid);
-  cart = [];
-  renderCart();
+  cart = []; renderCart();
   showToast(`✅ Pedido de ${valid.length} productos guardado`);
 }
 
 function deshacerUltimo() {
-  if (DB.movimientos.length === 0) { showToast('No hay registros para deshacer', true); return; }
+  if (!DB.movimientos.length) { showToast('No hay registros para deshacer', true); return; }
   const ult = DB.movimientos[0];
-  if (confirm(`¿Borrar el último registro?\n\n${ult.productoDisplay} (${ult.cantidad} uds)\nCliente: ${ult.cliente}\nTotal: ${fmtCOP(ult.totalVenta)}`)) {
+  if (confirm(`¿Borrar el último registro?\n\n${ult.productoDisplay} (${ult.cantidad} uds)\nCliente: ${ult.cliente}`)) {
     DB.movimientos.shift();
     if (ult.tipo === 'VENTA') syncPagadoFlags(ult.fecha, ult.cliente);
-    saveDB();
-    renderMovs();
+    saveDB(); renderMovs();
     showToast('↩️ Último registro borrado');
   }
+}
+
+/* ================= FACTURACIÓN ELECTRÓNICA DIAN ================= */
+function loadDianConfigInputs() {
+  const d = (DB.config && DB.config.dian) || { webhookUrl: '', token: '', ivaMode: '0' };
+  document.getElementById('cfgDianUrl').value = d.webhookUrl || '';
+  document.getElementById('cfgDianToken').value = d.token || '';
+  document.getElementById('cfgDianIva').value = d.ivaMode || '0';
+}
+
+function guardarConfigDian() {
+  if (!DB.config.dian) DB.config.dian = {};
+  DB.config.dian.webhookUrl = document.getElementById('cfgDianUrl').value.trim();
+  DB.config.dian.token = document.getElementById('cfgDianToken').value.trim();
+  DB.config.dian.ivaMode = document.getElementById('cfgDianIva').value;
+  saveDB();
+  showToast('🧾 Configuración DIAN guardada');
+}
+
+function buildDianPayload(fecha, cliente) {
+  const ventas = getOrderVentas(fecha, cliente);
+  const cliObj = DB.clientes.find(c => normalizeStr(c.nombre) === normalizeStr(cliente)) || {
+    nombre: cliente, tipoDoc: 'CC', numDoc: '', dv: '', correo: '', telefono: '', direccion: '', ciudad: 'Bogotá', regimen: 'NO_IVA'
+  };
+  const ivaMode = (DB.config && DB.config.dian && DB.config.dian.ivaMode) || '0';
+  const rawTotal = ventas.reduce((s, m) => s + (Number(m.totalVenta) || 0), 0);
+  let subtotal = rawTotal, iva = 0, total = rawTotal;
+  if (ivaMode === '19') {
+    subtotal = Math.round(rawTotal / 1.19);
+    iva = rawTotal - subtotal;
+    total = rawTotal;
+  } else if (ivaMode === '19_mas') {
+    subtotal = rawTotal;
+    iva = Math.round(rawTotal * 0.19);
+    total = subtotal + iva;
+  }
+  const pInfo = getPagoInfo(fecha, cliente, ventas);
+  return {
+    referencia_pedido: getPayKey(fecha, cliente),
+    fecha_emision: todayISO(),
+    fecha_pedido: fecha,
+    enviar_correo_auto: true,
+    forma_pago: pInfo.saldo <= 0 ? 'CONTADO' : 'CREDITO',
+    cliente: {
+      nombre: cliObj.nombre,
+      tipo_documento: cliObj.tipoDoc || 'CC',
+      numero_documento: cliObj.numDoc || '',
+      dv: cliObj.tipoDoc === 'NIT' ? (cliObj.dv || calcularDVColombia(cliObj.numDoc)) : '',
+      correo: cliObj.correo || '',
+      telefono: cliObj.telefono || '',
+      direccion: cliObj.direccion || '',
+      ciudad: cliObj.ciudad || 'Bogotá',
+      regimen: cliObj.regimen || 'NO_IVA'
+    },
+    items: ventas.map(m => ({
+      codigo: m.productoDisplay.slice(0, 20).replace(/\s+/g, '_'),
+      descripcion: m.productoDisplay,
+      cantidad: m.cantidad,
+      precio_unitario: m.precioVenta,
+      total_linea: m.totalVenta
+    })),
+    totales: { subtotal, iva, total, iva_modo: ivaMode }
+  };
+}
+
+function abrirModalDian(fecha, cliente) {
+  activeDianGroup = { fecha, cliente };
+  renderModalDian();
+  document.getElementById('dianModal').classList.add('open');
+}
+
+function cerrarModalDian() {
+  activeDianGroup = null;
+  document.getElementById('dianModal').classList.remove('open');
+}
+
+function renderModalDian() {
+  if (!activeDianGroup) return;
+  const { fecha, cliente } = activeDianGroup;
+  const payload = buildDianPayload(fecha, cliente);
+  const c = payload.cliente;
+  const key = getPayKey(fecha, cliente);
+  const facRec = DB.facturas && DB.facturas[key];
+
+  const docTxt = c.numero_documento
+    ? `${c.tipo_documento} ${c.numero_documento}${c.dv ? '-' + c.dv : ''}`
+    : '<span style="color:var(--rose-text);font-weight:800;">Falta NIT/CC</span>';
+  const mailTxt = c.correo
+    ? escapeHtml(c.correo)
+    : '<span style="color:var(--rose-text);font-weight:800;">Falta correo</span>';
+
+  document.getElementById('dianSummaryBox').innerHTML = `
+    <div style="font-size:16px;font-weight:900;margin-bottom:4px;">${escapeHtml(c.nombre)}</div>
+    <div><b>Doc:</b> ${docTxt} • <b>Correo:</b> ${mailTxt}</div>
+    <div><b>Pedido:</b> ${formatDateNice(fecha)} (${payload.items.length} ítems) • <b>Pago:</b> ${payload.forma_pago}</div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;"/>
+    ${payload.items.map(i => `<div style="display:flex;justify-content:space-between;"><span>${i.cantidad}× ${escapeHtml(i.descripcion)}</span><b>${fmtCOP(i.total_linea)}</b></div>`).join('')}
+    <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;"/>
+    <div style="display:flex;justify-content:space-between;font-size:15px;">
+      <b>Total Factura ${payload.totales.iva > 0 ? '(incl. IVA ' + fmtCOP(payload.totales.iva) + ')' : ''}</b>
+      <b style="color:var(--sage-text);">${fmtCOP(payload.totales.total)}</b>
+    </div>
+  `;
+
+  const faltan = [];
+  if (!c.numero_documento) faltan.push('NIT o Cédula');
+  if (!c.correo) faltan.push('Correo electrónico');
+  const missBox = document.getElementById('dianMissingAlert');
+  if (faltan.length > 0) {
+    missBox.innerHTML = `⚠️ Para facturar en la DIAN y enviar al correo falta: <b>${faltan.join(' y ')}</b>. Toca <b>✏️ Datos fiscales</b> abajo para completarlo una sola vez.`;
+    missBox.classList.add('show');
+  } else {
+    missBox.classList.remove('show');
+  }
+
+  const alreadyBox = document.getElementById('dianAlreadyBox');
+  if (facRec) {
+    alreadyBox.innerHTML = `🧾 <b>Factura registrada:</b> ${escapeHtml(facRec.numero || 'EMITIDA')} (${facRec.fecha || ''})${facRec.cufe ? '<br/><small>CUFE: ' + escapeHtml(facRec.cufe.slice(0, 28)) + '...</small>' : ''}`;
+    alreadyBox.classList.add('show');
+  } else {
+    alreadyBox.classList.remove('show');
+  }
+
+  const hasWebhook = Boolean(DB.config && DB.config.dian && DB.config.dian.webhookUrl);
+  document.getElementById('btnEmitirDianAuto').textContent = hasWebhook
+    ? '🚀 Emitir ante DIAN y enviar al correo'
+    : '⚙️ Configurar conector DIAN (en pestaña Excel)';
+}
+
+function editarClienteDesdeDian() {
+  if (!activeDianGroup) return;
+  const cli = activeDianGroup.cliente;
+  if (!DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(cli))) {
+    DB.clientes.unshift({
+      nombre: cli, telefono: '', ciudad: 'Bogotá', tipoDoc: 'CC', numDoc: '', dv: '',
+      correo: '', direccion: '', regimen: 'NO_IVA', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
+    });
+    saveDB();
+  }
+  const exact = DB.clientes.find(c => normalizeStr(c.nombre) === normalizeStr(cli));
+  returnToDianAfterCliEdit = true;
+  document.getElementById('dianModal').classList.remove('open');
+  abrirModalCli(exact.nombre);
+}
+
+async function emitirFacturaDianWebhook() {
+  if (!activeDianGroup) return;
+  const cfg = (DB.config && DB.config.dian) || {};
+  if (!cfg.webhookUrl) {
+    cerrarModalDian();
+    switchTab('sync');
+    showToast('Configura primero la URL del conector DIAN abajo');
+    return;
+  }
+  const payload = buildDianPayload(activeDianGroup.fecha, activeDianGroup.cliente);
+  if (!payload.cliente.numero_documento || !payload.cliente.correo) {
+    showToast('Completa primero el NIT/CC y correo del cliente', true);
+    return;
+  }
+  const btn = document.getElementById('btnEmitirDianAuto');
+  btn.disabled = true;
+  btn.textContent = '⏳ Enviando a DIAN...';
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    if (cfg.token) headers['Authorization'] = 'Bearer ' + cfg.token;
+    const resp = await fetch(cfg.webhookUrl, {
+      method: 'POST', headers, body: JSON.stringify(payload)
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data.message || data.error || ('HTTP ' + resp.status));
+
+    const key = getPayKey(activeDianGroup.fecha, activeDianGroup.cliente);
+    if (!DB.facturas) DB.facturas = {};
+    DB.facturas[key] = {
+      numero: data.numero || data.number || ('FE-' + Date.now().toString().slice(-5)),
+      cufe: data.cufe || '',
+      fecha: todayISO(),
+      enviadoCorreo: true
+    };
+    saveDB();
+    renderModalDian();
+    renderMovs();
+    showToast('🧾 ¡Factura DIAN emitida y enviada al correo!');
+  } catch (err) {
+    showToast('Error al conectar con DIAN: ' + err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🚀 Emitir ante DIAN y enviar al correo';
+  }
+}
+
+function enviarCorreoCliente() {
+  if (!activeDianGroup) return;
+  const payload = buildDianPayload(activeDianGroup.fecha, activeDianGroup.cliente);
+  if (!payload.cliente.correo) {
+    showToast('Primero guarda el correo del cliente en ✏️ Datos fiscales', true);
+    return;
+  }
+  const subject = encodeURIComponent(`ONIPLAS — Resumen / Factura Pedido ${formatDateNice(payload.fecha_pedido)}`);
+  const lines = [
+    `Hola ${payload.cliente.nombre},`,
+    ``,
+    `Adjuntamos el detalle de su pedido del ${formatDateNice(payload.fecha_pedido)}:`,
+    ...payload.items.map(i => `- ${i.cantidad} x ${i.descripcion}: ${fmtCOP(i.total_linea)}`),
+    ``,
+    `Total: ${fmtCOP(payload.totales.total)}`,
+    `Forma de pago: ${payload.forma_pago}`,
+    ``,
+    `Gracias por confiar en ONIPLAS.`
+  ];
+  window.location.href = `mailto:${encodeURIComponent(payload.cliente.correo)}?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+function descargarJsonDian() {
+  if (!activeDianGroup) return;
+  const payload = buildDianPayload(activeDianGroup.fecha, activeDianGroup.cliente);
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `DIAN_${payload.fecha_pedido}_${normalizeStr(payload.cliente.nombre).replace(/\s+/g,'_')}.json`;
+  a.click();
+  showToast('📥 JSON DIAN descargado');
+}
+
+function marcarFacturadaManual() {
+  if (!activeDianGroup) return;
+  const num = prompt('Número de factura DIAN (ej: FE-1045):', 'FE-');
+  if (num === null) return;
+  const key = getPayKey(activeDianGroup.fecha, activeDianGroup.cliente);
+  if (!DB.facturas) DB.facturas = {};
+  DB.facturas[key] = { numero: num.trim() || 'FACTURADA', cufe: '', fecha: todayISO(), enviadoCorreo: false };
+  saveDB();
+  renderModalDian();
+  renderMovs();
+  showToast('🧾 Pedido marcado como facturado');
 }
 
 /* ================= MODAL DE PAGOS Y ABONOS PARCIALES ================= */
@@ -2074,7 +1978,7 @@ function renderModalPago() {
       <div class="abono-hist-item">
         <div>
           <b style="color:var(--sage-text);">+${fmtCOP(a.monto)}</b>
-          <div style="font-size:12px;color:var(--muted);">${formatDateNice(a.fechaISO)}${a.hora ? ' • ' + a.hora : ''}</div>
+          <div style="font-size:12px;color:var(--muted);">${formatDateNice(a.fechaISO)}${a.hora ? ' • ' + a.hora : ''}${a.origen === 'EXCEL' ? ' • PC' : ''}</div>
         </div>
         <button class="btn btn-danger btn-icon" onclick="eliminarAbono('${a.id}')" title="Quitar abono">✕</button>
       </div>
@@ -2088,8 +1992,7 @@ function renderModalPago() {
 
 function sumarAbonoChip(delta) {
   const inp = document.getElementById('inpAbonoMonto');
-  const cur = Number(inp.value) || 0;
-  inp.value = cur + delta;
+  inp.value = (Number(inp.value) || 0) + delta;
 }
 
 function ponerMitadSaldo() {
@@ -2098,20 +2001,14 @@ function ponerMitadSaldo() {
   document.getElementById('inpAbonoMonto').value = Math.round(info.saldo / 2);
 }
 
-function pushAbono(fecha, cliente, monto) {
+function pushAbono(fecha, cliente, monto, origen = 'APP', customId = null) {
   const key = getPayKey(fecha, cliente);
   if (!DB.pagos) DB.pagos = {};
-  if (!DB.pagos[key]) {
-    // Si venía marcado pagado en V4 sin historial, inicializar limpio
-    DB.pagos[key] = { abonos: [] };
-  }
+  if (!DB.pagos[key]) DB.pagos[key] = { abonos: [] };
+  const abId = customId || ('AB-' + Date.now() + '-' + Math.floor(Math.random()*90+10));
+  if (DB.pagos[key].abonos.some(a => a.id === abId)) return;
   const nowHora = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
-  DB.pagos[key].abonos.push({
-    id: 'AB-' + Date.now() + '-' + Math.floor(Math.random()*90+10),
-    monto: Math.round(monto),
-    fechaISO: todayISO(),
-    hora: nowHora
-  });
+  DB.pagos[key].abonos.push({ id: abId, monto: Math.round(monto), fechaISO: todayISO(), hora: nowHora, origen });
   syncPagadoFlags(fecha, cliente);
   saveDB();
 }
@@ -2132,18 +2029,13 @@ function registrarAbonoParcial() {
   const { fecha, cliente } = activePayGroup;
   const info = getPagoInfo(fecha, cliente);
   const monto = Number(document.getElementById('inpAbonoMonto').value) || 0;
-
-  if (monto <= 0) {
-    showToast('Escribe cuánto pagó el cliente', true);
-    return;
-  }
+  if (monto <= 0) { showToast('Escribe cuánto pagó el cliente', true); return; }
   if (monto > info.saldo) {
-    if (!confirm(`El saldo pendiente es ${fmtCOP(info.saldo)} y escribiste ${fmtCOP(monto)}.\n\n¿Registrar el pago exacto de ${fmtCOP(info.saldo)} para dejarlo pagado?`)) return;
+    if (!confirm(`El saldo pendiente es ${fmtCOP(info.saldo)} y escribiste ${fmtCOP(monto)}.\n\n¿Registrar el pago exacto de ${fmtCOP(info.saldo)}?`)) return;
     pushAbono(fecha, cliente, info.saldo);
   } else {
     pushAbono(fecha, cliente, monto);
   }
-
   const after = getPagoInfo(fecha, cliente);
   document.getElementById('inpAbonoMonto').value = '';
   renderMovs();
@@ -2163,9 +2055,7 @@ function eliminarAbono(abonoId) {
   if (!DB.pagos || !DB.pagos[key]) return;
   DB.pagos[key].abonos = DB.pagos[key].abonos.filter(a => a.id !== abonoId);
   syncPagadoFlags(fecha, cliente);
-  saveDB();
-  renderModalPago();
-  renderMovs();
+  saveDB(); renderModalPago(); renderMovs();
   showToast('↩️ Abono quitado');
 }
 
@@ -2177,9 +2067,7 @@ function resetearPagosPedido() {
   if (!DB.pagos) DB.pagos = {};
   DB.pagos[key] = { abonos: [] };
   syncPagadoFlags(fecha, cliente);
-  saveDB();
-  renderModalPago();
-  renderMovs();
+  saveDB(); renderModalPago(); renderMovs();
   showToast(`🔴 ${cliente} quedó como fiado`);
 }
 
@@ -2200,17 +2088,13 @@ function abrirModalEditar(id) {
   document.getElementById('editModal').classList.add('open');
 }
 
-function cerrarModalEditar() {
-  editingId = null;
-  document.getElementById('editModal').classList.remove('open');
-}
+function cerrarModalEditar() { editingId = null; document.getElementById('editModal').classList.remove('open'); }
 
 function calcEditLive() {
   const m = DB.movimientos.find(x => x.id === editingId);
   const cant = Number(document.getElementById('editCant').value) || 0;
   const precio = Number(document.getElementById('editPrecio').value) || 0;
-  const tot = (m && m.tipo === 'VENTA') ? cant * precio : 0;
-  document.getElementById('editLiveTotal').textContent = fmtCOP(tot);
+  document.getElementById('editLiveTotal').textContent = fmtCOP((m && m.tipo === 'VENTA') ? cant * precio : 0);
 }
 
 function guardarEdicionMov() {
@@ -2221,39 +2105,30 @@ function guardarEdicionMov() {
   const cant = Number(document.getElementById('editCant').value) || 0;
   const precio = m.tipo === 'VENTA' ? (Number(document.getElementById('editPrecio').value) || 0) : 0;
   const costo = Number(document.getElementById('editCosto').value) || 0;
-
   if (cant <= 0) { showToast('La cantidad debe ser mayor a 0', true); return; }
 
-  m.fecha = fecha;
-  m.cantidad = cant;
-  m.precioVenta = precio;
-  m.costoUnitario = costo;
+  m.fecha = fecha; m.cantidad = cant; m.precioVenta = precio; m.costoUnitario = costo;
   m.totalVenta = m.tipo === 'VENTA' ? cant * precio : 0;
   m.utilidadEst = m.tipo === 'VENTA' ? (precio - costo) * cant : 0;
 
-  // Si se movió el único/último producto de una fecha a otra, migrar sus abonos
   if (m.tipo === 'VENTA' && oldFecha !== fecha) {
     const oldKey = getPayKey(oldFecha, m.cliente);
     const newKey = getPayKey(fecha, m.cliente);
-    const quedanEnVieja = getOrderVentas(oldFecha, m.cliente).length;
-    if (quedanEnVieja === 0 && DB.pagos && DB.pagos[oldKey]) {
+    if (getOrderVentas(oldFecha, m.cliente).length === 0 && DB.pagos && DB.pagos[oldKey]) {
       if (!DB.pagos[newKey]) DB.pagos[newKey] = { abonos: [] };
       DB.pagos[newKey].abonos = [...DB.pagos[newKey].abonos, ...DB.pagos[oldKey].abonos];
       delete DB.pagos[oldKey];
     }
   }
   if (m.tipo === 'VENTA') syncPagadoFlags(m.fecha, m.cliente);
-
-  saveDB();
-  cerrarModalEditar();
-  renderMovs();
+  saveDB(); cerrarModalEditar(); renderMovs();
   showToast('💾 Pedido actualizado');
 }
 
-/* ================= TAB PEDIDOS, ENTREGAS Y COBROS ================= */
+/* ================= TAB PEDIDOS, ENTREGAS Y OCULTOS EN EXCEL ================= */
 function setMovFilter(f) {
   movFilter = f;
-  ['PENDIENTES', 'LISTOS', 'POR_COBRAR', 'ENTREGADOS', 'TODOS'].forEach(k => {
+  ['PENDIENTES', 'LISTOS', 'POR_COBRAR', 'ENTREGADOS', 'EN_EXCEL'].forEach(k => {
     document.getElementById('flt-' + k).classList.toggle('active', k === f);
   });
   renderMovs();
@@ -2279,16 +2154,9 @@ function renderProdSummary() {
     return;
   }
   const map = {};
-  pend.forEach(m => {
-    const k = m.productoDisplay;
-    map[k] = (map[k] || 0) + (Number(m.cantidad) || 0);
-  });
-  const rows = Object.entries(map).sort((a, b) => b[1] - a[1]);
-  d.innerHTML = rows.map(([prod, qty]) => `
-    <div class="prod-sum-row">
-      <span style="font-weight:700;">${escapeHtml(prod)}</span>
-      <b style="color:var(--peach-text);">${qty.toLocaleString('es-CO')} uds</b>
-    </div>
+  pend.forEach(m => { map[m.productoDisplay] = (map[m.productoDisplay] || 0) + (Number(m.cantidad) || 0); });
+  d.innerHTML = Object.entries(map).sort((a, b) => b[1] - a[1]).map(([prod, qty]) => `
+    <div class="prod-sum-row"><span style="font-weight:700;">${escapeHtml(prod)}</span><b style="color:var(--peach-text);">${qty.toLocaleString('es-CO')} uds</b></div>
   `).join('');
 }
 
@@ -2296,8 +2164,7 @@ function toggleHechoItem(id) {
   const m = DB.movimientos.find(x => x.id === id);
   if (!m) return;
   m.hecho = !m.hecho;
-  saveDB();
-  renderMovs();
+  saveDB(); renderMovs();
   showToast(m.hecho ? '✓ Producto tachado (hecho)' : 'Producto destachado');
 }
 
@@ -2305,36 +2172,22 @@ function toggleEntregadoCliente(fecha, cliente) {
   const items = getOrderVentas(fecha, cliente);
   if (!items.length) return;
   const yaEntregado = items.every(m => m.entregadoCliente);
-
   if (!yaEntregado) {
     const faltan = items.filter(m => !m.hecho).length;
-    if (faltan > 0) {
-      if (!confirm(`Todavía hay ${faltan} producto(s) sin tachar para ${cliente}.\n\n¿Marcar todo como ENTREGADO de una vez?`)) return;
-    }
+    if (faltan > 0 && !confirm(`Todavía hay ${faltan} producto(s) sin tachar para ${cliente}.\n\n¿Marcar todo como ENTREGADO de una vez?`)) return;
     const hoy = todayISO();
-    items.forEach(m => {
-      m.hecho = true;
-      m.entregadoCliente = true;
-      m.fechaEntregaISO = hoy;
-    });
-    saveDB();
-    renderMovs();
+    items.forEach(m => { m.hecho = true; m.entregadoCliente = true; m.fechaEntregaISO = hoy; });
+    saveDB(); renderMovs();
     showToast(`🚚 ${cliente} marcado ENTREGADO`);
   } else {
-    items.forEach(m => {
-      m.entregadoCliente = false;
-      m.fechaEntregaISO = '';
-    });
-    saveDB();
-    renderMovs();
+    items.forEach(m => { m.entregadoCliente = false; m.fechaEntregaISO = ''; });
+    saveDB(); renderMovs();
     showToast(`↩️ ${cliente} devuelto a Por entregar`);
   }
 }
 
 function renderMovs() {
   const today = todayISO();
-
-  // 1. Resumen de HOY (entregado hoy y cobrado hoy en abonos)
   let entregadoHoy = 0;
   DB.movimientos.forEach(m => {
     if (m.tipo === 'VENTA' && m.entregadoCliente && (m.fechaEntregaISO === today || (!m.fechaEntregaISO && m.fecha === today))) {
@@ -2345,16 +2198,13 @@ function renderMovs() {
   if (DB.pagos) {
     Object.values(DB.pagos).forEach(rec => {
       if (rec && Array.isArray(rec.abonos)) {
-        rec.abonos.forEach(a => {
-          if (a.fechaISO === today) cobradoHoy += (Number(a.monto) || 0);
-        });
+        rec.abonos.forEach(a => { if (a.fechaISO === today) cobradoHoy += (Number(a.monto) || 0); });
       }
     });
   }
   document.getElementById('todayEntregado').textContent = fmtCOP(entregadoHoy);
   document.getElementById('todayCobrado').textContent = fmtCOP(cobradoHoy);
 
-  // 2. Agrupar todos los movimientos por FECHA + CLIENTE
   const allGroupsMap = {};
   DB.movimientos.forEach(m => {
     const f = m.fecha || '9999-99-99';
@@ -2363,18 +2213,20 @@ function renderMovs() {
     if (!allGroupsMap[key]) allGroupsMap[key] = { fecha: f, cliente: c, items: [] };
     allGroupsMap[key].items.push(m);
   });
+  const allGroups = Object.values(allGroupsMap);
 
-  // Calcular saldo total por cobrar en la calle (restando abonos parciales)
-  let debtTotal = 0;
-  let debtOrders = 0;
-  Object.values(allGroupsMap).forEach(g => {
+  // Contar ocultos ya en Excel (entregados + pagados + exportados)
+  const hiddenCount = allGroups.filter(esOcultoEnExcel).length;
+  const cntEl = document.getElementById('cntHiddenExcel');
+  if (cntEl) cntEl.textContent = hiddenCount;
+
+  // Banner de deuda total
+  let debtTotal = 0, debtOrders = 0;
+  allGroups.forEach(g => {
     const ventas = g.items.filter(x => x.tipo === 'VENTA');
     if (ventas.length > 0 && ventas.every(x => x.entregadoCliente)) {
       const pInfo = getPagoInfo(g.fecha, g.cliente, ventas);
-      if (pInfo.saldo > 0) {
-        debtTotal += pInfo.saldo;
-        debtOrders++;
-      }
+      if (pInfo.saldo > 0) { debtTotal += pInfo.saldo; debtOrders++; }
     }
   });
   const debtBanner = document.getElementById('debtBanner');
@@ -2386,18 +2238,17 @@ function renderMovs() {
     debtBanner.classList.remove('show');
   }
 
-  // 3. Progreso de taller
-  const allVentas = DB.movimientos.filter(m => m.tipo === 'VENTA');
-  const hechosV = allVentas.filter(m => m.hecho).length;
-  const entregadosV = allVentas.filter(m => m.entregadoCliente).length;
-  const pct = allVentas.length > 0 ? Math.round((hechosV / allVentas.length) * 100) : 100;
-  document.getElementById('progCount').textContent = `${hechosV}/${allVentas.length} hechos • ${entregadosV} entregados`;
+  // Progreso de taller (solo activos no ocultos en Excel)
+  const activeVentas = DB.movimientos.filter(m => m.tipo === 'VENTA' && !(m.estado === 'EXPORTADO' && m.pagado && m.entregadoCliente));
+  const hechosV = activeVentas.filter(m => m.hecho).length;
+  const entregadosV = activeVentas.filter(m => m.entregadoCliente).length;
+  const pct = activeVentas.length > 0 ? Math.round((hechosV / activeVentas.length) * 100) : 100;
+  document.getElementById('progCount').textContent = `${hechosV}/${activeVentas.length} hechos • ${entregadosV} entregados`;
   document.getElementById('progFill').style.width = pct + '%';
   if (document.getElementById('prodDrawer').classList.contains('open')) renderProdSummary();
 
-  // 4. Filtrar por búsqueda y pestaña de estado
   const q = normalizeStr(document.getElementById('searchMovs').value);
-  const visibleGroups = Object.values(allGroupsMap).filter(g => {
+  const visibleGroups = allGroups.filter(g => {
     if (q) {
       const hit = normalizeStr(g.cliente + ' ' + g.fecha + ' ' + g.items.map(i => i.productoDisplay).join(' ')).includes(q);
       if (!hit) return false;
@@ -2406,12 +2257,16 @@ function renderMovs() {
     const isOnlyInternal = ventas.length === 0;
     const allHecho = g.items.every(x => x.hecho);
     const allEntregado = g.items.every(x => x.entregadoCliente);
+    const hidden = esOcultoEnExcel(g);
     const pInfo = !isOnlyInternal ? getPagoInfo(g.fecha, g.cliente, ventas) : null;
+
+    if (movFilter === 'EN_EXCEL') return hidden;
+    if (hidden) return false; // Ocultos de las vistas diarias para mantener orden sin borrar nada!
 
     if (movFilter === 'PENDIENTES') return !isOnlyInternal && !allEntregado;
     if (movFilter === 'LISTOS') return !isOnlyInternal && allHecho && !allEntregado;
     if (movFilter === 'POR_COBRAR') return !isOnlyInternal && allEntregado && pInfo.saldo > 0;
-    if (movFilter === 'ENTREGADOS') return !isOnlyInternal && allEntregado;
+    if (movFilter === 'ENTREGADOS') return allEntregado && g.items.some(x => x.estado === 'PENDIENTE');
     return true;
   });
 
@@ -2421,8 +2276,8 @@ function renderMovs() {
       'PENDIENTES': '🎉 ¡Todo entregado! No hay pedidos pendientes.',
       'LISTOS': 'No hay pedidos completamente hechos esperando entrega.',
       'POR_COBRAR': '💵 ¡Al día! Nadie te debe pedidos entregados.',
-      'ENTREGADOS': 'Todavía no has marcado pedidos como entregados.',
-      'TODOS': 'Todavía no hay movimientos registrados.'
+      'ENTREGADOS': 'No hay pedidos entregados esperando pasar a Excel.',
+      'EN_EXCEL': 'Aquí aparecerán ocultos los pedidos que ya pasaste a Excel y quedaron pagados.'
     };
     el.innerHTML = `<div class="empty">${msgs[movFilter] || 'Sin resultados.'}</div>`;
     return;
@@ -2433,7 +2288,6 @@ function renderMovs() {
     if (!byDate[g.fecha]) byDate[g.fecha] = [];
     byDate[g.fecha].push(g);
   });
-
   const tomorrow = addDaysISO(today, 1);
   const dates = Object.keys(byDate).sort((a, b) => sortAsc ? a.localeCompare(b) : b.localeCompare(a));
 
@@ -2443,28 +2297,14 @@ function renderMovs() {
     const dayDelivered = dayGroups.every(g => g.items.every(x => x.entregadoCliente));
     const dayTotal = allDayItems.reduce((acc, x) => acc + (x.totalVenta || 0), 0);
 
-    let badgeHtml = '';
-    let headerCls = '';
-    if (dayDelivered) {
-      badgeHtml = '<span class="pill pill-done">✅ ENTREGADO</span>';
-      headerCls = 'done';
-    } else if (fecha < today) {
-      badgeHtml = '<span class="pill pill-urgent">🔴 ENTREGAR PRIMERO</span>';
-      headerCls = 'urgent';
-    } else if (fecha === today) {
-      badgeHtml = '<span class="pill pill-today">📌 HOY</span>';
-      headerCls = 'today';
-    } else if (fecha === tomorrow) {
-      badgeHtml = '<span class="pill pill-soon">⏳ MAÑANA</span>';
-    } else {
-      badgeHtml = '<span class="pill pill-exp">📅 PROGRAMADO</span>';
-    }
+    let badgeHtml = '', headerCls = '';
+    if (dayDelivered) { badgeHtml = '<span class="pill pill-done">✅ ENTREGADO</span>'; headerCls = 'done'; }
+    else if (fecha < today) { badgeHtml = '<span class="pill pill-urgent">🔴 ENTREGAR PRIMERO</span>'; headerCls = 'urgent'; }
+    else if (fecha === today) { badgeHtml = '<span class="pill pill-today">📌 HOY</span>'; headerCls = 'today'; }
+    else if (fecha === tomorrow) { badgeHtml = '<span class="pill pill-soon">⏳ MAÑANA</span>'; }
+    else { badgeHtml = '<span class="pill pill-exp">📅 PROGRAMADO</span>'; }
 
-    dayGroups.sort((a, b) => {
-      const aEnt = a.items.every(x => x.entregadoCliente) ? 1 : 0;
-      const bEnt = b.items.every(x => x.entregadoCliente) ? 1 : 0;
-      return aEnt - bEnt;
-    });
+    dayGroups.sort((a, b) => (a.items.every(x => x.entregadoCliente) ? 1 : 0) - (b.items.every(x => x.entregadoCliente) ? 1 : 0));
 
     const clientCardsHtml = dayGroups.map(g => {
       const cItems = g.items;
@@ -2474,27 +2314,19 @@ function renderMovs() {
       const cAllHecho = cHechos === cItems.length;
       const cDelivered = cItems.every(x => x.entregadoCliente);
       const pInfo = hasVenta ? getPagoInfo(fecha, g.cliente, ventas) : null;
+      const facRec = DB.facturas && DB.facturas[getPayKey(fecha, g.cliente)];
 
-      let cardStateCls = '';
-      let statusBadge = '';
-      let payBadge = '';
-      let payMiniBarHtml = '';
+      let cardStateCls = '', statusBadge = '', payBadge = '', payMiniBarHtml = '';
+      const dianBadge = facRec ? `<span class="pill pill-dian">🧾 ${escapeHtml(facRec.numero || 'DIAN')}</span>` : '';
 
       if (!hasVenta) {
         statusBadge = '<span class="pill pill-entrada">INVENTARIO / BAJA</span>';
       } else {
         if (cDelivered) {
           statusBadge = '<span class="pill pill-done">✅ ENTREGADO</span>';
-          if (pInfo.estadoPago === 'PAGADO') {
-            cardStateCls = 'is-delivered-paid';
-            payBadge = '<span class="pill pill-venta">💵 PAGADO</span>';
-          } else if (pInfo.estadoPago === 'ABONO') {
-            cardStateCls = 'is-delivered-abono';
-            payBadge = `<span class="pill pill-pend">🟠 DEBE ${fmtCOP(pInfo.saldo)}</span>`;
-          } else {
-            cardStateCls = 'is-delivered-debt';
-            payBadge = `<span class="pill pill-debt">🔴 FIADO • ${fmtCOP(pInfo.saldo)}</span>`;
-          }
+          if (pInfo.estadoPago === 'PAGADO') { cardStateCls = 'is-delivered-paid'; payBadge = '<span class="pill pill-venta">💵 PAGADO</span>'; }
+          else if (pInfo.estadoPago === 'ABONO') { cardStateCls = 'is-delivered-abono'; payBadge = `<span class="pill pill-pend">🟠 DEBE ${fmtCOP(pInfo.saldo)}</span>`; }
+          else { cardStateCls = 'is-delivered-debt'; payBadge = `<span class="pill pill-debt">🔴 FIADO • ${fmtCOP(pInfo.saldo)}</span>`; }
         } else if (cAllHecho) {
           cardStateCls = 'ready-to-deliver';
           statusBadge = '<span class="pill pill-ready">📦 LISTO — FALTA ENTREGAR</span>';
@@ -2513,125 +2345,92 @@ function renderMovs() {
                 <span style="color:var(--sage-text);">Abonó: ${fmtCOP(pInfo.abonado)}</span>
                 <span style="color:var(--rose-text);">Falta: ${fmtCOP(pInfo.saldo)}</span>
               </div>
-              <div class="prog-track" style="height:7px;">
-                <div class="prog-fill pay" style="width:${pInfo.pct}%;"></div>
-              </div>
-            </div>
-          `;
+              <div class="prog-track" style="height:7px;"><div class="prog-fill pay" style="width:${pInfo.pct}%;"></div></div>
+            </div>`;
         }
       }
 
       const rowsHtml = cItems.map(m => {
         const tipoCls = m.tipo === 'VENTA' ? 'pill-venta' : (m.tipo === 'BAJA' ? 'pill-baja' : 'pill-entrada');
-        let excelBadge = '';
-        if (m.estado === 'EXPORTADO') {
-          excelBadge = '<span class="pill pill-exp">En Excel</span>';
-        } else if (esListoParaExcel(m)) {
-          excelBadge = '<span class="pill pill-pend">Listo Excel</span>';
-        } else {
-          excelBadge = '<span class="pill pill-exp">Espera entrega</span>';
-        }
+        let excelBadge = m.estado === 'EXPORTADO'
+          ? '<span class="pill pill-exp">En Excel</span>'
+          : (esListoParaExcel(m) ? '<span class="pill pill-pend">Listo Excel</span>' : '<span class="pill pill-exp">Espera entrega</span>');
         return `
           <div class="order-item-row ${m.hecho ? 'is-done' : ''}">
             <div class="order-item-main" onclick="toggleHechoItem('${m.id}')">
               <div class="check-box ${m.hecho ? 'checked' : ''}">${m.hecho ? '✓' : ''}</div>
               <div style="flex:1;min-width:0;">
                 <div class="item-prod">${escapeHtml(m.productoDisplay)}</div>
-                <div class="item-sub">
-                  <b>${m.cantidad} uds</b> ${m.tipo === 'VENTA' ? '• ' + fmtCOP(m.totalVenta) : ''}
-                </div>
-                <div class="item-tags">
-                  <span class="pill ${tipoCls}">${m.tipo}</span>
-                  ${excelBadge}
-                </div>
+                <div class="item-sub"><b>${m.cantidad} uds</b> ${m.tipo === 'VENTA' ? '• ' + fmtCOP(m.totalVenta) : ''}</div>
+                <div class="item-tags"><span class="pill ${tipoCls}">${m.tipo}</span>${excelBadge}</div>
               </div>
             </div>
             <div class="item-actions">
               <button class="btn btn-ghost btn-icon" onclick="abrirModalEditar('${m.id}')" title="Editar">✏️</button>
               <button class="btn btn-danger btn-icon" onclick="eliminarMov('${m.id}')" title="Borrar">🗑️</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
 
-      let payBtnCls = 'btn-danger';
-      let payBtnTxt = '🔴 Fiado / Abonar';
+      let payBtnCls = 'btn-danger', payBtnTxt = '💵 Cobrar / Abono';
       if (hasVenta) {
-        if (pInfo.estadoPago === 'PAGADO') {
-          payBtnCls = 'btn-sage-soft';
-          payBtnTxt = '💵 Pagado ✓';
-        } else if (pInfo.estadoPago === 'ABONO') {
-          payBtnCls = 'btn-peach-soft';
-          payBtnTxt = `🟠 Abonar (${fmtCOP(pInfo.saldo)})`;
-        } else {
-          payBtnCls = 'btn-danger';
-          payBtnTxt = '💵 Cobrar / Abono';
-        }
+        if (pInfo.estadoPago === 'PAGADO') { payBtnCls = 'btn-sage-soft'; payBtnTxt = '💵 Pagado ✓'; }
+        else if (pInfo.estadoPago === 'ABONO') { payBtnCls = 'btn-peach-soft'; payBtnTxt = `🟠 Abonar (${fmtCOP(pInfo.saldo)})`; }
       }
 
       const footHtml = hasVenta ? `
         <div class="client-order-foot">
-          <button class="btn ${payBtnCls}"
-                  onclick="abrirModalPago('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
-            ${payBtnTxt}
-          </button>
+          <button class="btn ${payBtnCls}" onclick="abrirModalPago('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">${payBtnTxt}</button>
           <button class="btn ${cDelivered ? 'btn-ghost' : (cAllHecho ? 'btn-success' : 'btn-primary')}"
                   onclick="toggleEntregadoCliente('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
             ${cDelivered ? '↩️ Sin entregar' : '🚚 Entregado'}
           </button>
-        </div>
-      ` : '';
+          <button class="btn ${facRec ? 'btn-lav-soft' : 'btn-ghost'} btn-full"
+                  onclick="abrirModalDian('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
+            ${facRec ? '🧾 Ver Factura DIAN (' + escapeHtml(facRec.numero || 'OK') + ')' : '🧾 Factura Electrónica DIAN / Enviar correo'}
+          </button>
+        </div>` : '';
 
       return `
         <div class="client-order-card ${cardStateCls}">
           <div class="client-order-head">
             <div class="client-head-name">${escapeHtml(g.cliente)}</div>
             <div class="client-head-sub">
-              ${statusBadge}
-              ${payBadge}
+              ${statusBadge} ${payBadge} ${dianBadge}
               ${hasVenta ? '<span>• <b>' + fmtCOP(pInfo.total) + '</b></span>' : ''}
             </div>
             ${payMiniBarHtml}
           </div>
           <div>${rowsHtml}</div>
           ${footHtml}
-        </div>
-      `;
+        </div>`;
     }).join('');
 
     return `
       <div class="date-group">
         <div class="date-header ${headerCls}">
-          <div class="date-title">
-            <span>📅 ${formatDateNice(fecha)}</span>
-            ${badgeHtml}
-          </div>
-          <div class="date-meta">
-            <b>${dayGroups.length}</b> pedido(s)<br/>${fmtCOP(dayTotal)}
-          </div>
+          <div class="date-title"><span>📅 ${formatDateNice(fecha)}</span>${badgeHtml}</div>
+          <div class="date-meta"><b>${dayGroups.length}</b> pedido(s)<br/>${fmtCOP(dayTotal)}</div>
         </div>
         ${clientCardsHtml}
-      </div>
-    `;
+      </div>`;
   }).join('');
 }
 
 function eliminarMov(id) {
   const m = DB.movimientos.find(x => x.id === id);
-  if (!m) return;
-  if (!confirm('¿Borrar este registro definitivamente?')) return;
+  if (!m || !confirm('¿Borrar este registro definitivamente?')) return;
   DB.movimientos = DB.movimientos.filter(x => x.id !== id);
   if (m.tipo === 'VENTA') {
     const quedan = getOrderVentas(m.fecha, m.cliente);
     if (quedan.length === 0 && DB.pagos) delete DB.pagos[getPayKey(m.fecha, m.cliente)];
     else syncPagadoFlags(m.fecha, m.cliente);
   }
-  saveDB();
-  renderMovs();
+  saveDB(); renderMovs();
   showToast('Registro borrado');
 }
 
-/* ================= TAB CLIENTES (CARTERA + EDICIÓN + LLAMADA) ================= */
+/* ================= TAB CLIENTES (FISCALES DIAN + DEUDA ACUMULADA) ================= */
 function setCliFilter(f) {
   cliFilter = f;
   document.getElementById('cflt-TODOS').classList.toggle('active', f === 'TODOS');
@@ -2641,19 +2440,26 @@ function setCliFilter(f) {
 
 function crearClienteManual() {
   const nom = document.getElementById('newCliNombre').value.toUpperCase().trim();
+  const tipoDoc = document.getElementById('newCliTipoDoc').value;
+  const numDoc = document.getElementById('newCliDoc').value.replace(/[^0-9]/g, '');
+  const dv = tipoDoc === 'NIT' ? calcularDVColombia(numDoc) : '';
+  const correo = document.getElementById('newCliCorreo').value.trim();
   const tel = document.getElementById('newCliTel').value.trim();
   const ciudad = document.getElementById('newCliCiudad').value.trim();
+  const direccion = document.getElementById('newCliDir').value.trim();
+
   if (!nom) { showToast('Escribe el nombre del cliente', true); return; }
   if (DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(nom))) {
     showToast('⚠️ Ese cliente ya existe', true); return;
   }
-  DB.clientes.unshift({ nombre: nom, telefono: tel, ciudad, pedidos: 0, ingresos: 0, origen: 'APP_NUEVO' });
+  DB.clientes.unshift({
+    nombre: nom, tipoDoc, numDoc, dv, correo, telefono: tel, ciudad, direccion,
+    regimen: tipoDoc === 'NIT' ? 'IVA' : 'NO_IVA', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
+  });
   saveDB();
-  document.getElementById('newCliNombre').value = '';
-  document.getElementById('newCliTel').value = '';
-  document.getElementById('newCliCiudad').value = '';
+  ['newCliNombre','newCliDoc','newCliDV','newCliCorreo','newCliTel','newCliCiudad','newCliDir'].forEach(id => { document.getElementById(id).value = ''; });
   renderClientes();
-  showToast('Cliente guardado: ' + nom);
+  showToast('Cliente guardado con datos DIAN: ' + nom);
 }
 
 function abrirModalCli(nombre) {
@@ -2661,25 +2467,42 @@ function abrirModalCli(nombre) {
   if (!c) return;
   editingCliName = c.nombre;
   document.getElementById('editCliTitle').textContent = c.nombre;
+  document.getElementById('editCliTipoDoc').value = c.tipoDoc || 'CC';
+  document.getElementById('editCliDoc').value = c.numDoc || '';
+  document.getElementById('editCliDV').value = c.tipoDoc === 'NIT' ? (c.dv || calcularDVColombia(c.numDoc)) : '';
+  document.getElementById('editCliCorreo').value = c.correo || '';
   document.getElementById('editCliTel').value = c.telefono || '';
   document.getElementById('editCliCiudad').value = c.ciudad || '';
+  document.getElementById('editCliDir').value = c.direccion || '';
+  document.getElementById('editCliRegimen').value = c.regimen || 'NO_IVA';
   document.getElementById('editCliModal').classList.add('open');
 }
 
 function cerrarModalCli() {
   editingCliName = null;
   document.getElementById('editCliModal').classList.remove('open');
+  if (returnToDianAfterCliEdit && activeDianGroup) {
+    returnToDianAfterCliEdit = false;
+    renderModalDian();
+    document.getElementById('dianModal').classList.add('open');
+  }
 }
 
 function guardarEdicionCli() {
   const c = DB.clientes.find(x => x.nombre === editingCliName);
   if (!c) return;
+  c.tipoDoc = document.getElementById('editCliTipoDoc').value;
+  c.numDoc = document.getElementById('editCliDoc').value.replace(/[^0-9]/g, '');
+  c.dv = c.tipoDoc === 'NIT' ? calcularDVColombia(c.numDoc) : '';
+  c.correo = document.getElementById('editCliCorreo').value.trim();
   c.telefono = document.getElementById('editCliTel').value.trim();
   c.ciudad = document.getElementById('editCliCiudad').value.trim();
+  c.direccion = document.getElementById('editCliDir').value.trim();
+  c.regimen = document.getElementById('editCliRegimen').value;
   saveDB();
   cerrarModalCli();
   renderClientes();
-  showToast('💾 Datos del cliente guardados');
+  showToast('💾 Datos fiscales guardados');
 }
 
 function verDeudasDeCliente(nombre) {
@@ -2690,18 +2513,12 @@ function verDeudasDeCliente(nombre) {
 
 function renderClientes() {
   const q = normalizeStr(document.getElementById('searchCli').value);
-  const enriched = DB.clientes.map(c => {
-    const d = calcularDeudaCliente(c.nombre);
-    return { c, deuda: d.deuda, pedidosConDeuda: d.pedidosConDeuda };
-  }).filter(item => {
+  const enriched = DB.clientes.map(c => ({ c, ...calcularDeudaCliente(c.nombre) })).filter(item => {
     if (cliFilter === 'DEUDA' && item.deuda <= 0) return false;
     if (!q) return true;
-    return normalizeStr(item.c.nombre + ' ' + item.c.ciudad + ' ' + item.c.telefono).includes(q);
+    return normalizeStr(item.c.nombre + ' ' + item.c.ciudad + ' ' + item.c.telefono + ' ' + (item.c.numDoc||'') + ' ' + (item.c.correo||'')).includes(q);
   });
-
-  if (cliFilter === 'DEUDA') {
-    enriched.sort((a, b) => b.deuda - a.deuda);
-  }
+  if (cliFilter === 'DEUDA') enriched.sort((a, b) => b.deuda - a.deuda);
 
   const list = enriched.slice(0, 60);
   const el = document.getElementById('clientesList');
@@ -2713,18 +2530,21 @@ function renderClientes() {
   el.innerHTML = list.map(({ c, deuda }) => {
     const tieneHist = Boolean(obtenerUltimoPedidoCliente(c.nombre));
     const telLimpio = (c.telefono || '').replace(/[^0-9+]/g, '');
+    const dianReady = Boolean(c.numDoc && c.correo);
     return `
       <div class="list-card" style="flex-direction:column;align-items:stretch;gap:10px;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
           <div style="min-width:0;flex:1;">
             <b style="font-size:15px;color:var(--text);">${escapeHtml(c.nombre)}</b>
+            ${dianReady ? '<span class="pill pill-dian">DIAN ✓</span>' : ''}
             ${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}
             <div style="font-size:13px;color:var(--muted);margin-top:3px;">
-              ${c.pedidos || 0} pedidos${c.telefono ? ' • 📞 ' + escapeHtml(c.telefono) : ''}${c.ciudad ? ' • ' + escapeHtml(c.ciudad) : ''}
+              ${c.numDoc ? (c.tipoDoc + ' ' + escapeHtml(c.numDoc) + (c.dv ? '-' + c.dv : '') + ' • ') : ''}${c.pedidos || 0} pedidos${c.telefono ? ' • 📞 ' + escapeHtml(c.telefono) : ''}
             </div>
+            ${c.correo ? `<div style="font-size:12px;color:var(--sky-text);margin-top:2px;">📧 ${escapeHtml(c.correo)}</div>` : ''}
             ${deuda > 0 ? `<div style="margin-top:5px;"><span class="pill pill-debt">💰 Debe ${fmtCOP(deuda)}</span></div>` : ''}
           </div>
-          <button class="btn btn-ghost btn-icon" onclick="abrirModalCli('${escapeJs(c.nombre)}')" title="Editar teléfono/ciudad">✏️</button>
+          <button class="btn btn-ghost btn-icon" onclick="abrirModalCli('${escapeJs(c.nombre)}')" title="Editar datos fiscales">✏️</button>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
           <button class="btn btn-success btn-sm" style="flex:1;" onclick="usarCliente('${escapeJs(c.nombre)}')">➕ Vender</button>
@@ -2732,18 +2552,13 @@ function renderClientes() {
           ${tieneHist ? `<button class="btn btn-ghost btn-sm" onclick="repetirUltimoPedido('${escapeJs(c.nombre)}')">🔁 Repetir</button>` : ''}
           ${telLimpio ? `<a href="tel:${telLimpio}" class="btn btn-ghost btn-sm" style="text-decoration:none;">📞 Llamar</a>` : ''}
         </div>
-      </div>
-    `;
+      </div>`;
   }).join('');
 }
 
-function usarCliente(nom) {
-  setTipo('VENTA');
-  selectCliente(nom);
-  switchTab('registrar');
-}
+function usarCliente(nom) { setTipo('VENTA'); selectCliente(nom); switchTab('registrar'); }
 
-/* ================= TAB EXCEL, LIMPIEZA Y CATÁLOGO ================= */
+/* ================= TAB EXCEL (SYNC BIDIRECCIONAL SIN CONFLICTOS) ================= */
 function renderCatalogo() {
   const q = normalizeStr(document.getElementById('searchCat').value);
   const list = DB.catalogo.filter(p => !q || normalizeStr(p.producto + ' ' + p.alias + ' ' + p.categoria).includes(q));
@@ -2755,43 +2570,7 @@ function renderCatalogo() {
           ${escapeHtml(p.categoria)} • Costo: ${fmtCOP(p.costo)} • Venta: <b style="color:var(--sage-text)">${fmtCOP(p.precio)}</b>
         </div>
       </div>
-    </div>
-  `).join('');
-}
-
-function limpiarHistorialViejo() {
-  const corte = addDaysISO(todayISO(), -30);
-  const borrables = DB.movimientos.filter(m => {
-    if ((m.fecha || '9999-99-99') >= corte) return false;
-    if (m.estado !== 'EXPORTADO') return false;
-    if (m.tipo === 'VENTA') {
-      const pInfo = getPagoInfo(m.fecha, m.cliente);
-      return Boolean(m.hecho && m.entregadoCliente && pInfo.saldo <= 0);
-    }
-    return true;
-  });
-
-  if (borrables.length === 0) {
-    showToast('No hay pedidos viejos (+30 días) listos para limpiar');
-    return;
-  }
-
-  if (!confirm(`Se eliminarán ${borrables.length} registro(s) de hace más de 30 días que ya están entregados, pagados 100% y pasados a Excel.\n\n(Los pedidos fiados, con abono pendiente o sin entregar NO se tocan).\n\n¿Continuar?`)) return;
-
-  const ids = new Set(borrables.map(x => x.id));
-  DB.movimientos = DB.movimientos.filter(m => !ids.has(m.id));
-
-  // Limpiar entradas huérfanas de DB.pagos
-  if (DB.pagos) {
-    const activeKeys = new Set(DB.movimientos.filter(m => m.tipo === 'VENTA').map(m => getPayKey(m.fecha, m.cliente)));
-    Object.keys(DB.pagos).forEach(k => {
-      if (!activeKeys.has(k)) delete DB.pagos[k];
-    });
-  }
-
-  saveDB();
-  renderMovs();
-  showToast(`🧹 ${borrables.length} registros viejos limpiados`);
+    </div>`).join('');
 }
 
 async function exportarExcelPuente() {
@@ -2801,14 +2580,49 @@ async function exportarExcelPuente() {
   }
 
   const toExport = DB.movimientos.filter(esListoParaExcel);
-  if (toExport.length === 0) {
-    showToast('No hay pedidos hechos y entregados listos para pasar a Excel', true);
+  // Recolectar eventos de cartera (pedidos entregados + abonos) incluso si no hay ventas nuevas hoy (ej. solo cobraron abonos)
+  const carteraRows = [[
+    'ID_EVENTO', 'TIPO_REG', 'FECHA', 'CLIENTE', 'ID_PEDIDO', 'MONTO', 'SALDO_APP', 'ESTADO_PAGO', 'FACTURA_DIAN'
+  ]];
+
+  const deliveredGroups = {};
+  DB.movimientos.forEach(m => {
+    if (m.tipo === 'VENTA' && m.hecho && m.entregadoCliente) {
+      const k = getPayKey(m.fecha, m.cliente);
+      if (!deliveredGroups[k]) deliveredGroups[k] = { fecha: m.fecha, cliente: m.cliente, items: [] };
+      deliveredGroups[k].items.push(m);
+    }
+  });
+
+  Object.entries(deliveredGroups).forEach(([key, g]) => {
+    const pInfo = getPagoInfo(g.fecha, g.cliente, g.items);
+    const fac = (DB.facturas && DB.facturas[key] && DB.facturas[key].numero) || '';
+    const parts = (g.fecha || todayISO()).split('-');
+    const fechaFmt = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : g.fecha;
+    // Registro maestro del pedido entregado (Excel deduplica por ID_EVENTO = 'PED||' + key)
+    carteraRows.push([
+      'PED||' + key, 'DEUDA_APP', fechaFmt, g.cliente, key,
+      pInfo.total, pInfo.saldo, pInfo.estadoPago, fac
+    ]);
+    // Cada abono individual del pedido (Excel deduplica por ID_EVENTO = abono.id)
+    pInfo.abonos.forEach(a => {
+      const ap = (a.fechaISO || todayISO()).split('-');
+      const af = ap.length === 3 ? `${ap[2]}/${ap[1]}/${ap[0]}` : a.fechaISO;
+      carteraRows.push([
+        a.id, a.origen === 'EXCEL' ? 'ABONO_EXCEL' : 'ABONO_APP', af, g.cliente, key,
+        a.monto, pInfo.saldo, pInfo.estadoPago, fac
+      ]);
+    });
+  });
+
+  if (toExport.length === 0 && carteraRows.length === 1) {
+    showToast('No hay pedidos entregados ni abonos para pasar a Excel', true);
     return;
   }
 
   const wb = XLSX.utils.book_new();
 
-  // 1. MOVIMIENTOS (A:O 100% compatible con SincronizarAppOniplas sin tocar macros)
+  // 1. MOVIMIENTOS (A:O intacto para ImportarPuenteDesdeCelular)
   const movRows = [[
     'ID_MOV', 'FECHA', 'TIPO', 'CLIENTE', 'ES_REVENTA',
     'PRODUCTO', 'PRODUCTO_REVENTA', 'CANTIDAD', 'PRECIO_VENTA',
@@ -2821,15 +2635,21 @@ async function exportarExcelPuente() {
     movRows.push([
       m.id, fechaFmt, m.tipo, m.cliente, m.esReventa ? 'TRUE' : 'FALSE',
       m.producto, m.productoReventa, m.cantidad, m.precioVenta,
-      m.costoUnitario, m.totalVenta, m.utilidadEst, '',
-      'PENDIENTE', ''
+      m.costoUnitario, m.totalVenta, m.utilidadEst, '', 'PENDIENTE', ''
     ]);
   });
+  if (movRows.length === 1) movRows.push(['','','','','','','','','','','','','','','']);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(movRows), 'MOVIMIENTOS');
 
-  // 2. CLIENTES (A:F)
-  const cliRows = [['NOMBRE_CLIENTE', 'TELEFONO', 'CIUDAD_NOTA', 'PEDIDOS_HIST', 'INGRESOS_HIST', 'ORIGEN']];
-  DB.clientes.forEach(c => cliRows.push([c.nombre, c.telefono || '', c.ciudad || '', c.pedidos || 0, c.ingresos || 0, c.origen || 'MATRIZ']));
+  // 2. CLIENTES (A:F originales + G:L fiscales DIAN)
+  const cliRows = [[
+    'NOMBRE_CLIENTE', 'TELEFONO', 'CIUDAD_NOTA', 'PEDIDOS_HIST', 'INGRESOS_HIST', 'ORIGEN',
+    'TIPO_DOC', 'NUM_DOC', 'DV', 'CORREO_DIAN', 'DIRECCION', 'REGIMEN'
+  ]];
+  DB.clientes.forEach(c => cliRows.push([
+    c.nombre, c.telefono || '', c.ciudad || '', c.pedidos || 0, c.ingresos || 0, c.origen || 'MATRIZ',
+    c.tipoDoc || 'CC', c.numDoc || '', c.dv || '', c.correo || '', c.direccion || '', c.regimen || 'NO_IVA'
+  ]));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(cliRows), 'CLIENTES');
 
   // 3. CATALOGO (A:G)
@@ -2848,6 +2668,9 @@ async function exportarExcelPuente() {
   ];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(cfgRows), 'CONFIG');
 
+  // 5. CARTERA_SYNC (A:I — Ledger sin conflictos entre Celular y Excel)
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(carteraRows), 'CARTERA_SYNC');
+
   const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
   const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const file = new File([blob], 'Oniplas_App_Puente.xlsx', { type: blob.type });
@@ -2855,7 +2678,7 @@ async function exportarExcelPuente() {
   let shared = false;
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
-      await navigator.share({ title: 'Oniplas Puente Excel', text: `Pedidos entregados ONIPLAS (${toExport.length})`, files: [file] });
+      await navigator.share({ title: 'Oniplas Puente Excel', text: `Entregados (${toExport.length}) y Cartera ONIPLAS`, files: [file] });
       shared = true;
     } catch (e) {}
   }
@@ -2867,7 +2690,7 @@ async function exportarExcelPuente() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  if (confirm(`Se exportaron ${toExport.length} registro(s) hechos y entregados.\n\n¿Marcarlos como ya pasados a Excel para no repetirlos?`)) {
+  if (toExport.length > 0 && confirm(`Se exportaron ${toExport.length} registro(s) hechos y entregados (y la cartera actualizada).\n\n¿Marcarlos como ya pasados a Excel? (Quedarán guardados y ocultos en 📁 En Excel si ya están pagados; los que aún deben seguirán visibles en 💰 Por cobrar).`)) {
     const exportedIds = new Set(toExport.map(x => x.id));
     DB.movimientos.forEach(m => {
       if (exportedIds.has(m.id)) { m.estado = 'EXPORTADO'; m.fechaSync = nowStr; }
@@ -2876,7 +2699,7 @@ async function exportarExcelPuente() {
     saveDB();
     renderMovs();
   }
-  showToast('📤 Archivo Excel generado');
+  showToast('📤 Puente Excel (Pedidos + Cartera) generado');
 }
 
 function importarExcelDesdePC(ev) {
@@ -2886,7 +2709,7 @@ function importarExcelDesdePC(ev) {
   reader.onload = (e) => {
     try {
       const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-      let updCat = 0, updCli = 0;
+      let updCat = 0, updCli = 0, saldadosPC = 0;
 
       if (wb.Sheets['CATALOGO']) {
         const rows = XLSX.utils.sheet_to_json(wb.Sheets['CATALOGO'], { header: 1 });
@@ -2904,8 +2727,7 @@ function importarExcelDesdePC(ev) {
             DB.catalogo.push({
               producto: prod, categoria: String(r[1] || 'REVENTA').toUpperCase(),
               alias: String(r[2] || prod.toLowerCase()),
-              costo: Number(r[3]) || 0, precio: Number(r[4]) || 0,
-              saldo: Number(r[5]) || 0, origen: 'MATRIZ'
+              costo: Number(r[3]) || 0, precio: Number(r[4]) || 0, saldo: Number(r[5]) || 0, origen: 'MATRIZ'
             });
           }
           updCat++;
@@ -2922,21 +2744,74 @@ function importarExcelDesdePC(ev) {
           if (ex) {
             ex.pedidos = Number(r[3]) || ex.pedidos;
             ex.ingresos = Number(r[4]) || ex.ingresos;
+            if (r[1]) ex.telefono = String(r[1]).trim();
+            if (r[2]) ex.ciudad = String(r[2]).trim();
+            if (r[6]) ex.tipoDoc = String(r[6]).trim().toUpperCase();
+            if (r[7]) ex.numDoc = String(r[7]).replace(/[^0-9]/g, '');
+            if (r[8]) ex.dv = String(r[8]).trim();
+            if (r[9]) ex.correo = String(r[9]).trim();
+            if (r[10]) ex.direccion = String(r[10]).trim();
+            if (r[11]) ex.regimen = String(r[11]).trim();
             ex.origen = 'MATRIZ';
           } else {
             DB.clientes.push({
               nombre: nom, telefono: String(r[1] || ''), ciudad: String(r[2] || ''),
-              pedidos: Number(r[3]) || 0, ingresos: Number(r[4]) || 0, origen: 'MATRIZ'
+              pedidos: Number(r[3]) || 0, ingresos: Number(r[4]) || 0, origen: 'MATRIZ',
+              tipoDoc: String(r[6] || 'CC'), numDoc: String(r[7] || ''), dv: String(r[8] || ''),
+              correo: String(r[9] || ''), direccion: String(r[10] || ''), regimen: String(r[11] || 'NO_IVA')
             });
           }
           updCli++;
         }
       }
 
+      // SINCRONIZACIÓN DE CARTERA DESDE EXCEL -> CELULAR (quita deudas saldadas en el PC!)
+      if (wb.Sheets['CARTERA_SYNC']) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets['CARTERA_SYNC'], { header: 1 });
+        if (!DB.deudaExcel) DB.deudaExcel = {};
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r || !r[1]) continue;
+          const tipoReg = normalizeStr(r[1]);
+          const cliente = normalizeStr(r[3]);
+          const idPed = String(r[4] || '').trim();
+          const monto = Number(r[5]) || 0;
+          const saldoPC = Number(r[6]) || 0;
+          const estadoPC = normalizeStr(r[7]);
+
+          if (tipoReg === 'SALDO_CLIENTE_EXCEL' && cliente) {
+            DB.deudaExcel[cliente] = Math.max(0, saldoPC);
+            // Si en Excel el cliente quedó totalmente AL DÍA (saldo 0), saldar sus pedidos ya exportados en el celular!
+            if (saldoPC <= 0 || estadoPC === 'AL DIA' || estadoPC === 'AL DÍA' || estadoPC === 'SALDADO') {
+              const keysToClear = new Set();
+              DB.movimientos.forEach(m => {
+                if (m.tipo === 'VENTA' && m.estado === 'EXPORTADO' && normalizeStr(m.cliente) === cliente) {
+                  keysToClear.add(m.fecha + '||' + m.cliente);
+                }
+              });
+              keysToClear.forEach(rawK => {
+                const [fPart, cPart] = rawK.split('||');
+                const info = getPagoInfo(fPart, cPart);
+                if (info.saldo > 0) {
+                  pushAbono(fPart, cPart, info.saldo, 'EXCEL', 'PC-SALDO-' + fPart + '-' + cliente);
+                  saldadosPC++;
+                }
+              });
+            }
+          } else if (tipoReg === 'ABONO_EXCEL' && idPed && monto > 0) {
+            const parts = idPed.split('||');
+            if (parts.length === 2) {
+              pushAbono(parts[0], parts[1], monto, 'EXCEL', String(r[0]));
+              saldadosPC++;
+            }
+          }
+        }
+      }
+
       DB.config.lastSync = new Date().toLocaleString('es-CO');
       saveDB();
-      renderCatalogo();
-      showToast(`📥 Actualizado: ${updCat} productos y ${updCli} clientes`);
+      renderCatalogo(); renderClientes(); renderMovs();
+      showToast(`📥 Sincro PC lista: ${updCat} prod, ${updCli} cli${saldadosPC ? ', ' + saldadosPC + ' deuda(s) saldadas' : ''}`);
     } catch (err) {
       showToast('Error al leer Excel: ' + err.message, true);
     }
@@ -2962,12 +2837,11 @@ function importarBackupJSON(ev) {
     try {
       const parsed = JSON.parse(e.target.result);
       if (parsed.catalogo && parsed.clientes && parsed.movimientos) {
-        if (!parsed.pagos || typeof parsed.pagos !== 'object') parsed.pagos = {};
-        parsed.movimientos.forEach(m => {
-          if (typeof m.hecho !== 'boolean') m.hecho = Boolean(m.entregado);
-          if (typeof m.entregadoCliente !== 'boolean') m.entregadoCliente = (m.tipo !== 'VENTA');
-          if (typeof m.pagado !== 'boolean') m.pagado = (m.tipo !== 'VENTA');
-        });
+        if (!parsed.pagos) parsed.pagos = {};
+        if (!parsed.facturas) parsed.facturas = {};
+        if (!parsed.deudaExcel) parsed.deudaExcel = {};
+        if (!parsed.config) parsed.config = { ppKg: 4300, lastSync: 'Restaurado' };
+        if (!parsed.config.dian) parsed.config.dian = { webhookUrl: '', token: '', ivaMode: '0' };
         DB = parsed;
         saveDB();
         renderMovs(); renderCatalogo(); renderClientes(); renderQuickProdChips();
@@ -2983,6 +2857,7 @@ function importarBackupJSON(ev) {
 document.getElementById('inpFecha').value = todayISO();
 syncQuickDateButtons();
 renderQuickProdChips();
+loadDianConfigInputs();
 updateBadges();
 
 document.addEventListener('click', (e) => {
