@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ONIPLAS" />
-  <title>ONIPLAS — Pedidos, Cartera y DIAN</title>
+  <title>ONIPLAS — Pedidos y Cartera</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -119,7 +119,6 @@
     }
     input::placeholder { color: #A6988A; font-weight: 500; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
-    .row-doc { display: grid; grid-template-columns: 95px 1fr 64px; gap: 8px; margin-bottom: 13px; }
     .field { margin-bottom: 13px; position: relative; }
 
     .segmented {
@@ -183,7 +182,6 @@
     .alert-warn { background: var(--peach-bg); border: 1.5px solid var(--peach-border); color: var(--peach-text); }
     .alert-info { background: var(--sky-bg); border: 1.5px solid var(--sky-border); color: var(--sky-text); }
     .alert-repeat { background: var(--sage-bg); border: 1.5px solid var(--sage-border); color: var(--sage-text); }
-    .alert-lav { background: var(--lav-bg); border: 1.5px solid var(--lav-border); color: var(--lav-text); }
     .alert-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     .toggle-row {
@@ -235,14 +233,12 @@
     .kpi.peach { background: var(--peach-bg); border-color: var(--peach-border); }
     .kpi.rose { background: var(--rose-bg); border-color: var(--rose-border); }
     .kpi.sky { background: var(--sky-bg); border-color: var(--sky-border); }
-    .kpi.lav { background: var(--lav-bg); border-color: var(--lav-border); }
     .kpi span { font-size: 12px; color: var(--text-soft); display: block; margin-bottom: 2px; font-weight: 700; }
     .kpi strong { font-size: 18px; color: var(--text); }
     .kpi.sage strong { color: var(--sage-text); }
     .kpi.peach strong { color: var(--peach-text); }
     .kpi.rose strong { color: var(--rose-text); }
     .kpi.sky strong { color: var(--sky-text); }
-    .kpi.lav strong { color: var(--lav-text); }
 
     .cart-item, .list-card {
       background: var(--surface-warm); border: 1.5px solid var(--border);
@@ -265,7 +261,9 @@
     .pill-pend { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
     .pill-exp { background: var(--bg-soft); color: var(--text-soft); border-color: var(--border); }
     .pill-new { background: var(--lav-bg); color: var(--lav-text); border-color: var(--lav-border); }
-    .pill-dian { background: var(--lav-bg); color: var(--lav-text); border-color: var(--lav-solid); }
+    .pill-fac-ok { background: var(--lav-bg); color: var(--lav-text); border-color: var(--lav-solid); }
+    .pill-fac-req { background: var(--sky-bg); color: var(--sky-text); border-color: var(--sky-solid); }
+    .pill-fac-pend { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-solid); }
     .pill-urgent { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
     .pill-today { background: var(--sky-bg); color: var(--sky-text); border-color: var(--sky-border); }
     .pill-soon { background: var(--peach-bg); color: var(--peach-text); border-color: var(--peach-border); }
@@ -315,12 +313,13 @@
     .prod-sum-row:last-child { border-bottom: none; }
 
     .filter-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
-    .filter-bar button {
+    .filter-bar-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .filter-bar button, .filter-bar-3 button {
       background: var(--surface); color: var(--text-soft); border: 1.5px solid var(--border);
-      min-height: 44px; padding: 8px 10px; border-radius: 12px;
-      font-size: 13px; font-weight: 800; cursor: pointer;
+      min-height: 44px; padding: 8px 8px; border-radius: 12px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
-    .filter-bar button.active { background: var(--text); color: #FAF6F0; border-color: var(--text); }
+    .filter-bar button.active, .filter-bar-3 button.active { background: var(--text); color: #FAF6F0; border-color: var(--text); }
     .filter-bar button.span-2 { grid-column: span 2; }
 
     .sort-row { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -435,10 +434,6 @@
       align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700;
     }
     .empty { text-align: center; color: var(--muted); padding: 30px 14px; font-size: 15px; font-weight: 600; }
-    .dian-preview {
-      background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 13px;
-      padding: 12px; font-size: 13px; line-height: 1.45; margin-bottom: 12px;
-    }
   </style>
 </head>
 <body>
@@ -607,7 +602,7 @@
         <div id="progFill" class="prog-fill" style="width:0%;"></div>
       </div>
       <div class="prog-note">
-        Los pedidos que ya pasaron a Excel y están pagados <b>no se borran</b>: se ocultan automáticamente en <b>📁 En Excel</b> para mantener limpia tu pantalla.
+        Los pedidos que ya pasaron a Excel y están pagados <b>no se borran</b>: quedan guardados y ocultos en <b>📁 En Excel</b>.
       </div>
       <div style="margin-top:10px;">
         <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="toggleProdDrawer()">
@@ -633,65 +628,48 @@
     <div id="movsList"></div>
   </section>
 
-  <!-- ================= TAB 3: CLIENTES (CON DATOS FISCALES DIAN) ================= -->
+  <!-- ================= TAB 3: CLIENTES (CON NECESITA FACTURA: SAS / LTDA / NO) ================= -->
   <section id="tab-clientes" class="tab-pane">
     <div class="card">
-      <div class="card-title"><span>➕ Guardar Cliente Nuevo (Listo para DIAN)</span></div>
+      <div class="card-title"><span>➕ Guardar Cliente Nuevo</span></div>
       <div class="field">
-        <label>Nombre o Razón Social</label>
-        <input type="text" id="newCliNombre" placeholder="Ej: FERRETERIA EL SOL SAS" />
-      </div>
-      <div class="row-doc">
-        <div>
-          <label>Tipo</label>
-          <select id="newCliTipoDoc" onchange="autoCalcDV('newCliTipoDoc','newCliDoc','newCliDV')">
-            <option value="CC">CC</option>
-            <option value="NIT">NIT</option>
-            <option value="CE">CE</option>
-          </select>
-        </div>
-        <div>
-          <label>NIT o Cédula</label>
-          <input type="text" id="newCliDoc" inputmode="numeric" placeholder="Sin guión" oninput="autoCalcDV('newCliTipoDoc','newCliDoc','newCliDV')" />
-        </div>
-        <div>
-          <label>DV</label>
-          <input type="text" id="newCliDV" readonly placeholder="-" style="text-align:center;background:var(--bg-soft);" />
-        </div>
+        <label>Nombre del cliente</label>
+        <input type="text" id="newCliNombre" placeholder="Ej: FERRETERIA EL SOL" />
       </div>
       <div class="field">
-        <label>Correo para Factura Electrónica DIAN</label>
-        <input type="email" id="newCliCorreo" placeholder="facturacion@cliente.com" />
+        <label>¿Necesita Factura Electrónica?</label>
+        <select id="newCliFactura">
+          <option value="NO">No necesita factura</option>
+          <option value="SAS">Sí — Es S.A.S.</option>
+          <option value="LTDA">Sí — Es Ltda.</option>
+        </select>
       </div>
       <div class="row">
         <div>
-          <label>Teléfono</label>
+          <label>Teléfono (opcional)</label>
           <input type="tel" id="newCliTel" placeholder="300..." />
         </div>
         <div>
-          <label>Ciudad</label>
+          <label>Ciudad (opcional)</label>
           <input type="text" id="newCliCiudad" placeholder="Bogotá" />
         </div>
-      </div>
-      <div class="field">
-        <label>Dirección (opcional)</label>
-        <input type="text" id="newCliDir" placeholder="Calle / Carrera..." />
       </div>
       <button class="btn btn-primary" onclick="crearClienteManual()">Guardar Cliente</button>
     </div>
 
-    <div class="filter-bar" style="margin-bottom:10px;">
+    <div class="filter-bar-3">
       <button class="active" id="cflt-TODOS" onclick="setCliFilter('TODOS')">👥 Todos</button>
       <button id="cflt-DEUDA" onclick="setCliFilter('DEUDA')">💰 Con deuda</button>
+      <button id="cflt-FACTURA" onclick="setCliFilter('FACTURA')">🧾 SAS / Ltda.</button>
     </div>
 
     <div class="field">
-      <input type="text" id="searchCli" placeholder="Buscar cliente por nombre, NIT o correo..." oninput="renderClientes()" />
+      <input type="text" id="searchCli" placeholder="Buscar cliente..." oninput="renderClientes()" />
     </div>
     <div id="clientesList"></div>
   </section>
 
-  <!-- ================= TAB 4: EXCEL, DIAN Y CATÁLOGO ================= -->
+  <!-- ================= TAB 4: EXCEL Y CATÁLOGO ================= -->
   <section id="tab-sync" class="tab-pane">
     <div class="card">
       <div class="card-title">
@@ -699,7 +677,7 @@
         <span id="syncPillCount" class="pill pill-pend">0 listos</span>
       </div>
       <p style="font-size:14px;color:var(--text-soft);margin-top:0;line-height:1.45;">
-        Exporta solo <b>pedidos hechos y entregados</b> junto con <b>abonos/cartera</b> y los datos DIAN de clientes. Al importar el puente desde tu PC, las deudas saldadas en Excel <b>se quitan solas aquí</b>.
+        Exporta solo <b>pedidos hechos y entregados</b> junto con <b>abonos/cartera</b> y si cada cliente es S.A.S./Ltda. Al importar el puente desde el PC, las deudas saldadas en Excel <b>se quitan solas aquí</b>.
       </p>
       <div class="kpi-grid">
         <div class="kpi sage">
@@ -726,36 +704,6 @@
       </div>
     </div>
 
-    <!-- CONFIGURACIÓN CONECTOR FACTURACIÓN ELECTRÓNICA DIAN -->
-    <div class="card">
-      <div class="card-title">
-        <span>🧾 Conector Factura Electrónica DIAN</span>
-        <span id="dianStatusPill" class="pill pill-exp">Modo asistido</span>
-      </div>
-      <p style="font-size:13px;color:var(--text-soft);margin-top:0;line-height:1.45;">
-        Conecta tu puente automático (Factus, Alegra, Siigo, Dataico o tu servidor en Raspberry Pi / Make) para emitir la factura ante la DIAN y enviarla al correo del cliente en 1 toque.
-      </p>
-      <div class="field">
-        <label>URL del Webhook / API DIAN (HTTPS)</label>
-        <input type="url" id="cfgDianUrl" placeholder="https://tu-servidor-o-make.com/facturar-dian" />
-      </div>
-      <div class="row">
-        <div>
-          <label>Token / API Key (privado)</label>
-          <input type="password" id="cfgDianToken" placeholder="Opcional" />
-        </div>
-        <div>
-          <label>IVA por defecto (%)</label>
-          <select id="cfgDianIva">
-            <option value="0">0% (No resp. IVA)</option>
-            <option value="19">19% (IVA incluido)</option>
-            <option value="19_mas">19% (Más IVA)</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn btn-lav" onclick="guardarConfigDian()">💾 Guardar configuración DIAN</button>
-    </div>
-
     <div class="card">
       <div class="card-title"><span>📦 Lista de Precios (<span id="catCount">25</span>)</span></div>
       <div class="field">
@@ -765,31 +713,6 @@
     </div>
   </section>
 </main>
-
-<!-- ================= MODAL FACTURA ELECTRÓNICA DIAN ================= -->
-<div id="dianModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalDian()">
-  <div class="modal-sheet">
-    <div class="card-title" style="margin-bottom:8px;">
-      <span>🧾 Factura Electrónica DIAN</span>
-      <button class="btn btn-ghost btn-sm" onclick="cerrarModalDian()">✕</button>
-    </div>
-    <div id="dianSummaryBox" class="dian-preview"></div>
-    <div id="dianMissingAlert" class="alert alert-warn" style="margin-top:0;margin-bottom:12px;"></div>
-    <div id="dianAlreadyBox" class="alert alert-lav" style="margin-top:0;margin-bottom:12px;"></div>
-
-    <div class="field" id="dianEmitWrap">
-      <button class="btn btn-lav" id="btnEmitirDianAuto" onclick="emitirFacturaDianWebhook()">🚀 Emitir ante DIAN y enviar al correo</button>
-    </div>
-    <div class="row">
-      <button class="btn btn-primary btn-sm" style="width:100%;" onclick="enviarCorreoCliente()">📧 Correo cliente</button>
-      <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="descargarJsonDian()">📥 JSON DIAN</button>
-    </div>
-    <div class="row" style="margin-bottom:0;">
-      <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="editarClienteDesdeDian()">✏️ Datos fiscales</button>
-      <button class="btn btn-sage-soft btn-sm" style="width:100%;" onclick="marcarFacturadaManual()">✅ Marcar facturada</button>
-    </div>
-  </div>
-</div>
 
 <!-- ================= MODAL COBRO Y ABONOS PARCIALES ================= -->
 <div id="payModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalPago()">
@@ -871,49 +794,25 @@
   </div>
 </div>
 
-<!-- ================= MODAL EDITAR CLIENTE (FISCAL DIAN) ================= -->
+<!-- ================= MODAL EDITAR CLIENTE (CON SAS / LTDA / NO) ================= -->
 <div id="editCliModal" class="modal-backdrop" onclick="if(event.target===this) cerrarModalCli()">
   <div class="modal-sheet">
     <div class="card-title" style="margin-bottom:10px;">
-      <span>✏️ Datos del cliente y DIAN</span>
+      <span>✏️ Datos del cliente</span>
       <button class="btn btn-ghost btn-sm" onclick="cerrarModalCli()">✕</button>
     </div>
     <div id="editCliTitle" style="font-size:16px;font-weight:900;margin-bottom:12px;"></div>
-    <div class="row-doc">
-      <div>
-        <label>Tipo</label>
-        <select id="editCliTipoDoc" onchange="autoCalcDV('editCliTipoDoc','editCliDoc','editCliDV')">
-          <option value="CC">CC</option>
-          <option value="NIT">NIT</option>
-          <option value="CE">CE</option>
-        </select>
-      </div>
-      <div>
-        <label>NIT o Cédula</label>
-        <input type="text" id="editCliDoc" inputmode="numeric" placeholder="Sin guión" oninput="autoCalcDV('editCliTipoDoc','editCliDoc','editCliDV')" />
-      </div>
-      <div>
-        <label>DV</label>
-        <input type="text" id="editCliDV" readonly style="text-align:center;background:var(--bg-soft);" />
-      </div>
-    </div>
     <div class="field">
-      <label>Correo para Factura DIAN</label>
-      <input type="email" id="editCliCorreo" placeholder="correo@cliente.com" />
+      <label>¿Necesita Factura Electrónica?</label>
+      <select id="editCliFactura">
+        <option value="NO">No necesita factura</option>
+        <option value="SAS">Sí — Es S.A.S.</option>
+        <option value="LTDA">Sí — Es Ltda.</option>
+      </select>
     </div>
     <div class="row">
       <div><label>Teléfono</label><input type="tel" id="editCliTel" placeholder="300..." /></div>
       <div><label>Ciudad</label><input type="text" id="editCliCiudad" placeholder="Bogotá" /></div>
-    </div>
-    <div class="row">
-      <div><label>Dirección</label><input type="text" id="editCliDir" placeholder="Calle / Cra..." /></div>
-      <div>
-        <label>Régimen</label>
-        <select id="editCliRegimen">
-          <option value="NO_IVA">No resp. IVA</option>
-          <option value="IVA">Responsable IVA</option>
-        </select>
-      </div>
     </div>
     <div class="row" style="margin-bottom:0;">
       <button class="btn btn-ghost" onclick="cerrarModalCli()">Cancelar</button>
@@ -955,8 +854,6 @@ let sortAsc = true;
 let editingId = null;
 let editingCliName = null;
 let activePayGroup = null;
-let activeDianGroup = null;
-let returnToDianAfterCliEdit = false;
 let deferredPrompt = null;
 
 function loadDB() {
@@ -969,14 +866,10 @@ function loadDB() {
         if (!parsed.facturas || typeof parsed.facturas !== 'object') parsed.facturas = {};
         if (!parsed.deudaExcel || typeof parsed.deudaExcel !== 'object') parsed.deudaExcel = {};
         if (!parsed.config) parsed.config = { ppKg: 4300, lastSync: 'Aún no' };
-        if (!parsed.config.dian) parsed.config.dian = { webhookUrl: '', token: '', ivaMode: '0' };
         parsed.clientes.forEach(c => {
-          if (!c.tipoDoc) c.tipoDoc = 'CC';
-          if (typeof c.numDoc !== 'string') c.numDoc = '';
-          if (typeof c.dv !== 'string') c.dv = '';
-          if (typeof c.correo !== 'string') c.correo = '';
-          if (typeof c.direccion !== 'string') c.direccion = '';
-          if (!c.regimen) c.regimen = 'NO_IVA';
+          if (!c.tipoFactura || !['NO', 'SAS', 'LTDA'].includes(c.tipoFactura)) {
+            c.tipoFactura = 'NO';
+          }
         });
         parsed.movimientos.forEach(m => {
           if (typeof m.hecho !== 'boolean') m.hecho = Boolean(m.entregado);
@@ -989,14 +882,12 @@ function loadDB() {
   } catch (e) {}
   const fresh = {
     catalogo: INITIAL_CATALOGO,
-    clientes: INITIAL_CLIENTES.map(c => ({
-      ...c, tipoDoc: 'CC', numDoc: '', dv: '', correo: '', direccion: '', regimen: 'NO_IVA'
-    })),
+    clientes: INITIAL_CLIENTES.map(c => ({ ...c, tipoFactura: 'NO' })),
     movimientos: [],
     pagos: {},
     facturas: {},
     deudaExcel: {},
-    config: { ppKg: 4300, lastSync: 'Aún no', dian: { webhookUrl: '', token: '', ivaMode: '0' } }
+    config: { ppKg: 4300, lastSync: 'Aún no' }
   };
   localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
   return fresh;
@@ -1045,26 +936,6 @@ function escapeJs(s) {
   return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 }
 
-/* Algoritmo oficial DIAN para Dígito de Verificación (DV) de NIT en Colombia */
-function calcularDVColombia(nitStr) {
-  const limpio = String(nitStr || '').replace(/[^0-9]/g, '');
-  if (!limpio) return '';
-  const pesos = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71];
-  let suma = 0;
-  for (let i = 0; i < limpio.length && i < pesos.length; i++) {
-    const dig = Number(limpio[limpio.length - 1 - i]);
-    suma += dig * pesos[i];
-  }
-  const res = suma % 11;
-  return res > 1 ? String(11 - res) : String(res);
-}
-
-function autoCalcDV(idTipo, idDoc, idDv) {
-  const tipo = document.getElementById(idTipo).value;
-  const doc = document.getElementById(idDoc).value;
-  document.getElementById(idDv).value = tipo === 'NIT' ? calcularDVColombia(doc) : '';
-}
-
 function levenshtein(a, b) {
   if (!a.length) return b.length;
   if (!b.length) return a.length;
@@ -1084,7 +955,44 @@ function showToast(msg, isErr = false) {
   t.className = isErr ? 'err' : '';
   t.style.display = 'block';
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2900);
+  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2700);
+}
+
+/* ================= FACTURA ELECTRÓNICA SIMPLE (SAS / LTDA / NO + HECHA / NO HECHA) ================= */
+function getTipoFacturaCliente(nombreCliente) {
+  const c = DB.clientes.find(x => normalizeStr(x.nombre) === normalizeStr(nombreCliente));
+  if (!c || !c.tipoFactura) return 'NO';
+  return ['SAS', 'LTDA'].includes(c.tipoFactura) ? c.tipoFactura : 'NO';
+}
+
+function etiquetaTipoFactura(tf) {
+  if (tf === 'SAS') return 'Requiere Factura (S.A.S.)';
+  if (tf === 'LTDA') return 'Requiere Factura (Ltda.)';
+  return 'No requiere factura';
+}
+
+function isPedidoFacturado(fecha, cliente) {
+  const key = getPayKey(fecha, cliente);
+  const rec = DB.facturas && DB.facturas[key];
+  if (!rec) return false;
+  if (typeof rec === 'boolean') return rec;
+  if (typeof rec === 'object') return rec.hecha !== false;
+  return Boolean(rec);
+}
+
+function toggleFacturaPedido(fecha, cliente) {
+  const key = getPayKey(fecha, cliente);
+  if (!DB.facturas) DB.facturas = {};
+  const yaHecha = isPedidoFacturado(fecha, cliente);
+  if (yaHecha) {
+    delete DB.facturas[key];
+    showToast(`🧾 Factura de ${cliente} marcada como NO hecha`);
+  } else {
+    DB.facturas[key] = { hecha: true, fecha: todayISO() };
+    showToast(`✅ Factura electrónica de ${cliente} marcada como HECHA`);
+  }
+  saveDB();
+  renderMovs();
 }
 
 /* ================= MOTOR DE PAGOS, CARTERA Y OCULTAMIENTO EN EXCEL ================= */
@@ -1153,7 +1061,6 @@ function calcularDeudaCliente(nombreCliente) {
       }
     }
   });
-  // Si Excel reporta saldo histórico/manual adicional en deudaExcel, mostrar el mayor para no subestimar cartera
   const deudaPc = (DB.deudaExcel && Number(DB.deudaExcel[cNorm])) || 0;
   const deuda = Math.max(deudaApp, deudaPc);
   return { deuda, deudaApp, deudaPc, pedidosConDeuda };
@@ -1165,12 +1072,11 @@ function esListoParaExcel(m) {
   return Boolean(m.hecho && m.entregadoCliente);
 }
 
-/* Un grupo se oculta en "📁 En Excel" solo cuando YA está exportado a Excel Y pagado 100% (si aún deben, sigue visible en Por Cobrar!) */
 function esOcultoEnExcel(g) {
   const allExported = g.items.every(x => x.estado === 'EXPORTADO');
   if (!allExported) return false;
   const ventas = g.items.filter(x => x.tipo === 'VENTA');
-  if (ventas.length === 0) return true; // Entradas/Bajas ya en Excel van a ocultos
+  if (ventas.length === 0) return true;
   const pInfo = getPagoInfo(g.fecha, g.cliente, ventas);
   return g.items.every(x => x.entregadoCliente) && pInfo.saldo <= 0;
 }
@@ -1196,13 +1102,6 @@ function updateBadges() {
   db.textContent = nPedidos === 0 ? '✓ Al día' : (nPedidos === 1 ? '1 por entregar' : nPedidos + ' por entregar');
   db.className = nPedidos > 0 ? 'hdr-pill' : 'hdr-pill done';
 
-  const dianPill = document.getElementById('dianStatusPill');
-  if (dianPill) {
-    const hasUrl = Boolean(DB.config && DB.config.dian && DB.config.dian.webhookUrl);
-    dianPill.textContent = hasUrl ? 'API Conectada' : 'Modo asistido';
-    dianPill.className = hasUrl ? 'pill pill-dian' : 'pill pill-exp';
-  }
-
   document.getElementById('hdrSub').textContent = `${DB.clientes.length} clientes • ${DB.catalogo.length} productos`;
   document.getElementById('catCount').textContent = DB.catalogo.length;
   document.getElementById('lblLastSync').textContent = 'Última vez: ' + (DB.config.lastSync || '—');
@@ -1217,7 +1116,7 @@ function switchTab(tab) {
   if (tab === 'registrar') renderQuickProdChips();
   if (tab === 'movs') renderMovs();
   if (tab === 'clientes') renderClientes();
-  if (tab === 'sync') { loadDianConfigInputs(); renderCatalogo(); }
+  if (tab === 'sync') renderCatalogo();
 }
 
 function setQuickDate(offsetDays) {
@@ -1368,11 +1267,22 @@ function checkRepeatBanner(nombreCliente) {
   const box = document.getElementById('alertRepeat');
   if (currentTipo !== 'VENTA') { box.classList.remove('show'); return; }
   const ult = obtenerUltimoPedidoCliente(nombreCliente);
-  if (!ult || !ult.items.length) { box.classList.remove('show'); return; }
+  const tf = getTipoFacturaCliente(nombreCliente);
+  const facTag = tf !== 'NO' ? `<span class="pill pill-fac-req" style="margin-left:5px;">🧾 ${tf}</span>` : '';
+
+  if (!ult || !ult.items.length) {
+    if (tf !== 'NO') {
+      box.innerHTML = `<div><b>🧾 ${escapeHtml(nombreCliente)}</b> — ${etiquetaTipoFactura(tf)}</div>`;
+      box.classList.add('show');
+    } else {
+      box.classList.remove('show');
+    }
+    return;
+  }
   const resumen = ult.items.slice(0, 2).map(x => `${x.cantidad}× ${x.productoDisplay}`).join(', ') +
                   (ult.items.length > 2 ? ` (+${ult.items.length - 2} más)` : '');
   box.innerHTML = `
-    <div><b>🔁 Último pedido de ${escapeHtml(nombreCliente)}</b> (${formatDateNice(ult.fecha)})</div>
+    <div><b>🔁 Último pedido de ${escapeHtml(nombreCliente)}</b> (${formatDateNice(ult.fecha)})${facTag}</div>
     <div style="font-size:12px;margin-top:3px;">${escapeHtml(resumen)}</div>
     <div class="alert-actions">
       <button class="btn btn-success btn-sm" onclick="repetirUltimoPedido('${escapeJs(nombreCliente)}')">🔁 Repetir este pedido</button>
@@ -1429,15 +1339,18 @@ function onClienteInput() {
   const exact = DB.clientes.find(c => normalizeStr(c.nombre) === q);
 
   if (matches.length > 0 && !exact) {
-    dd.innerHTML = matches.map(c => `
-      <div class="dropdown-item" onclick="selectCliente('${escapeJs(c.nombre)}')">
-        <div>
-          <b>${escapeHtml(c.nombre)}</b>
-          <span class="sub">${c.pedidos || 0} pedidos${c.numDoc ? ' • ' + c.tipoDoc + ' ' + escapeHtml(c.numDoc) : ''}</span>
-        </div>
-        ${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}
-      </div>
-    `).join('');
+    dd.innerHTML = matches.map(c => {
+      const tf = c.tipoFactura || 'NO';
+      const fPill = tf !== 'NO' ? `<span class="pill pill-fac-req">🧾 ${tf}</span>` : '';
+      return `
+        <div class="dropdown-item" onclick="selectCliente('${escapeJs(c.nombre)}')">
+          <div>
+            <b>${escapeHtml(c.nombre)}</b>
+            <span class="sub">${c.pedidos || 0} pedidos${c.ciudad ? ' • ' + escapeHtml(c.ciudad) : ''}</span>
+          </div>
+          <div style="display:flex;gap:4px;">${fPill}${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}</div>
+        </div>`;
+    }).join('');
     dd.classList.add('open');
   } else {
     dd.classList.remove('open');
@@ -1483,10 +1396,7 @@ function quickAddCliente() {
   const nom = document.getElementById('inpCliente').value.toUpperCase().trim();
   if (!nom) return;
   if (!DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(nom))) {
-    DB.clientes.unshift({
-      nombre: nom, telefono: '', ciudad: '', tipoDoc: 'CC', numDoc: '', dv: '',
-      correo: '', direccion: '', regimen: 'NO_IVA', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
-    });
+    DB.clientes.unshift({ nombre: nom, telefono: '', ciudad: '', tipoFactura: 'NO', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO' });
     saveDB();
     showToast('Cliente creado: ' + nom);
   }
@@ -1647,10 +1557,7 @@ function persistItems(items) {
   items.forEach(it => {
     if (!it.fecha) it.fecha = fechaForm;
     if (it.tipo === 'VENTA' && !internos.includes(normalizeStr(it.cliente)) && !DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(it.cliente))) {
-      DB.clientes.unshift({
-        nombre: it.cliente, telefono: '', ciudad: '', tipoDoc: 'CC', numDoc: '', dv: '',
-        correo: '', direccion: '', regimen: 'NO_IVA', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
-      });
+      DB.clientes.unshift({ nombre: it.cliente, telefono: '', ciudad: '', tipoFactura: 'NO', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO' });
     }
     if (it.esReventa && !DB.catalogo.some(p => normalizeStr(p.producto) === normalizeStr(it.productoReventa))) {
       DB.catalogo.push({
@@ -1705,241 +1612,6 @@ function deshacerUltimo() {
   }
 }
 
-/* ================= FACTURACIÓN ELECTRÓNICA DIAN ================= */
-function loadDianConfigInputs() {
-  const d = (DB.config && DB.config.dian) || { webhookUrl: '', token: '', ivaMode: '0' };
-  document.getElementById('cfgDianUrl').value = d.webhookUrl || '';
-  document.getElementById('cfgDianToken').value = d.token || '';
-  document.getElementById('cfgDianIva').value = d.ivaMode || '0';
-}
-
-function guardarConfigDian() {
-  if (!DB.config.dian) DB.config.dian = {};
-  DB.config.dian.webhookUrl = document.getElementById('cfgDianUrl').value.trim();
-  DB.config.dian.token = document.getElementById('cfgDianToken').value.trim();
-  DB.config.dian.ivaMode = document.getElementById('cfgDianIva').value;
-  saveDB();
-  showToast('🧾 Configuración DIAN guardada');
-}
-
-function buildDianPayload(fecha, cliente) {
-  const ventas = getOrderVentas(fecha, cliente);
-  const cliObj = DB.clientes.find(c => normalizeStr(c.nombre) === normalizeStr(cliente)) || {
-    nombre: cliente, tipoDoc: 'CC', numDoc: '', dv: '', correo: '', telefono: '', direccion: '', ciudad: 'Bogotá', regimen: 'NO_IVA'
-  };
-  const ivaMode = (DB.config && DB.config.dian && DB.config.dian.ivaMode) || '0';
-  const rawTotal = ventas.reduce((s, m) => s + (Number(m.totalVenta) || 0), 0);
-  let subtotal = rawTotal, iva = 0, total = rawTotal;
-  if (ivaMode === '19') {
-    subtotal = Math.round(rawTotal / 1.19);
-    iva = rawTotal - subtotal;
-    total = rawTotal;
-  } else if (ivaMode === '19_mas') {
-    subtotal = rawTotal;
-    iva = Math.round(rawTotal * 0.19);
-    total = subtotal + iva;
-  }
-  const pInfo = getPagoInfo(fecha, cliente, ventas);
-  return {
-    referencia_pedido: getPayKey(fecha, cliente),
-    fecha_emision: todayISO(),
-    fecha_pedido: fecha,
-    enviar_correo_auto: true,
-    forma_pago: pInfo.saldo <= 0 ? 'CONTADO' : 'CREDITO',
-    cliente: {
-      nombre: cliObj.nombre,
-      tipo_documento: cliObj.tipoDoc || 'CC',
-      numero_documento: cliObj.numDoc || '',
-      dv: cliObj.tipoDoc === 'NIT' ? (cliObj.dv || calcularDVColombia(cliObj.numDoc)) : '',
-      correo: cliObj.correo || '',
-      telefono: cliObj.telefono || '',
-      direccion: cliObj.direccion || '',
-      ciudad: cliObj.ciudad || 'Bogotá',
-      regimen: cliObj.regimen || 'NO_IVA'
-    },
-    items: ventas.map(m => ({
-      codigo: m.productoDisplay.slice(0, 20).replace(/\s+/g, '_'),
-      descripcion: m.productoDisplay,
-      cantidad: m.cantidad,
-      precio_unitario: m.precioVenta,
-      total_linea: m.totalVenta
-    })),
-    totales: { subtotal, iva, total, iva_modo: ivaMode }
-  };
-}
-
-function abrirModalDian(fecha, cliente) {
-  activeDianGroup = { fecha, cliente };
-  renderModalDian();
-  document.getElementById('dianModal').classList.add('open');
-}
-
-function cerrarModalDian() {
-  activeDianGroup = null;
-  document.getElementById('dianModal').classList.remove('open');
-}
-
-function renderModalDian() {
-  if (!activeDianGroup) return;
-  const { fecha, cliente } = activeDianGroup;
-  const payload = buildDianPayload(fecha, cliente);
-  const c = payload.cliente;
-  const key = getPayKey(fecha, cliente);
-  const facRec = DB.facturas && DB.facturas[key];
-
-  const docTxt = c.numero_documento
-    ? `${c.tipo_documento} ${c.numero_documento}${c.dv ? '-' + c.dv : ''}`
-    : '<span style="color:var(--rose-text);font-weight:800;">Falta NIT/CC</span>';
-  const mailTxt = c.correo
-    ? escapeHtml(c.correo)
-    : '<span style="color:var(--rose-text);font-weight:800;">Falta correo</span>';
-
-  document.getElementById('dianSummaryBox').innerHTML = `
-    <div style="font-size:16px;font-weight:900;margin-bottom:4px;">${escapeHtml(c.nombre)}</div>
-    <div><b>Doc:</b> ${docTxt} • <b>Correo:</b> ${mailTxt}</div>
-    <div><b>Pedido:</b> ${formatDateNice(fecha)} (${payload.items.length} ítems) • <b>Pago:</b> ${payload.forma_pago}</div>
-    <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;"/>
-    ${payload.items.map(i => `<div style="display:flex;justify-content:space-between;"><span>${i.cantidad}× ${escapeHtml(i.descripcion)}</span><b>${fmtCOP(i.total_linea)}</b></div>`).join('')}
-    <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;"/>
-    <div style="display:flex;justify-content:space-between;font-size:15px;">
-      <b>Total Factura ${payload.totales.iva > 0 ? '(incl. IVA ' + fmtCOP(payload.totales.iva) + ')' : ''}</b>
-      <b style="color:var(--sage-text);">${fmtCOP(payload.totales.total)}</b>
-    </div>
-  `;
-
-  const faltan = [];
-  if (!c.numero_documento) faltan.push('NIT o Cédula');
-  if (!c.correo) faltan.push('Correo electrónico');
-  const missBox = document.getElementById('dianMissingAlert');
-  if (faltan.length > 0) {
-    missBox.innerHTML = `⚠️ Para facturar en la DIAN y enviar al correo falta: <b>${faltan.join(' y ')}</b>. Toca <b>✏️ Datos fiscales</b> abajo para completarlo una sola vez.`;
-    missBox.classList.add('show');
-  } else {
-    missBox.classList.remove('show');
-  }
-
-  const alreadyBox = document.getElementById('dianAlreadyBox');
-  if (facRec) {
-    alreadyBox.innerHTML = `🧾 <b>Factura registrada:</b> ${escapeHtml(facRec.numero || 'EMITIDA')} (${facRec.fecha || ''})${facRec.cufe ? '<br/><small>CUFE: ' + escapeHtml(facRec.cufe.slice(0, 28)) + '...</small>' : ''}`;
-    alreadyBox.classList.add('show');
-  } else {
-    alreadyBox.classList.remove('show');
-  }
-
-  const hasWebhook = Boolean(DB.config && DB.config.dian && DB.config.dian.webhookUrl);
-  document.getElementById('btnEmitirDianAuto').textContent = hasWebhook
-    ? '🚀 Emitir ante DIAN y enviar al correo'
-    : '⚙️ Configurar conector DIAN (en pestaña Excel)';
-}
-
-function editarClienteDesdeDian() {
-  if (!activeDianGroup) return;
-  const cli = activeDianGroup.cliente;
-  if (!DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(cli))) {
-    DB.clientes.unshift({
-      nombre: cli, telefono: '', ciudad: 'Bogotá', tipoDoc: 'CC', numDoc: '', dv: '',
-      correo: '', direccion: '', regimen: 'NO_IVA', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
-    });
-    saveDB();
-  }
-  const exact = DB.clientes.find(c => normalizeStr(c.nombre) === normalizeStr(cli));
-  returnToDianAfterCliEdit = true;
-  document.getElementById('dianModal').classList.remove('open');
-  abrirModalCli(exact.nombre);
-}
-
-async function emitirFacturaDianWebhook() {
-  if (!activeDianGroup) return;
-  const cfg = (DB.config && DB.config.dian) || {};
-  if (!cfg.webhookUrl) {
-    cerrarModalDian();
-    switchTab('sync');
-    showToast('Configura primero la URL del conector DIAN abajo');
-    return;
-  }
-  const payload = buildDianPayload(activeDianGroup.fecha, activeDianGroup.cliente);
-  if (!payload.cliente.numero_documento || !payload.cliente.correo) {
-    showToast('Completa primero el NIT/CC y correo del cliente', true);
-    return;
-  }
-  const btn = document.getElementById('btnEmitirDianAuto');
-  btn.disabled = true;
-  btn.textContent = '⏳ Enviando a DIAN...';
-  try {
-    const headers = { 'Content-Type': 'application/json' };
-    if (cfg.token) headers['Authorization'] = 'Bearer ' + cfg.token;
-    const resp = await fetch(cfg.webhookUrl, {
-      method: 'POST', headers, body: JSON.stringify(payload)
-    });
-    const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) throw new Error(data.message || data.error || ('HTTP ' + resp.status));
-
-    const key = getPayKey(activeDianGroup.fecha, activeDianGroup.cliente);
-    if (!DB.facturas) DB.facturas = {};
-    DB.facturas[key] = {
-      numero: data.numero || data.number || ('FE-' + Date.now().toString().slice(-5)),
-      cufe: data.cufe || '',
-      fecha: todayISO(),
-      enviadoCorreo: true
-    };
-    saveDB();
-    renderModalDian();
-    renderMovs();
-    showToast('🧾 ¡Factura DIAN emitida y enviada al correo!');
-  } catch (err) {
-    showToast('Error al conectar con DIAN: ' + err.message, true);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '🚀 Emitir ante DIAN y enviar al correo';
-  }
-}
-
-function enviarCorreoCliente() {
-  if (!activeDianGroup) return;
-  const payload = buildDianPayload(activeDianGroup.fecha, activeDianGroup.cliente);
-  if (!payload.cliente.correo) {
-    showToast('Primero guarda el correo del cliente en ✏️ Datos fiscales', true);
-    return;
-  }
-  const subject = encodeURIComponent(`ONIPLAS — Resumen / Factura Pedido ${formatDateNice(payload.fecha_pedido)}`);
-  const lines = [
-    `Hola ${payload.cliente.nombre},`,
-    ``,
-    `Adjuntamos el detalle de su pedido del ${formatDateNice(payload.fecha_pedido)}:`,
-    ...payload.items.map(i => `- ${i.cantidad} x ${i.descripcion}: ${fmtCOP(i.total_linea)}`),
-    ``,
-    `Total: ${fmtCOP(payload.totales.total)}`,
-    `Forma de pago: ${payload.forma_pago}`,
-    ``,
-    `Gracias por confiar en ONIPLAS.`
-  ];
-  window.location.href = `mailto:${encodeURIComponent(payload.cliente.correo)}?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
-}
-
-function descargarJsonDian() {
-  if (!activeDianGroup) return;
-  const payload = buildDianPayload(activeDianGroup.fecha, activeDianGroup.cliente);
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `DIAN_${payload.fecha_pedido}_${normalizeStr(payload.cliente.nombre).replace(/\s+/g,'_')}.json`;
-  a.click();
-  showToast('📥 JSON DIAN descargado');
-}
-
-function marcarFacturadaManual() {
-  if (!activeDianGroup) return;
-  const num = prompt('Número de factura DIAN (ej: FE-1045):', 'FE-');
-  if (num === null) return;
-  const key = getPayKey(activeDianGroup.fecha, activeDianGroup.cliente);
-  if (!DB.facturas) DB.facturas = {};
-  DB.facturas[key] = { numero: num.trim() || 'FACTURADA', cufe: '', fecha: todayISO(), enviadoCorreo: false };
-  saveDB();
-  renderModalDian();
-  renderMovs();
-  showToast('🧾 Pedido marcado como facturado');
-}
-
 /* ================= MODAL DE PAGOS Y ABONOS PARCIALES ================= */
 function abrirModalPago(fecha, cliente) {
   activePayGroup = { fecha, cliente };
@@ -1948,10 +1620,7 @@ function abrirModalPago(fecha, cliente) {
   document.getElementById('payModal').classList.add('open');
 }
 
-function cerrarModalPago() {
-  activePayGroup = null;
-  document.getElementById('payModal').classList.remove('open');
-}
+function cerrarModalPago() { activePayGroup = null; document.getElementById('payModal').classList.remove('open'); }
 
 function renderModalPago() {
   if (!activePayGroup) return;
@@ -2019,8 +1688,7 @@ function pagarSaldoCompletoModal() {
   const info = getPagoInfo(fecha, cliente);
   if (info.saldo <= 0) { cerrarModalPago(); return; }
   pushAbono(fecha, cliente, info.saldo);
-  cerrarModalPago();
-  renderMovs();
+  cerrarModalPago(); renderMovs();
   showToast(`💵 ¡${cliente} quedó 100% PAGADO!`);
 }
 
@@ -2039,13 +1707,8 @@ function registrarAbonoParcial() {
   const after = getPagoInfo(fecha, cliente);
   document.getElementById('inpAbonoMonto').value = '';
   renderMovs();
-  if (after.saldo <= 0) {
-    cerrarModalPago();
-    showToast(`💵 ¡Pago completo! ${cliente} al día`);
-  } else {
-    renderModalPago();
-    showToast(`🟠 Abono guardado. Queda debiendo ${fmtCOP(after.saldo)}`);
-  }
+  if (after.saldo <= 0) { cerrarModalPago(); showToast(`💵 ¡Pago completo! ${cliente} al día`); }
+  else { renderModalPago(); showToast(`🟠 Abono guardado. Queda debiendo ${fmtCOP(after.saldo)}`); }
 }
 
 function eliminarAbono(abonoId) {
@@ -2125,7 +1788,7 @@ function guardarEdicionMov() {
   showToast('💾 Pedido actualizado');
 }
 
-/* ================= TAB PEDIDOS, ENTREGAS Y OCULTOS EN EXCEL ================= */
+/* ================= TAB PEDIDOS, ENTREGAS Y FACTURA ELECTRÓNICA SIMPLE ================= */
 function setMovFilter(f) {
   movFilter = f;
   ['PENDIENTES', 'LISTOS', 'POR_COBRAR', 'ENTREGADOS', 'EN_EXCEL'].forEach(k => {
@@ -2215,12 +1878,10 @@ function renderMovs() {
   });
   const allGroups = Object.values(allGroupsMap);
 
-  // Contar ocultos ya en Excel (entregados + pagados + exportados)
   const hiddenCount = allGroups.filter(esOcultoEnExcel).length;
   const cntEl = document.getElementById('cntHiddenExcel');
   if (cntEl) cntEl.textContent = hiddenCount;
 
-  // Banner de deuda total
   let debtTotal = 0, debtOrders = 0;
   allGroups.forEach(g => {
     const ventas = g.items.filter(x => x.tipo === 'VENTA');
@@ -2238,7 +1899,6 @@ function renderMovs() {
     debtBanner.classList.remove('show');
   }
 
-  // Progreso de taller (solo activos no ocultos en Excel)
   const activeVentas = DB.movimientos.filter(m => m.tipo === 'VENTA' && !(m.estado === 'EXPORTADO' && m.pagado && m.entregadoCliente));
   const hechosV = activeVentas.filter(m => m.hecho).length;
   const entregadosV = activeVentas.filter(m => m.entregadoCliente).length;
@@ -2261,7 +1921,7 @@ function renderMovs() {
     const pInfo = !isOnlyInternal ? getPagoInfo(g.fecha, g.cliente, ventas) : null;
 
     if (movFilter === 'EN_EXCEL') return hidden;
-    if (hidden) return false; // Ocultos de las vistas diarias para mantener orden sin borrar nada!
+    if (hidden) return false;
 
     if (movFilter === 'PENDIENTES') return !isOnlyInternal && !allEntregado;
     if (movFilter === 'LISTOS') return !isOnlyInternal && allHecho && !allEntregado;
@@ -2277,7 +1937,7 @@ function renderMovs() {
       'LISTOS': 'No hay pedidos completamente hechos esperando entrega.',
       'POR_COBRAR': '💵 ¡Al día! Nadie te debe pedidos entregados.',
       'ENTREGADOS': 'No hay pedidos entregados esperando pasar a Excel.',
-      'EN_EXCEL': 'Aquí aparecerán ocultos los pedidos que ya pasaste a Excel y quedaron pagados.'
+      'EN_EXCEL': 'Aquí aparecen ocultos los pedidos que ya pasaste a Excel y quedaron pagados.'
     };
     el.innerHTML = `<div class="empty">${msgs[movFilter] || 'Sin resultados.'}</div>`;
     return;
@@ -2314,11 +1974,26 @@ function renderMovs() {
       const cAllHecho = cHechos === cItems.length;
       const cDelivered = cItems.every(x => x.entregadoCliente);
       const pInfo = hasVenta ? getPagoInfo(fecha, g.cliente, ventas) : null;
-      const facRec = DB.facturas && DB.facturas[getPayKey(fecha, g.cliente)];
+
+      // Factura Electrónica simple: ¿necesita (SAS/Ltda) y ya se hizo o no?
+      const tfCli = hasVenta ? getTipoFacturaCliente(g.cliente) : 'NO';
+      const facHecha = hasVenta ? isPedidoFacturado(fecha, g.cliente) : false;
+
+      let reqFacBadge = '';
+      let estFacBadge = '';
+      if (hasVenta) {
+        if (tfCli === 'SAS') reqFacBadge = '<span class="pill pill-fac-req">🏢 S.A.S. (Req. Factura)</span>';
+        else if (tfCli === 'LTDA') reqFacBadge = '<span class="pill pill-fac-req">🏢 Ltda. (Req. Factura)</span>';
+        else reqFacBadge = '<span class="pill pill-exp">Sin factura</span>';
+
+        if (facHecha) {
+          estFacBadge = '<span class="pill pill-fac-ok">🧾 Factura: HECHA</span>';
+        } else if (tfCli !== 'NO') {
+          estFacBadge = '<span class="pill pill-fac-pend">⚠️ Falta Factura Elect.</span>';
+        }
+      }
 
       let cardStateCls = '', statusBadge = '', payBadge = '', payMiniBarHtml = '';
-      const dianBadge = facRec ? `<span class="pill pill-dian">🧾 ${escapeHtml(facRec.numero || 'DIAN')}</span>` : '';
-
       if (!hasVenta) {
         statusBadge = '<span class="pill pill-entrada">INVENTARIO / BAJA</span>';
       } else {
@@ -2378,6 +2053,15 @@ function renderMovs() {
         else if (pInfo.estadoPago === 'ABONO') { payBtnCls = 'btn-peach-soft'; payBtnTxt = `🟠 Abonar (${fmtCOP(pInfo.saldo)})`; }
       }
 
+      let facBtnCls = 'btn-ghost', facBtnTxt = '🧾 Factura Electrónica: NO hecha';
+      if (facHecha) {
+        facBtnCls = 'btn-lav-soft';
+        facBtnTxt = '✅ Factura Electrónica: HECHA';
+      } else if (tfCli !== 'NO') {
+        facBtnCls = 'btn-peach-soft';
+        facBtnTxt = '🧾 Factura Electrónica: NO hecha (Tocar si ya se hizo)';
+      }
+
       const footHtml = hasVenta ? `
         <div class="client-order-foot">
           <button class="btn ${payBtnCls}" onclick="abrirModalPago('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">${payBtnTxt}</button>
@@ -2385,9 +2069,9 @@ function renderMovs() {
                   onclick="toggleEntregadoCliente('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
             ${cDelivered ? '↩️ Sin entregar' : '🚚 Entregado'}
           </button>
-          <button class="btn ${facRec ? 'btn-lav-soft' : 'btn-ghost'} btn-full"
-                  onclick="abrirModalDian('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
-            ${facRec ? '🧾 Ver Factura DIAN (' + escapeHtml(facRec.numero || 'OK') + ')' : '🧾 Factura Electrónica DIAN / Enviar correo'}
+          <button class="btn ${facBtnCls} btn-full"
+                  onclick="toggleFacturaPedido('${escapeJs(fecha)}', '${escapeJs(g.cliente)}')">
+            ${facBtnTxt}
           </button>
         </div>` : '';
 
@@ -2396,7 +2080,7 @@ function renderMovs() {
           <div class="client-order-head">
             <div class="client-head-name">${escapeHtml(g.cliente)}</div>
             <div class="client-head-sub">
-              ${statusBadge} ${payBadge} ${dianBadge}
+              ${statusBadge} ${payBadge} ${reqFacBadge} ${estFacBadge}
               ${hasVenta ? '<span>• <b>' + fmtCOP(pInfo.total) + '</b></span>' : ''}
             </div>
             ${payMiniBarHtml}
@@ -2430,36 +2114,35 @@ function eliminarMov(id) {
   showToast('Registro borrado');
 }
 
-/* ================= TAB CLIENTES (FISCALES DIAN + DEUDA ACUMULADA) ================= */
+/* ================= TAB CLIENTES (CON SAS / LTDA / NO + DEUDA) ================= */
 function setCliFilter(f) {
   cliFilter = f;
-  document.getElementById('cflt-TODOS').classList.toggle('active', f === 'TODOS');
-  document.getElementById('cflt-DEUDA').classList.toggle('active', f === 'DEUDA');
+  ['TODOS', 'DEUDA', 'FACTURA'].forEach(k => {
+    document.getElementById('cflt-' + k).classList.toggle('active', k === f);
+  });
   renderClientes();
 }
 
 function crearClienteManual() {
   const nom = document.getElementById('newCliNombre').value.toUpperCase().trim();
-  const tipoDoc = document.getElementById('newCliTipoDoc').value;
-  const numDoc = document.getElementById('newCliDoc').value.replace(/[^0-9]/g, '');
-  const dv = tipoDoc === 'NIT' ? calcularDVColombia(numDoc) : '';
-  const correo = document.getElementById('newCliCorreo').value.trim();
+  const tipoFactura = document.getElementById('newCliFactura').value || 'NO';
   const tel = document.getElementById('newCliTel').value.trim();
   const ciudad = document.getElementById('newCliCiudad').value.trim();
-  const direccion = document.getElementById('newCliDir').value.trim();
 
   if (!nom) { showToast('Escribe el nombre del cliente', true); return; }
   if (DB.clientes.some(c => normalizeStr(c.nombre) === normalizeStr(nom))) {
     showToast('⚠️ Ese cliente ya existe', true); return;
   }
   DB.clientes.unshift({
-    nombre: nom, tipoDoc, numDoc, dv, correo, telefono: tel, ciudad, direccion,
-    regimen: tipoDoc === 'NIT' ? 'IVA' : 'NO_IVA', pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
+    nombre: nom, telefono: tel, ciudad, tipoFactura, pedidos: 0, ingresos: 0, origen: 'APP_NUEVO'
   });
   saveDB();
-  ['newCliNombre','newCliDoc','newCliDV','newCliCorreo','newCliTel','newCliCiudad','newCliDir'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('newCliNombre').value = '';
+  document.getElementById('newCliFactura').value = 'NO';
+  document.getElementById('newCliTel').value = '';
+  document.getElementById('newCliCiudad').value = '';
   renderClientes();
-  showToast('Cliente guardado con datos DIAN: ' + nom);
+  showToast('Cliente guardado: ' + nom);
 }
 
 function abrirModalCli(nombre) {
@@ -2467,42 +2150,28 @@ function abrirModalCli(nombre) {
   if (!c) return;
   editingCliName = c.nombre;
   document.getElementById('editCliTitle').textContent = c.nombre;
-  document.getElementById('editCliTipoDoc').value = c.tipoDoc || 'CC';
-  document.getElementById('editCliDoc').value = c.numDoc || '';
-  document.getElementById('editCliDV').value = c.tipoDoc === 'NIT' ? (c.dv || calcularDVColombia(c.numDoc)) : '';
-  document.getElementById('editCliCorreo').value = c.correo || '';
+  document.getElementById('editCliFactura').value = ['SAS', 'LTDA'].includes(c.tipoFactura) ? c.tipoFactura : 'NO';
   document.getElementById('editCliTel').value = c.telefono || '';
   document.getElementById('editCliCiudad').value = c.ciudad || '';
-  document.getElementById('editCliDir').value = c.direccion || '';
-  document.getElementById('editCliRegimen').value = c.regimen || 'NO_IVA';
   document.getElementById('editCliModal').classList.add('open');
 }
 
 function cerrarModalCli() {
   editingCliName = null;
   document.getElementById('editCliModal').classList.remove('open');
-  if (returnToDianAfterCliEdit && activeDianGroup) {
-    returnToDianAfterCliEdit = false;
-    renderModalDian();
-    document.getElementById('dianModal').classList.add('open');
-  }
 }
 
 function guardarEdicionCli() {
   const c = DB.clientes.find(x => x.nombre === editingCliName);
   if (!c) return;
-  c.tipoDoc = document.getElementById('editCliTipoDoc').value;
-  c.numDoc = document.getElementById('editCliDoc').value.replace(/[^0-9]/g, '');
-  c.dv = c.tipoDoc === 'NIT' ? calcularDVColombia(c.numDoc) : '';
-  c.correo = document.getElementById('editCliCorreo').value.trim();
+  c.tipoFactura = document.getElementById('editCliFactura').value || 'NO';
   c.telefono = document.getElementById('editCliTel').value.trim();
   c.ciudad = document.getElementById('editCliCiudad').value.trim();
-  c.direccion = document.getElementById('editCliDir').value.trim();
-  c.regimen = document.getElementById('editCliRegimen').value;
   saveDB();
   cerrarModalCli();
   renderClientes();
-  showToast('💾 Datos fiscales guardados');
+  renderMovs();
+  showToast('💾 Cliente actualizado');
 }
 
 function verDeudasDeCliente(nombre) {
@@ -2515,36 +2184,45 @@ function renderClientes() {
   const q = normalizeStr(document.getElementById('searchCli').value);
   const enriched = DB.clientes.map(c => ({ c, ...calcularDeudaCliente(c.nombre) })).filter(item => {
     if (cliFilter === 'DEUDA' && item.deuda <= 0) return false;
+    if (cliFilter === 'FACTURA' && !['SAS', 'LTDA'].includes(item.c.tipoFactura)) return false;
     if (!q) return true;
-    return normalizeStr(item.c.nombre + ' ' + item.c.ciudad + ' ' + item.c.telefono + ' ' + (item.c.numDoc||'') + ' ' + (item.c.correo||'')).includes(q);
+    return normalizeStr(item.c.nombre + ' ' + item.c.ciudad + ' ' + item.c.telefono + ' ' + (item.c.tipoFactura || '')).includes(q);
   });
   if (cliFilter === 'DEUDA') enriched.sort((a, b) => b.deuda - a.deuda);
 
   const list = enriched.slice(0, 60);
   const el = document.getElementById('clientesList');
   if (!list.length) {
-    el.innerHTML = `<div class="empty">${cliFilter === 'DEUDA' ? '💵 ¡Ningún cliente tiene deudas pendientes!' : 'Sin resultados.'}</div>`;
+    const msg = cliFilter === 'DEUDA'
+      ? '💵 ¡Ningún cliente tiene deudas pendientes!'
+      : (cliFilter === 'FACTURA' ? 'No has marcado clientes S.A.S. o Ltda. todavía (toca ✏️ en cualquier cliente).' : 'Sin resultados.');
+    el.innerHTML = `<div class="empty">${msg}</div>`;
     return;
   }
 
   el.innerHTML = list.map(({ c, deuda }) => {
     const tieneHist = Boolean(obtenerUltimoPedidoCliente(c.nombre));
     const telLimpio = (c.telefono || '').replace(/[^0-9+]/g, '');
-    const dianReady = Boolean(c.numDoc && c.correo);
+    const tf = c.tipoFactura || 'NO';
+    const facPill = tf === 'SAS'
+      ? '<span class="pill pill-fac-req">🧾 Requiere Factura (S.A.S.)</span>'
+      : (tf === 'LTDA' ? '<span class="pill pill-fac-req">🧾 Requiere Factura (Ltda.)</span>' : '<span class="pill pill-exp">No req. factura</span>');
+
     return `
       <div class="list-card" style="flex-direction:column;align-items:stretch;gap:10px;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
           <div style="min-width:0;flex:1;">
             <b style="font-size:15px;color:var(--text);">${escapeHtml(c.nombre)}</b>
-            ${dianReady ? '<span class="pill pill-dian">DIAN ✓</span>' : ''}
             ${c.origen === 'APP_NUEVO' ? '<span class="pill pill-new">NUEVO</span>' : ''}
-            <div style="font-size:13px;color:var(--muted);margin-top:3px;">
-              ${c.numDoc ? (c.tipoDoc + ' ' + escapeHtml(c.numDoc) + (c.dv ? '-' + c.dv : '') + ' • ') : ''}${c.pedidos || 0} pedidos${c.telefono ? ' • 📞 ' + escapeHtml(c.telefono) : ''}
+            <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;">
+              ${facPill}
+              ${deuda > 0 ? `<span class="pill pill-debt">💰 Debe ${fmtCOP(deuda)}</span>` : ''}
             </div>
-            ${c.correo ? `<div style="font-size:12px;color:var(--sky-text);margin-top:2px;">📧 ${escapeHtml(c.correo)}</div>` : ''}
-            ${deuda > 0 ? `<div style="margin-top:5px;"><span class="pill pill-debt">💰 Debe ${fmtCOP(deuda)}</span></div>` : ''}
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">
+              ${c.pedidos || 0} pedidos${c.telefono ? ' • 📞 ' + escapeHtml(c.telefono) : ''}${c.ciudad ? ' • ' + escapeHtml(c.ciudad) : ''}
+            </div>
           </div>
-          <button class="btn btn-ghost btn-icon" onclick="abrirModalCli('${escapeJs(c.nombre)}')" title="Editar datos fiscales">✏️</button>
+          <button class="btn btn-ghost btn-icon" onclick="abrirModalCli('${escapeJs(c.nombre)}')" title="Editar cliente">✏️</button>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
           <button class="btn btn-success btn-sm" style="flex:1;" onclick="usarCliente('${escapeJs(c.nombre)}')">➕ Vender</button>
@@ -2580,9 +2258,8 @@ async function exportarExcelPuente() {
   }
 
   const toExport = DB.movimientos.filter(esListoParaExcel);
-  // Recolectar eventos de cartera (pedidos entregados + abonos) incluso si no hay ventas nuevas hoy (ej. solo cobraron abonos)
   const carteraRows = [[
-    'ID_EVENTO', 'TIPO_REG', 'FECHA', 'CLIENTE', 'ID_PEDIDO', 'MONTO', 'SALDO_APP', 'ESTADO_PAGO', 'FACTURA_DIAN'
+    'ID_EVENTO', 'TIPO_REG', 'FECHA', 'CLIENTE', 'ID_PEDIDO', 'MONTO', 'SALDO_APP', 'ESTADO_PAGO', 'FACTURA_ELECTRONICA'
   ]];
 
   const deliveredGroups = {};
@@ -2596,21 +2273,19 @@ async function exportarExcelPuente() {
 
   Object.entries(deliveredGroups).forEach(([key, g]) => {
     const pInfo = getPagoInfo(g.fecha, g.cliente, g.items);
-    const fac = (DB.facturas && DB.facturas[key] && DB.facturas[key].numero) || '';
+    const facTxt = isPedidoFacturado(g.fecha, g.cliente) ? 'HECHA' : 'NO';
     const parts = (g.fecha || todayISO()).split('-');
     const fechaFmt = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : g.fecha;
-    // Registro maestro del pedido entregado (Excel deduplica por ID_EVENTO = 'PED||' + key)
     carteraRows.push([
       'PED||' + key, 'DEUDA_APP', fechaFmt, g.cliente, key,
-      pInfo.total, pInfo.saldo, pInfo.estadoPago, fac
+      pInfo.total, pInfo.saldo, pInfo.estadoPago, facTxt
     ]);
-    // Cada abono individual del pedido (Excel deduplica por ID_EVENTO = abono.id)
     pInfo.abonos.forEach(a => {
       const ap = (a.fechaISO || todayISO()).split('-');
       const af = ap.length === 3 ? `${ap[2]}/${ap[1]}/${ap[0]}` : a.fechaISO;
       carteraRows.push([
         a.id, a.origen === 'EXCEL' ? 'ABONO_EXCEL' : 'ABONO_APP', af, g.cliente, key,
-        a.monto, pInfo.saldo, pInfo.estadoPago, fac
+        a.monto, pInfo.saldo, pInfo.estadoPago, facTxt
       ]);
     });
   });
@@ -2622,7 +2297,7 @@ async function exportarExcelPuente() {
 
   const wb = XLSX.utils.book_new();
 
-  // 1. MOVIMIENTOS (A:O intacto para ImportarPuenteDesdeCelular)
+  // 1. MOVIMIENTOS (A:O intacto)
   const movRows = [[
     'ID_MOV', 'FECHA', 'TIPO', 'CLIENTE', 'ES_REVENTA',
     'PRODUCTO', 'PRODUCTO_REVENTA', 'CANTIDAD', 'PRECIO_VENTA',
@@ -2641,14 +2316,10 @@ async function exportarExcelPuente() {
   if (movRows.length === 1) movRows.push(['','','','','','','','','','','','','','','']);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(movRows), 'MOVIMIENTOS');
 
-  // 2. CLIENTES (A:F originales + G:L fiscales DIAN)
-  const cliRows = [[
-    'NOMBRE_CLIENTE', 'TELEFONO', 'CIUDAD_NOTA', 'PEDIDOS_HIST', 'INGRESOS_HIST', 'ORIGEN',
-    'TIPO_DOC', 'NUM_DOC', 'DV', 'CORREO_DIAN', 'DIRECCION', 'REGIMEN'
-  ]];
+  // 2. CLIENTES (A:F originales + G: REQUIERE_FACTURA [NO / SAS / LTDA])
+  const cliRows = [['NOMBRE_CLIENTE', 'TELEFONO', 'CIUDAD_NOTA', 'PEDIDOS_HIST', 'INGRESOS_HIST', 'ORIGEN', 'REQUIERE_FACTURA']];
   DB.clientes.forEach(c => cliRows.push([
-    c.nombre, c.telefono || '', c.ciudad || '', c.pedidos || 0, c.ingresos || 0, c.origen || 'MATRIZ',
-    c.tipoDoc || 'CC', c.numDoc || '', c.dv || '', c.correo || '', c.direccion || '', c.regimen || 'NO_IVA'
+    c.nombre, c.telefono || '', c.ciudad || '', c.pedidos || 0, c.ingresos || 0, c.origen || 'MATRIZ', c.tipoFactura || 'NO'
   ]));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(cliRows), 'CLIENTES');
 
@@ -2668,7 +2339,7 @@ async function exportarExcelPuente() {
   ];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(cfgRows), 'CONFIG');
 
-  // 5. CARTERA_SYNC (A:I — Ledger sin conflictos entre Celular y Excel)
+  // 5. CARTERA_SYNC (A:I)
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(carteraRows), 'CARTERA_SYNC');
 
   const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
@@ -2690,7 +2361,7 @@ async function exportarExcelPuente() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  if (toExport.length > 0 && confirm(`Se exportaron ${toExport.length} registro(s) hechos y entregados (y la cartera actualizada).\n\n¿Marcarlos como ya pasados a Excel? (Quedarán guardados y ocultos en 📁 En Excel si ya están pagados; los que aún deben seguirán visibles en 💰 Por cobrar).`)) {
+  if (toExport.length > 0 && confirm(`Se exportaron ${toExport.length} registro(s) hechos y entregados (y la cartera).\n\n¿Marcarlos como ya pasados a Excel? (Quedarán guardados y ocultos en 📁 En Excel si ya están pagados; los que aún deben siguen en 💰 Por cobrar).`)) {
     const exportedIds = new Set(toExport.map(x => x.id));
     DB.movimientos.forEach(m => {
       if (exportedIds.has(m.id)) { m.estado = 'EXPORTADO'; m.fechaSync = nowStr; }
@@ -2740,32 +2411,27 @@ function importarExcelDesdePC(ev) {
           const r = rows[i];
           if (!r || !r[0]) continue;
           const nom = String(r[0]).toUpperCase().trim();
+          const tfRaw = normalizeStr(r[6] || '');
+          const tfVal = (tfRaw === 'SAS' || tfRaw === 'LTDA') ? tfRaw : '';
           const ex = DB.clientes.find(c => normalizeStr(c.nombre) === normalizeStr(nom));
           if (ex) {
             ex.pedidos = Number(r[3]) || ex.pedidos;
             ex.ingresos = Number(r[4]) || ex.ingresos;
             if (r[1]) ex.telefono = String(r[1]).trim();
             if (r[2]) ex.ciudad = String(r[2]).trim();
-            if (r[6]) ex.tipoDoc = String(r[6]).trim().toUpperCase();
-            if (r[7]) ex.numDoc = String(r[7]).replace(/[^0-9]/g, '');
-            if (r[8]) ex.dv = String(r[8]).trim();
-            if (r[9]) ex.correo = String(r[9]).trim();
-            if (r[10]) ex.direccion = String(r[10]).trim();
-            if (r[11]) ex.regimen = String(r[11]).trim();
+            if (tfVal) ex.tipoFactura = tfVal;
             ex.origen = 'MATRIZ';
           } else {
             DB.clientes.push({
               nombre: nom, telefono: String(r[1] || ''), ciudad: String(r[2] || ''),
               pedidos: Number(r[3]) || 0, ingresos: Number(r[4]) || 0, origen: 'MATRIZ',
-              tipoDoc: String(r[6] || 'CC'), numDoc: String(r[7] || ''), dv: String(r[8] || ''),
-              correo: String(r[9] || ''), direccion: String(r[10] || ''), regimen: String(r[11] || 'NO_IVA')
+              tipoFactura: tfVal || 'NO'
             });
           }
           updCli++;
         }
       }
 
-      // SINCRONIZACIÓN DE CARTERA DESDE EXCEL -> CELULAR (quita deudas saldadas en el PC!)
       if (wb.Sheets['CARTERA_SYNC']) {
         const rows = XLSX.utils.sheet_to_json(wb.Sheets['CARTERA_SYNC'], { header: 1 });
         if (!DB.deudaExcel) DB.deudaExcel = {};
@@ -2781,7 +2447,6 @@ function importarExcelDesdePC(ev) {
 
           if (tipoReg === 'SALDO_CLIENTE_EXCEL' && cliente) {
             DB.deudaExcel[cliente] = Math.max(0, saldoPC);
-            // Si en Excel el cliente quedó totalmente AL DÍA (saldo 0), saldar sus pedidos ya exportados en el celular!
             if (saldoPC <= 0 || estadoPC === 'AL DIA' || estadoPC === 'AL DÍA' || estadoPC === 'SALDADO') {
               const keysToClear = new Set();
               DB.movimientos.forEach(m => {
@@ -2841,7 +2506,9 @@ function importarBackupJSON(ev) {
         if (!parsed.facturas) parsed.facturas = {};
         if (!parsed.deudaExcel) parsed.deudaExcel = {};
         if (!parsed.config) parsed.config = { ppKg: 4300, lastSync: 'Restaurado' };
-        if (!parsed.config.dian) parsed.config.dian = { webhookUrl: '', token: '', ivaMode: '0' };
+        parsed.clientes.forEach(c => {
+          if (!c.tipoFactura || !['NO', 'SAS', 'LTDA'].includes(c.tipoFactura)) c.tipoFactura = 'NO';
+        });
         DB = parsed;
         saveDB();
         renderMovs(); renderCatalogo(); renderClientes(); renderQuickProdChips();
@@ -2857,7 +2524,6 @@ function importarBackupJSON(ev) {
 document.getElementById('inpFecha').value = todayISO();
 syncQuickDateButtons();
 renderQuickProdChips();
-loadDianConfigInputs();
 updateBadges();
 
 document.addEventListener('click', (e) => {

@@ -1,7 +1,7 @@
 {
-  "name": "ONIPLAS — Pedidos, Cartera y DIAN",
+  "name": "ONIPLAS — Pedidos y Cartera",
   "short_name": "ONIPLAS",
-  "description": "Pedidos, entregas, abonos, cartera sincronizada con Excel y facturacion electronica DIAN para ONIPLAS",
+  "description": "Pedidos, entregas, abonos, control de factura electronica (SAS/Ltda) y sincronizacion con Excel ONIPLAS",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FAF6F0",
